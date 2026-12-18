@@ -25,7 +25,7 @@ GLOSSARY_PATH = ROOT_DIR / "prompts" / "arsenal_glossary.md"
 PROMPT_PATH = ROOT_DIR / "prompts" / "script_prompt.md"
 STATE_PATH = ROOT_DIR / "state.json"
 
-MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_AUDIO_BYTES = 300 * 1024 * 1024
 USER_AGENT = "ArsenalCNPodcastBot/1.0 (+personal-use)"
 
