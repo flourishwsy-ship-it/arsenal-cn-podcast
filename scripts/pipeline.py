@@ -193,21 +193,39 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
         if uploaded.state.name != "ACTIVE":
             raise RuntimeError(f"Gemini file processing failed: {uploaded.state.name}")
 
-        response = generate_with_retry(client, [uploaded, full_prompt], candidate_models)
-        result = clean_and_validate(response.text or "")
+        part1_prompt = (
+            f"{full_prompt}\n"
+            "【本次仅写上半场（第1/2部分）】：请重点覆盖原节目**前半段**的话题、核心争议、战术细节与吐槽，"
+            "写满 **3,800 到 4,500 汉字**。讲完前半段后自然停在话题过渡处，**不要说再见或总结收尾**。"
+        )
+        print("Generating Part 1 (first half)...")
+        resp1 = generate_with_retry(client, [uploaded, part1_prompt], candidate_models)
+        part1_res = clean_and_validate(resp1.text or "", min_chars=2400)
+
+        tail_context = "\n".join(part1_res.cleaned_text.splitlines()[-8:])
+        part2_prompt = (
+            f"{full_prompt}\n"
+            "【本次接着写下半场（第2/2部分）】：你们刚刚聊到下面这里：\n"
+            f"{tail_context}\n\n"
+            "请**紧接着上面的对话**无缝往下聊原节目**后半段**尚未覆盖的内容（球员逐个点评、数据/定位球/对手分析、嘉宾分歧、球迷问答与最终收尾），"
+            "同样写满 **3,800 到 4,500 汉字**。不要重复前半段已经聊过的内容，也不要重新开场打招呼。"
+        )
+        print("Generating Part 2 (second half)...")
+        resp2 = generate_with_retry(client, [uploaded, part2_prompt], candidate_models)
+
+        combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (resp2.text or "")
+        result = clean_and_validate(combined_raw, min_chars=5500)
 
         if not result.ok:
-            print(f"Initial script failed validation ({result.errors}), retrying once...")
+            print(f"Combined script below target ({result.errors}), expanding Part 2 once...")
             fix_prompt = (
-                "你刚才生成的剧本未通过格式或字数校验，问题如下：\n"
-                + "\n".join(f"- {e}" for e in result.errors)
-                + "\n\n请重新基于音频输出完整剧本：务必达到 7,000-9,000 汉字，"
-                "每一行必须严格以 `[主播A] ` 或 `[主播B] ` 开头，禁止括号动作提示与 Markdown 符号。"
+                f"{part2_prompt}\n\n"
+                f"注意：刚才合并后总字数仍不足（{result.errors}）。"
+                "请把后半段再充分展开到 4,500 汉字以上，严格每行 `[主播A] ` 或 `[主播B] ` 开头。"
             )
-            retry_resp = generate_with_retry(
-                client, [uploaded, full_prompt, fix_prompt], candidate_models
-            )
-            result = clean_and_validate(retry_resp.text or "", min_chars=1800)
+            retry_resp2 = generate_with_retry(client, [uploaded, fix_prompt], candidate_models)
+            combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (retry_resp2.text or "")
+            result = clean_and_validate(combined_raw, min_chars=4500)
             if not result.ok:
                 raise RuntimeError(f"Script validation failed after retry: {result.errors}")
 

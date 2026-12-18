@@ -52,7 +52,7 @@
 - xG / expected goals -> 预期进球
 - NLD / North London Derby -> 北伦敦德比
 - Spurs / Tottenham -> 热刺
-- Emirates -> 酋长球场
+- Emirates / Emirates Stadium -> 酋长球场（严禁直译为“阿联酋球场”）
 - clean sheet -> 零封
 - clinical -> 门前终结效率高 / 把握机会能力强
 - turnover -> 球权丢失 / 转换
