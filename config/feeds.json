@@ -1,0 +1,24 @@
+{
+  "lookback_days": 3,
+  "max_episodes_per_run": 1,
+  "feeds": [
+    {
+      "id": "arsecast",
+      "name": "Arsecast (Arseblog)",
+      "priority": 1,
+      "rss_url": "https://feeds.acast.com/public/shows/611fb7e9480472b028143f16"
+    },
+    {
+      "id": "arsenal_vision",
+      "name": "The Arsenal Vision Podcast",
+      "priority": 2,
+      "rss_url": "https://feeds.simplecast.com/sjbSL_pM"
+    },
+    {
+      "id": "handbrake_off",
+      "name": "Handbrake Off (The Athletic)",
+      "priority": 3,
+      "rss_url": "https://feeds.acast.com/public/shows/681887451d28d623139a0fc9"
+    }
+  ]
+}
