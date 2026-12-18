@@ -64,5 +64,6 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: update daily Arsenal CN podcast script"
+            git pull --rebase --autostash origin main
             git push
           fi
