@@ -2,8 +2,8 @@ name: Daily Arsenal CN Script
 
 on:
   schedule:
-    # 每天 UTC 22:30 = 北京时间 06:30 自动执行
-    - cron: '30 22 * * *'
+    # 每天 UTC 20:30 = 北京时间 04:30 自动执行（留出缓冲给 05:15 的 Muse 配音）
+    - cron: '30 20 * * *'
   workflow_dispatch:
     inputs:
       force_latest:
