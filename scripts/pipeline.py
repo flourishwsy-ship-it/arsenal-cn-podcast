@@ -133,6 +133,29 @@ def download_audio(url: str, dest_path: Path) -> None:
     print(f"Downloaded {total / (1024 * 1024):.1f} MB")
 
 
+def generate_with_retry(client: genai.Client, contents: list, models: list[str]):
+    """Call Gemini generate_content with transient 503/429 backoff and model fallback."""
+    last_exc: Exception | None = None
+    for model_name in models:
+        for attempt, wait_sec in enumerate((15, 30, 0), start=1):
+            try:
+                print(f"Calling model {model_name} (attempt {attempt}/3)...")
+                return client.models.generate_content(model=model_name, contents=contents)
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc)
+                if "404" in msg or "NOT_FOUND" in msg:
+                    print(f"Model {model_name} unavailable (404), trying next model...")
+                    break
+                if any(code in msg for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")) and wait_sec > 0:
+                    print(f"Transient error on {model_name}: {msg[:120]}. Retrying in {wait_sec}s...")
+                    time.sleep(wait_sec)
+                    continue
+                print(f"Failed on {model_name}: {msg[:160]}")
+                break
+    raise RuntimeError(f"All Gemini models failed. Last error: {last_exc}")
+
+
 def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, dict]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -149,6 +172,10 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
         "请完整收听上传的音频，直接输出合规的中文双人对谈剧本："
     )
 
+    candidate_models = list(
+        dict.fromkeys([MODEL_NAME, "gemini-3.5-flash", "gemini-2.5-flash-lite"])
+    )
+
     client = genai.Client(api_key=api_key)
     print("Uploading audio to Gemini Files API...")
     uploaded = client.files.upload(file=str(audio_path))
@@ -159,11 +186,7 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
         if uploaded.state.name != "ACTIVE":
             raise RuntimeError(f"Gemini file processing failed: {uploaded.state.name}")
 
-        print(f"Generating Chinese script with {MODEL_NAME}...")
-        response = client.models.generate_content(
-            model=MODEL_NAME,
-            contents=[uploaded, full_prompt],
-        )
+        response = generate_with_retry(client, [uploaded, full_prompt], candidate_models)
         result = clean_and_validate(response.text or "")
 
         if not result.ok:
@@ -174,9 +197,8 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
                 + "\n\n请重新基于音频输出完整剧本：务必达到 3,500-4,500 汉字，"
                 "每一行必须严格以 `[主播A] ` 或 `[主播B] ` 开头，禁止括号动作提示与 Markdown 符号。"
             )
-            retry_resp = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=[uploaded, full_prompt, fix_prompt],
+            retry_resp = generate_with_retry(
+                client, [uploaded, full_prompt, fix_prompt], candidate_models
             )
             result = clean_and_validate(retry_resp.text or "", min_chars=1800)
             if not result.ok:
