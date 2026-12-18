@@ -62,7 +62,12 @@ def extract_audio_url(entry: dict) -> str | None:
     return None
 
 
-def fetch_new_episodes(config: dict, state: dict, force_latest: bool = False) -> list[dict]:
+def fetch_new_episodes(
+    config: dict,
+    state: dict,
+    force_latest: bool = False,
+    feed_id: str | None = None,
+) -> list[dict]:
     """Scan configured RSS feeds and return candidate episodes not yet processed."""
     processed = set(state.get("processed_guids", []))
     queued_guids = {item["guid"] for item in state.get("queue", [])}
@@ -74,6 +79,8 @@ def fetch_new_episodes(config: dict, state: dict, force_latest: bool = False) ->
 
     candidates: list[dict] = []
     for feed_cfg in config.get("feeds", []):
+        if feed_id and feed_cfg["id"] != feed_id:
+            continue
         rss_url = feed_cfg["rss_url"]
         print(f"Fetching RSS: {feed_cfg['name']} ({rss_url})")
         resp = requests.get(rss_url, headers={"User-Agent": USER_AGENT}, timeout=20)
@@ -194,7 +201,7 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
             fix_prompt = (
                 "你刚才生成的剧本未通过格式或字数校验，问题如下：\n"
                 + "\n".join(f"- {e}" for e in result.errors)
-                + "\n\n请重新基于音频输出完整剧本：务必达到 3,500-4,500 汉字，"
+                + "\n\n请重新基于音频输出完整剧本：务必达到 7,000-9,000 汉字，"
                 "每一行必须严格以 `[主播A] ` 或 `[主播B] ` 开头，禁止括号动作提示与 Markdown 符号。"
             )
             retry_resp = generate_with_retry(
@@ -254,6 +261,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Arsenal CN Podcast Script Pipeline")
     parser.add_argument("--dry-run", action="store_true", help="Only fetch RSS and print queue")
     parser.add_argument("--force-latest", action="store_true", help="Force process newest episode")
+    parser.add_argument("--feed-id", default="", help="Optional feed id (arsecast, arsenal_vision, handbrake_off)")
     args = parser.parse_args()
 
     config = load_json(CONFIG_PATH, {})
@@ -262,7 +270,10 @@ def main() -> int:
         {"processed_guids": [], "queue": [], "last_published": None},
     )
 
-    new_candidates = fetch_new_episodes(config, state, force_latest=args.force_latest)
+    feed_id = args.feed_id.strip() or None
+    new_candidates = fetch_new_episodes(
+        config, state, force_latest=args.force_latest, feed_id=feed_id
+    )
     if args.force_latest and new_candidates:
         target = new_candidates[0]
     else:

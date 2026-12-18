@@ -11,6 +11,16 @@ on:
         required: false
         default: false
         type: boolean
+      feed_id:
+        description: '指定播客源（留空按默认优先级）'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - arsenal_vision
+          - handbrake_off
+          - arsecast
 
 permissions:
   contents: write
@@ -36,11 +46,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SECRET_FEED_PATH: ${{ secrets.SECRET_FEED_PATH }}
         run: |
+          ARGS=""
           if [ "${{ github.event.inputs.force_latest }}" = "true" ]; then
-            python scripts/pipeline.py --force-latest
-          else
-            python scripts/pipeline.py
+            ARGS="$ARGS --force-latest"
           fi
+          if [ -n "${{ github.event.inputs.feed_id }}" ]; then
+            ARGS="$ARGS --feed-id ${{ github.event.inputs.feed_id }}"
+          fi
+          python scripts/pipeline.py $ARGS
 
       - name: Commit updated state and latest.md
         run: |
