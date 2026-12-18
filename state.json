@@ -1,5 +1,18 @@
 {
-  "processed_guids": [],
+  "processed_guids": [
+    "6b23ebc186b5de2ef9a8eb7a"
+  ],
   "queue": [],
-  "last_published": null
+  "last_published": {
+    "episode_id": "34ce11797458",
+    "podcast": "Arsecast (Arseblog)",
+    "title": "Episode903 - Extensions : Renewals : January",
+    "published_at": "2026-12-17 14:03 UTC",
+    "stats": {
+      "total_lines": 28,
+      "speaker_a_lines": 14,
+      "speaker_b_lines": 14,
+      "chinese_chars": 3807
+    }
+  }
 }
