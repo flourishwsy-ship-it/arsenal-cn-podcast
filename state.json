@@ -6,15 +6,30 @@
   ],
   "queue": [],
   "last_published": {
-    "episode_id": "34ce11797458",
-    "podcast": "Arsecast (Arseblog)",
-    "title": "Episode903 - Extensions : Renewals : January",
-    "published_at": "2026-12-17 14:03 UTC",
+    "episode_id": "398ab1ae7dff",
+    "podcast": "The Arsenal Vision Podcast",
+    "title": "It's Time To Finally Hammer United",
+    "published_at": "2026-12-17 17:22 UTC",
     "stats": {
-      "total_lines": 49,
-      "speaker_a_lines": 25,
-      "speaker_b_lines": 24,
-      "chinese_chars": 5906
+      "total_lines": 67,
+      "speaker_counts": {
+        "A": 30,
+        "B": 19,
+        "C": 18
+      },
+      "speakers_used": [
+        "A",
+        "B",
+        "C"
+      ],
+      "chinese_chars": 16871,
+      "english_words": 10776,
+      "chunks": 7,
+      "whisper_model": "small.en",
+      "models_used": [
+        "gemini:gemini-3.8-flash"
+      ],
+      "diarized": false
     }
   }
 }
