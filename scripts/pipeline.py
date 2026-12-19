@@ -232,6 +232,8 @@ def diarize_audio_with_pyannote(audio_path: Path, hf_token: str) -> list[tuple[f
         )
 
         print(f"Loading PyAnnote pipeline ({PYANNOTE_MODEL})...")
+        os.environ["HF_TOKEN"] = hf_token
+        os.environ["HUGGING_FACE_HUB_TOKEN"] = hf_token
         pipeline = Pipeline.from_pretrained(PYANNOTE_MODEL, use_auth_token=hf_token)
         print(f"Running speaker diarization (1-{MAX_DIARIZATION_SPEAKERS} speakers)...")
         diarization = pipeline(
@@ -469,13 +471,17 @@ def translate_transcript(
         used_models.add(used_model)
 
         raw_text = raw_text.strip()
-        if raw_text == "SKIP_AD_ONLY":
+        if raw_text.strip("`*。. \n").upper() == "SKIP_AD_ONLY":
             print(f"Chunk {idx}/{total_chunks} was ad-only; skipped.")
             continue
 
         chunk_res = clean_and_validate(raw_text, allow_empty=False)
         if not chunk_res.ok:
-            print(f"Chunk {idx}/{total_chunks} format invalid ({chunk_res.errors}); retrying once...")
+            preview = raw_text[:240].replace("\n", " ")
+            print(
+                f"Chunk {idx}/{total_chunks} format invalid ({chunk_res.errors}); "
+                f"preview={preview!r}; retrying once..."
+            )
             fix_prompt = (
                 f"{chunk_prompt}\n\n"
                 "【格式提醒】：刚才的输出未能解析出 `[主播A]`～`[主播F]` 对话行。"
@@ -486,11 +492,24 @@ def translate_transcript(
             )
             used_models.add(used_model)
             retry_raw = retry_raw.strip()
-            if retry_raw == "SKIP_AD_ONLY":
+            if retry_raw.strip("`*。. \n").upper() == "SKIP_AD_ONLY":
+                print(f"Chunk {idx}/{total_chunks} was ad-only on retry; skipped.")
                 continue
             chunk_res = clean_and_validate(retry_raw, allow_empty=False)
             if not chunk_res.ok:
-                raise RuntimeError(f"Chunk {idx} validation failed: {chunk_res.errors}")
+                retry_preview = retry_raw[:240].replace("\n", " ")
+                print(f"Chunk {idx}/{total_chunks} retry invalid; preview={retry_preview!r}")
+                if TRANSLATION_PROVIDER != "gemini" and deepseek_key and not used_model.startswith("deepseek:"):
+                    print(f"Falling back to DeepSeek for chunk {idx}/{total_chunks} after format failure...")
+                    ds_raw, used_model = call_deepseek_with_retry(fix_prompt, deepseek_key)
+                    used_models.add(used_model)
+                    ds_raw = ds_raw.strip()
+                    if ds_raw.strip("`*。. \n").upper() == "SKIP_AD_ONLY":
+                        print(f"Chunk {idx}/{total_chunks} was ad-only on DeepSeek fallback; skipped.")
+                        continue
+                    chunk_res = clean_and_validate(ds_raw, allow_empty=False)
+                if not chunk_res.ok:
+                    raise RuntimeError(f"Chunk {idx} validation failed: {chunk_res.errors}")
 
         chunk_lines = chunk_res.cleaned_text.splitlines()
         all_lines.extend(chunk_lines)
