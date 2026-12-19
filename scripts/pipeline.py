@@ -25,7 +25,16 @@ GLOSSARY_PATH = ROOT_DIR / "prompts" / "arsenal_glossary.md"
 PROMPT_PATH = ROOT_DIR / "prompts" / "script_prompt.md"
 STATE_PATH = ROOT_DIR / "state.json"
 
-MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+DEFAULT_CANDIDATE_MODELS = [
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+]
+WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
+CHUNK_TARGET_WORDS = int(os.environ.get("CHUNK_TARGET_WORDS", "1800"))
+CHUNK_SLEEP_SEC = float(os.environ.get("CHUNK_SLEEP_SEC", "6"))
 MAX_AUDIO_BYTES = 300 * 1024 * 1024
 USER_AGENT = "ArsenalCNPodcastBot/1.0 (+personal-use)"
 
@@ -140,21 +149,89 @@ def download_audio(url: str, dest_path: Path) -> None:
     print(f"Downloaded {total / (1024 * 1024):.1f} MB")
 
 
-def generate_with_retry(client: genai.Client, contents: list, models: list[str]):
-    """Call Gemini generate_content with transient 503/429 backoff and model fallback."""
+def format_timestamp(seconds: float) -> str:
+    total_sec = max(0, int(seconds))
+    hours, rem = divmod(total_sec, 3600)
+    minutes, secs = divmod(rem, 60)
+    if hours > 0:
+        return f"{hours}:{minutes:02d}:{secs:02d}"
+    return f"{minutes:02d}:{secs:02d}"
+
+
+def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[str], int]:
+    """Transcribe English podcast audio verbatim using faster-whisper on CPU."""
+    from faster_whisper import WhisperModel
+
+    print(f"Loading faster-whisper model ({WHISPER_MODEL}, cpu/int8)...")
+    model = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
+    segments, info = model.transcribe(
+        str(audio_path),
+        language="en",
+        vad_filter=True,
+        beam_size=1,
+    )
+    print(f"Detected audio duration: {format_timestamp(getattr(info, 'duration', 0.0))}")
+
+    lines: list[str] = []
+    total_words = 0
+    for seg in segments:
+        text = (seg.text or "").strip()
+        if not text:
+            continue
+        total_words += len(text.split())
+        lines.append(f"[{format_timestamp(seg.start)}] {text}")
+
+    if not lines:
+        raise RuntimeError("faster-whisper produced an empty transcript")
+
+    print(f"Transcription complete: {len(lines)} segments, {total_words} words")
+    return lines, total_words
+
+
+def chunk_transcript_lines(lines: list[str], target_words: int = CHUNK_TARGET_WORDS) -> list[str]:
+    """Group timestamped transcript lines into chunks of roughly target_words words."""
+    chunks: list[str] = []
+    buf: list[str] = []
+    word_count = 0
+    for line in lines:
+        buf.append(line)
+        word_count += len(line.split())
+        if word_count >= target_words:
+            chunks.append("\n".join(buf))
+            buf = []
+            word_count = 0
+    if buf:
+        chunks.append("\n".join(buf))
+    return chunks
+
+
+def generate_with_retry(
+    client: genai.Client,
+    contents: list,
+    models: list[str],
+    unavailable_models: set[str],
+):
+    """Call Gemini generate_content with 404 skipping and transient 503/429 backoff."""
     last_exc: Exception | None = None
     for model_name in models:
-        for attempt, wait_sec in enumerate((15, 30, 0), start=1):
+        if model_name in unavailable_models:
+            continue
+        for attempt, wait_sec in enumerate((20, 45, 0), start=1):
             try:
                 print(f"Calling model {model_name} (attempt {attempt}/3)...")
-                return client.models.generate_content(model=model_name, contents=contents)
+                resp = client.models.generate_content(model=model_name, contents=contents)
+                return resp, model_name
             except Exception as exc:
                 last_exc = exc
                 msg = str(exc)
                 if "404" in msg or "NOT_FOUND" in msg:
-                    print(f"Model {model_name} unavailable (404), trying next model...")
+                    print(f"Model {model_name} unavailable (404), marking unavailable...")
+                    unavailable_models.add(model_name)
                     break
-                if any(code in msg for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED")) and wait_sec > 0:
+                if (
+                    any(code in msg for code in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED"))
+                    and wait_sec > 0
+                ):
                     print(f"Transient error on {model_name}: {msg[:120]}. Retrying in {wait_sec}s...")
                     time.sleep(wait_sec)
                     continue
@@ -163,114 +240,103 @@ def generate_with_retry(client: genai.Client, contents: list, models: list[str])
     raise RuntimeError(f"All Gemini models failed. Last error: {last_exc}")
 
 
-def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, str, dict]:
+def translate_transcript_with_gemini(
+    episode: dict, transcript_lines: list[str], total_words: int
+) -> tuple[str, dict]:
+    """Translate verbatim English transcript chunks 1:1 into Chinese dual-host lines."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable")
 
     glossary = GLOSSARY_PATH.read_text(encoding="utf-8")
     prompt_rules = PROMPT_PATH.read_text(encoding="utf-8")
-    candidate_models = list(
-        dict.fromkeys([MODEL_NAME, "gemini-3.5-flash", "gemini-2.5-flash-lite"])
-    )
+    candidate_models = list(dict.fromkeys([MODEL_NAME, *DEFAULT_CANDIDATE_MODELS]))
+    unavailable_models: set[str] = set()
+    used_models: set[str] = set()
+
+    chunks = chunk_transcript_lines(transcript_lines, target_words=CHUNK_TARGET_WORDS)
+    total_chunks = len(chunks)
+    print(f"Translating {total_chunks} transcript chunks (target ~{CHUNK_TARGET_WORDS} words/chunk)...")
 
     client = genai.Client(api_key=api_key)
-    print("Uploading audio to Gemini Files API...")
-    uploaded = client.files.upload(file=str(audio_path))
-    try:
-        while uploaded.state.name == "PROCESSING":
-            time.sleep(5)
-            uploaded = client.files.get(name=uploaded.name)
-        if uploaded.state.name != "ACTIVE":
-            raise RuntimeError(f"Gemini file processing failed: {uploaded.state.name}")
+    all_lines: list[str] = []
+    previous_tail = ""
 
-        # Step 1: Extract grounded factual notes from the audio ONLY (no dialogue invention).
-        notes_prompt = (
-            f"请完整收听这期英文阿森纳播客音频，按时间顺序用中文整理出一份**100% 忠实于原音频的详细要点笔记**。\n"
+    for idx, chunk_text in enumerate(chunks, start=1):
+        tail_section = ""
+        if previous_tail:
+            tail_section = (
+                "【上一段末尾 3 句（仅用于保持 [主播A]/[主播B] 说话人连续性，禁止重复翻译）】：\n"
+                f"{previous_tail}\n\n"
+            )
+
+        chunk_prompt = (
+            f"{prompt_rules}\n\n"
+            f"---\n{glossary}\n---\n\n"
             f"本期原节目名称：{episode['podcast_name']}\n"
             f"本期原标题：{episode['title']}\n"
-            f"发布时间：{episode['published_at']}\n\n"
-            "【严格防脑补要求】：\n"
-            "1. 每条要点必须标出大致时间点 `[MM:SS]`，写清原主播/嘉宾实际提到的球员姓名、战术细节、比分/数据、转会/续约消息、观点分歧和具体吐槽。\n"
-            "2. **严禁脑补**：音频里没有真实提到的球员、比赛或旧阵容，一个字都不要写！\n"
-            "3. 请按时间段覆盖整期音频（从头到尾尽量详细，列出 25–45 条高密度要点），后续中文剧本将**完全依据这份笔记**改编，不得添加笔记外内容。\n\n"
-            f"译名参考（仅用于校准音频里真实出现过的词，禁止硬凑）：\n{glossary}"
+            f"发布时间：{episode['published_at']}\n"
+            f"当前进度：第 {idx}/{total_chunks} 段\n\n"
+            f"{tail_section}"
+            "【待 1:1 忠实翻译的英文原声逐字稿片段】：\n"
+            f"{chunk_text}\n"
         )
-        print("Step 1/2: Extracting grounded factual notes from audio...")
-        notes_resp = generate_with_retry(client, [uploaded, notes_prompt], candidate_models)
-        source_notes = (notes_resp.text or "").strip()
-        if len(source_notes) < 400:
-            raise RuntimeError(f"Extracted source notes too short ({len(source_notes)} chars)")
-        print(f"Extracted notes length: {len(source_notes)} chars")
-    finally:
-        try:
-            client.files.delete(name=uploaded.name)
-        except Exception as exc:
-            print(f"Warning: failed to delete remote Gemini file: {exc}")
-
-    # Step 2: Generate dual-host script strictly grounded in Step 1 notes (text-only, zero audio re-read).
-    grounded_base_prompt = (
-        f"{prompt_rules}\n\n"
-        f"---\n{glossary}\n---\n\n"
-        f"本期原节目名称：{episode['podcast_name']}\n"
-        f"本期原标题：{episode['title']}\n"
-        f"发布时间：{episode['published_at']}\n\n"
-        "【唯一允许使用的事实来源 — 原播客真实要点笔记】：\n"
-        f"{source_notes}\n\n"
-        "【铁律】：你只能展开、润色、讨论上面笔记中**明确出现过**的话题、球员、数据和观点。"
-        "**严禁引入任何笔记里没有出现的球员姓名、过时阵容或虚构比分。**"
-    )
-
-    part1_prompt = (
-        f"{grounded_base_prompt}\n\n"
-        "【本次仅写上半场（第1/2部分）】：请完整覆盖上面笔记的**前半部分要点**，"
-        "充分展开口语讨论、细节剖析和情绪吐槽，写满 **3,500 到 4,200 汉字**。"
-        "讲完前半部分要点后自然停在话题过渡处，**不要说再见或总结收尾**。"
-    )
-    print("Step 2/2: Generating Part 1 from grounded notes...")
-    resp1 = generate_with_retry(client, [part1_prompt], candidate_models)
-    part1_res = clean_and_validate(resp1.text or "", min_chars=2200)
-
-    tail_context = "\n".join(part1_res.cleaned_text.splitlines()[-8:])
-    part2_prompt = (
-        f"{grounded_base_prompt}\n\n"
-        "【本次接着写下半场（第2/2部分）】：你们刚刚聊到下面这里：\n"
-        f"{tail_context}\n\n"
-        "请**紧接着上面的对话**无缝往下聊上面笔记的**后半部分尚未覆盖的要点**，最后自然收尾。"
-        "同样写满 **3,500 到 4,200 汉字**。不要重复前半段已聊过的内容，也不要重新开场打招呼。"
-    )
-    print("Step 2/2: Generating Part 2 from grounded notes...")
-    resp2 = generate_with_retry(client, [part2_prompt], candidate_models)
-
-    combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (resp2.text or "")
-    result = clean_and_validate(combined_raw, min_chars=5200)
-
-    if not result.ok:
-        print(f"Combined script below target ({result.errors}), expanding Part 2 once...")
-        fix_prompt = (
-            f"{part2_prompt}\n\n"
-            f"注意：刚才合并后总字数仍不足（{result.errors}）。"
-            "请把后半部分笔记里的每一个要点再充分展开讨论（严禁引入笔记外内容），"
-            "确保合并后达到 6,000 汉字以上，严格每行 `[主播A] ` 或 `[主播B] ` 开头。"
+        print(f"Translating chunk {idx}/{total_chunks}...")
+        resp, used_model = generate_with_retry(
+            client, [chunk_prompt], candidate_models, unavailable_models
         )
-        retry_resp2 = generate_with_retry(client, [fix_prompt], candidate_models)
-        combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (retry_resp2.text or "")
-        result = clean_and_validate(combined_raw, min_chars=4200)
-        if not result.ok:
-            raise RuntimeError(f"Script validation failed after retry: {result.errors}")
+        used_models.add(used_model)
+
+        raw_text = (resp.text or "").strip()
+        if raw_text == "SKIP_AD_ONLY":
+            print(f"Chunk {idx}/{total_chunks} was ad-only; skipped.")
+            continue
+
+        chunk_res = clean_and_validate(raw_text, allow_empty=False)
+        if not chunk_res.ok:
+            print(f"Chunk {idx}/{total_chunks} format invalid ({chunk_res.errors}); retrying once...")
+            fix_prompt = (
+                f"{chunk_prompt}\n\n"
+                "【格式提醒】：刚才的输出未能解析出 `[主播A] ` / `[主播B] ` 对话行。"
+                "请严格每行以 `[主播A] ` 或 `[主播B] ` 开头，不要输出任何标题或说明。"
+            )
+            retry_resp, used_model = generate_with_retry(
+                client, [fix_prompt], candidate_models, unavailable_models
+            )
+            used_models.add(used_model)
+            retry_raw = (retry_resp.text or "").strip()
+            if retry_raw == "SKIP_AD_ONLY":
+                continue
+            chunk_res = clean_and_validate(retry_raw, allow_empty=False)
+            if not chunk_res.ok:
+                raise RuntimeError(f"Chunk {idx} validation failed: {chunk_res.errors}")
+
+        chunk_lines = chunk_res.cleaned_text.splitlines()
+        all_lines.extend(chunk_lines)
+        previous_tail = "\n".join(chunk_lines[-3:])
+
+        if idx < total_chunks and CHUNK_SLEEP_SEC > 0:
+            time.sleep(CHUNK_SLEEP_SEC)
+
+    final_res = clean_and_validate("\n".join(all_lines), allow_empty=False)
+    if not final_res.ok:
+        raise RuntimeError(f"Final script validation failed: {final_res.errors}")
 
     stats = {
-        "total_lines": result.total_lines,
-        "speaker_a_lines": result.speaker_a_lines,
-        "speaker_b_lines": result.speaker_b_lines,
-        "chinese_chars": result.chinese_chars,
-        "notes_chars": len(source_notes),
+        "total_lines": final_res.total_lines,
+        "speaker_a_lines": final_res.speaker_a_lines,
+        "speaker_b_lines": final_res.speaker_b_lines,
+        "chinese_chars": final_res.chinese_chars,
+        "english_words": total_words,
+        "chunks": total_chunks,
+        "whisper_model": WHISPER_MODEL,
+        "models_used": sorted(used_models),
     }
-    return result.cleaned_text, source_notes, stats
+    return final_res.cleaned_text, stats
 
 
 def write_latest_markdown(
-    episode: dict, script_text: str, source_notes: str, stats: dict, feed_dir: Path
+    episode: dict, script_text: str, transcript_lines: list[str], stats: dict, feed_dir: Path
 ) -> str:
     feed_dir.mkdir(parents=True, exist_ok=True)
     docs_root = ROOT_DIR / "docs"
@@ -281,6 +347,7 @@ def write_latest_markdown(
     episode_id = hashlib.sha256(episode["guid"].encode("utf-8")).hexdigest()[:12]
     safe_title = episode["title"].replace('"', "'")
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    models_str = ", ".join(stats.get("models_used", []))
 
     md_content = (
         "---\n"
@@ -290,26 +357,32 @@ def write_latest_markdown(
         f'published_at: "{episode["published_at"]}"\n'
         f'generated_at: "{generated_at}"\n'
         f'char_count: {stats["chinese_chars"]}\n'
+        f'english_words: {stats["english_words"]}\n'
+        f'model_used: "{models_str}"\n'
         f'sha256: "{content_hash}"\n'
         "---\n\n"
         f"{script_text}\n"
     )
     (feed_dir / "latest.md").write_text(md_content, encoding="utf-8")
 
-    notes_md = (
+    transcript_md = (
         f"# {episode['podcast_name']} — {safe_title}\n\n"
         f"- 发布时间：{episode['published_at']}\n"
         f"- 生成时间：{generated_at}\n"
-        f"- 期号：{episode_id}\n\n"
-        "## 原播客真实要点笔记（供核验）\n\n"
-        f"{source_notes}\n"
+        f"- 期号：{episode_id}\n"
+        f"- 转写模型：faster-whisper `{stats.get('whisper_model', WHISPER_MODEL)}` (int8)\n"
+        f"- 英文词数：{stats['english_words']}\n\n"
+        "## 英文原声逐字稿（100% 原始转写，供核验）\n\n"
+        + "\n".join(transcript_lines)
+        + "\n"
     )
-    (feed_dir / "notes.md").write_text(notes_md, encoding="utf-8")
+    (feed_dir / "transcript_en.md").write_text(transcript_md, encoding="utf-8")
 
     (feed_dir / "index.html").write_text(
         f"<!doctype html><meta charset='utf-8'><title>Arsenal CN Script</title>"
         f"<p>Latest episode: {safe_title} ({episode['published_at']})</p>"
-        f"<p><a href='./latest.md'>latest.md</a> | <a href='./notes.md'>notes.md (事实核验笔记)</a></p>\n",
+        f"<p><a href='./latest.md'>latest.md</a> | "
+        f"<a href='./transcript_en.md'>transcript_en.md (英文原声逐字稿，100%可核验)</a></p>\n",
         encoding="utf-8",
     )
     return episode_id
@@ -353,9 +426,10 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmpdir:
         mp3_path = Path(tmpdir) / "episode.mp3"
         download_audio(target["audio_url"], mp3_path)
-        script_text, source_notes, stats = generate_script_with_gemini(target, mp3_path)
+        transcript_lines, total_words = transcribe_audio_with_whisper(mp3_path)
 
-    episode_id = write_latest_markdown(target, script_text, source_notes, stats, feed_dir)
+    script_text, stats = translate_transcript_with_gemini(target, transcript_lines, total_words)
+    episode_id = write_latest_markdown(target, script_text, transcript_lines, stats, feed_dir)
     print(f"Published latest.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
 
     if not args.force_latest and state["queue"]:

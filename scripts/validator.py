@@ -26,7 +26,7 @@ class ValidationResult:
         return len(self.errors) == 0
 
 
-def clean_and_validate(raw_text: str, min_chars: int = 2200) -> ValidationResult:
+def clean_and_validate(raw_text: str, allow_empty: bool = False) -> ValidationResult:
     """Normalize speaker tags, strip markdown/stage directions, and validate output."""
     cleaned_lines: list[str] = []
     speaker_a = 0
@@ -60,12 +60,8 @@ def clean_and_validate(raw_text: str, min_chars: int = 2200) -> ValidationResult
     chinese_chars = len(CHINESE_CHAR_RE.findall(cleaned_text))
 
     errors: list[str] = []
-    if len(cleaned_lines) < 20:
-        errors.append(f"对话轮次过少（仅 {len(cleaned_lines)} 行，要求 >= 20 行）")
-    if speaker_a < 5 or speaker_b < 5:
-        errors.append(f"双人分配失衡（A={speaker_a} 行, B={speaker_b} 行）")
-    if chinese_chars < min_chars:
-        errors.append(f"中文总字数不足（当前 {chinese_chars} 字，要求 >= {min_chars} 字）")
+    if not allow_empty and len(cleaned_lines) == 0:
+        errors.append("未解析到任何有效的 [主播A]/[主播B] 对话行")
 
     return ValidationResult(
         cleaned_text=cleaned_text,
