@@ -2,8 +2,8 @@ name: Daily Arsenal CN Script
 
 on:
   schedule:
-    # 每天 UTC 20:30 = 北京时间 04:30 自动执行（留出缓冲给 05:15 的 Muse 配音）
-    - cron: '30 20 * * *'
+    # 每天 UTC 20:15 = 北京时间 04:15 自动执行（为 CPU 声纹分离 + 翻译预留充足时间给 05:15 的 Muse）
+    - cron: '15 20 * * *'
   workflow_dispatch:
     inputs:
       force_latest:
@@ -37,7 +37,7 @@ permissions:
 jobs:
   generate-script:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -48,19 +48,28 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Install ffmpeg (if missing)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
 
-      - name: Cache faster-whisper model
+      - name: Install dependencies (CPU PyTorch + pipeline)
+        run: |
+          pip install --no-cache-dir torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Cache faster-whisper and pyannote models
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-small-en-v1
+          key: whisper-small-en-pyannote-v1
 
       - name: Run podcast script pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
           SECRET_FEED_PATH: ${{ secrets.SECRET_FEED_PATH }}
           TRANSLATION_PROVIDER: ${{ github.event.inputs.translation_provider || 'auto' }}
         run: |

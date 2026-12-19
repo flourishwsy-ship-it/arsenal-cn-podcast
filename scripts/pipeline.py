@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -36,6 +37,8 @@ DEEPSEEK_API_URL = os.environ.get("DEEPSEEK_API_URL", "https://api.deepseek.com/
 DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 TRANSLATION_PROVIDER = os.environ.get("TRANSLATION_PROVIDER", "auto").strip().lower()
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
+PYANNOTE_MODEL = os.environ.get("PYANNOTE_MODEL", "pyannote/speaker-diarization-3.1")
+MAX_DIARIZATION_SPEAKERS = int(os.environ.get("MAX_DIARIZATION_SPEAKERS", "4"))
 CHUNK_TARGET_WORDS = int(os.environ.get("CHUNK_TARGET_WORDS", "1800"))
 CHUNK_SLEEP_SEC = float(os.environ.get("CHUNK_SLEEP_SEC", "6"))
 MAX_AUDIO_BYTES = 300 * 1024 * 1024
@@ -161,8 +164,8 @@ def format_timestamp(seconds: float) -> str:
     return f"{minutes:02d}:{secs:02d}"
 
 
-def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[str], int]:
-    """Transcribe English podcast audio verbatim using faster-whisper on CPU."""
+def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[dict], int]:
+    """Transcribe English podcast audio verbatim with timestamps using faster-whisper on CPU."""
     from faster_whisper import WhisperModel
 
     print(f"Loading faster-whisper model ({WHISPER_MODEL}, cpu/int8)...")
@@ -175,20 +178,112 @@ def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[str], int]:
     )
     print(f"Detected audio duration: {format_timestamp(getattr(info, 'duration', 0.0))}")
 
-    lines: list[str] = []
+    seg_items: list[dict] = []
     total_words = 0
     for seg in segments:
         text = (seg.text or "").strip()
         if not text:
             continue
         total_words += len(text.split())
-        lines.append(f"[{format_timestamp(seg.start)}] {text}")
+        seg_items.append(
+            {
+                "start": float(seg.start),
+                "end": float(seg.end),
+                "text": text,
+            }
+        )
 
-    if not lines:
+    if not seg_items:
         raise RuntimeError("faster-whisper produced an empty transcript")
 
-    print(f"Transcription complete: {len(lines)} segments, {total_words} words")
-    return lines, total_words
+    print(f"Transcription complete: {len(seg_items)} segments, {total_words} words")
+    return seg_items, total_words
+
+
+def diarize_audio_with_pyannote(audio_path: Path, hf_token: str) -> list[tuple[float, float, str]]:
+    """Run PyAnnote speaker diarization on CPU using a 16kHz mono WAV copy."""
+    from pyannote.audio import Pipeline
+
+    with tempfile.TemporaryDirectory() as wav_tmp:
+        wav_path = Path(wav_tmp) / "audio_16k.wav"
+        print("Converting audio to 16kHz mono WAV for PyAnnote...")
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(audio_path),
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                str(wav_path),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+        print(f"Loading PyAnnote pipeline ({PYANNOTE_MODEL})...")
+        pipeline = Pipeline.from_pretrained(PYANNOTE_MODEL, use_auth_token=hf_token)
+        print(f"Running speaker diarization (1-{MAX_DIARIZATION_SPEAKERS} speakers)...")
+        diarization = pipeline(
+            str(wav_path),
+            min_speakers=1,
+            max_speakers=MAX_DIARIZATION_SPEAKERS,
+        )
+
+    turns: list[tuple[float, float, str]] = []
+    for turn, _, speaker in diarization.itertracks(yield_label=True):
+        turns.append((float(turn.start), float(turn.end), str(speaker)))
+    turns.sort(key=lambda item: item[0])
+    unique_speakers = len({spk for _, _, spk in turns})
+    print(f"Diarization complete: {len(turns)} turns, {unique_speakers} speakers detected")
+    return turns
+
+
+def align_segments_with_speakers(
+    segments: list[dict], turns: list[tuple[float, float, str]]
+) -> tuple[list[str], bool]:
+    """Attach speaker tags to Whisper segments by maximum timestamp overlap."""
+    if not turns:
+        lines = [f"[{format_timestamp(s['start'])}] {s['text']}" for s in segments]
+        return lines, False
+
+    raw_assigned: list[str] = []
+    speaker_durations: dict[str, float] = {}
+    for seg in segments:
+        s_start, s_end = seg["start"], seg["end"]
+        overlaps: dict[str, float] = {}
+        for t_start, t_end, spk in turns:
+            if t_end <= s_start:
+                continue
+            if t_start >= s_end:
+                break
+            ov = min(s_end, t_end) - max(s_start, t_start)
+            if ov > 0:
+                overlaps[spk] = overlaps.get(spk, 0.0) + ov
+        if overlaps:
+            best_spk = max(overlaps.items(), key=lambda kv: kv[1])[0]
+        else:
+            mid = (s_start + s_end) / 2.0
+            best_spk = min(
+                turns,
+                key=lambda item: min(abs(item[0] - mid), abs(item[1] - mid)),
+            )[2]
+        raw_assigned.append(best_spk)
+        speaker_durations[best_spk] = speaker_durations.get(best_spk, 0.0) + max(0.0, s_end - s_start)
+
+    # Remap detected speakers by speaking duration descending -> SPEAKER_00 is main host.
+    ordered_raw = [
+        spk for spk, _ in sorted(speaker_durations.items(), key=lambda kv: -kv[1])
+    ]
+    spk_map = {raw: f"SPEAKER_{idx:02d}" for idx, raw in enumerate(ordered_raw)}
+
+    lines: list[str] = []
+    for seg, raw_spk in zip(segments, raw_assigned):
+        lines.append(f"[{format_timestamp(seg['start'])}] [{spk_map[raw_spk]}] {seg['text']}")
+    return lines, True
 
 
 def chunk_transcript_lines(lines: list[str], target_words: int = CHUNK_TARGET_WORDS) -> list[str]:
@@ -428,6 +523,7 @@ def write_latest_markdown(
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     models_str = ", ".join(stats.get("models_used", []))
     speakers_str = ", ".join(stats.get("speakers_used", []))
+    diarization_mode = "pyannote" if stats.get("diarized") else "none"
 
     md_content = (
         "---\n"
@@ -439,6 +535,7 @@ def write_latest_markdown(
         f'char_count: {stats["chinese_chars"]}\n'
         f'english_words: {stats["english_words"]}\n'
         f'speakers_used: "{speakers_str}"\n'
+        f'diarization: "{diarization_mode}"\n'
         f'model_used: "{models_str}"\n'
         f'sha256: "{content_hash}"\n'
         "---\n\n"
@@ -452,6 +549,7 @@ def write_latest_markdown(
         f"- 生成时间：{generated_at}\n"
         f"- 期号：{episode_id}\n"
         f"- 转写模型：faster-whisper `{stats.get('whisper_model', WHISPER_MODEL)}` (int8)\n"
+        f"- 声纹分离：{diarization_mode}\n"
         f"- 英文词数：{stats['english_words']}\n\n"
         "## 英文原声逐字稿（100% 原始转写，供核验）\n\n"
         + "\n".join(transcript_lines)
@@ -504,12 +602,24 @@ def main() -> int:
     feed_subpath = os.environ.get("SECRET_FEED_PATH", "arsenal-cn-feed").strip("/") or "arsenal-cn-feed"
     feed_dir = ROOT_DIR / "docs" / feed_subpath
 
+    diarized = False
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
     with tempfile.TemporaryDirectory() as tmpdir:
         mp3_path = Path(tmpdir) / "episode.mp3"
         download_audio(target["audio_url"], mp3_path)
-        transcript_lines, total_words = transcribe_audio_with_whisper(mp3_path)
+        seg_items, total_words = transcribe_audio_with_whisper(mp3_path)
+        turns: list[tuple[float, float, str]] = []
+        if hf_token:
+            try:
+                turns = diarize_audio_with_pyannote(mp3_path, hf_token)
+            except Exception as exc:
+                print(f"Warning: PyAnnote diarization failed, falling back to text-only speakers: {exc}")
+        else:
+            print("HF_TOKEN not set; skipping PyAnnote diarization (using text-only speaker inference).")
+        transcript_lines, diarized = align_segments_with_speakers(seg_items, turns)
 
     script_text, stats = translate_transcript(target, transcript_lines, total_words)
+    stats["diarized"] = diarized
     episode_id = write_latest_markdown(target, script_text, transcript_lines, stats, feed_dir)
     print(f"Published latest.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
 
