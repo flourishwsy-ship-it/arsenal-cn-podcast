@@ -82,6 +82,7 @@ def fetch_new_episodes(
     state: dict,
     force_latest: bool = False,
     feed_id: str | None = None,
+    episode_guid: str | None = None,
 ) -> list[dict]:
     """Scan configured RSS feeds and return candidate episodes not yet processed."""
     processed = set(state.get("processed_guids", []))
@@ -107,16 +108,22 @@ def fetch_new_episodes(
             continue
 
         # On first run or --force-latest, only consider the newest episode per feed.
-        scan_entries = entries[:1] if (is_initial_run or force_latest) else entries[:8]
+        scan_entries = (
+            entries[:15]
+            if episode_guid
+            else (entries[:1] if (is_initial_run or force_latest) else entries[:8])
+        )
         for entry in scan_entries:
             guid = entry.get("id") or entry.get("link") or entry.get("title")
             audio_url = extract_audio_url(entry)
             if not guid or not audio_url:
                 continue
-            pub_ts = parse_entry_timestamp(entry)
-            if not is_initial_run and not force_latest and pub_ts < cutoff_ts:
+            if episode_guid and guid != episode_guid:
                 continue
-            if not force_latest and (guid in processed or guid in queued_guids):
+            pub_ts = parse_entry_timestamp(entry)
+            if not episode_guid and not is_initial_run and not force_latest and pub_ts < cutoff_ts:
+                continue
+            if not episode_guid and not force_latest and (guid in processed or guid in queued_guids):
                 continue
 
             candidates.append(
@@ -510,7 +517,12 @@ def translate_transcript(
 
 
 def write_latest_markdown(
-    episode: dict, script_text: str, transcript_lines: list[str], stats: dict, feed_dir: Path
+    episode: dict,
+    script_text: str,
+    transcript_lines: list[str],
+    stats: dict,
+    feed_dir: Path,
+    output_stem: str = "latest",
 ) -> str:
     feed_dir.mkdir(parents=True, exist_ok=True)
     docs_root = ROOT_DIR / "docs"
@@ -541,7 +553,10 @@ def write_latest_markdown(
         "---\n\n"
         f"{script_text}\n"
     )
-    (feed_dir / "latest.md").write_text(md_content, encoding="utf-8")
+    stem = (output_stem or "latest").strip() or "latest"
+    md_filename = f"{stem}.md"
+    transcript_filename = "transcript_en.md" if stem == "latest" else f"{stem}_transcript_en.md"
+    (feed_dir / md_filename).write_text(md_content, encoding="utf-8")
 
     transcript_md = (
         f"# {episode['podcast_name']} — {safe_title}\n\n"
@@ -555,15 +570,16 @@ def write_latest_markdown(
         + "\n".join(transcript_lines)
         + "\n"
     )
-    (feed_dir / "transcript_en.md").write_text(transcript_md, encoding="utf-8")
+    (feed_dir / transcript_filename).write_text(transcript_md, encoding="utf-8")
 
-    (feed_dir / "index.html").write_text(
-        f"<!doctype html><meta charset='utf-8'><title>Arsenal CN Script</title>"
-        f"<p>Latest episode: {safe_title} ({episode['published_at']})</p>"
-        f"<p><a href='./latest.md'>latest.md</a> | "
-        f"<a href='./transcript_en.md'>transcript_en.md (英文原声逐字稿，100%可核验)</a></p>\n",
-        encoding="utf-8",
-    )
+    if stem == "latest":
+        (feed_dir / "index.html").write_text(
+            f"<!doctype html><meta charset='utf-8'><title>Arsenal CN Script</title>"
+            f"<p>Latest episode: {safe_title} ({episode['published_at']})</p>"
+            f"<p><a href='./latest.md'>latest.md</a> | "
+            f"<a href='./transcript_en.md'>transcript_en.md (英文原声逐字稿，100%可核验)</a></p>\n",
+            encoding="utf-8",
+        )
     return episode_id
 
 
@@ -572,6 +588,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Only fetch RSS and print queue")
     parser.add_argument("--force-latest", action="store_true", help="Force process newest episode")
     parser.add_argument("--feed-id", default="", help="Optional feed id (arsecast, arsenal_vision, handbrake_off)")
+    parser.add_argument("--episode-guid", default="", help="Optional exact episode GUID to process")
+    parser.add_argument("--output-stem", default="latest", help="Output markdown filename stem without .md")
     args = parser.parse_args()
 
     config = load_json(CONFIG_PATH, {})
@@ -581,10 +599,16 @@ def main() -> int:
     )
 
     feed_id = args.feed_id.strip() or None
+    episode_guid = args.episode_guid.strip() or None
+    output_stem = args.output_stem.strip() or "latest"
     new_candidates = fetch_new_episodes(
-        config, state, force_latest=args.force_latest, feed_id=feed_id
+        config,
+        state,
+        force_latest=args.force_latest,
+        feed_id=feed_id,
+        episode_guid=episode_guid,
     )
-    if args.force_latest and new_candidates:
+    if (args.force_latest or episode_guid) and new_candidates:
         target = new_candidates[0]
     else:
         state["queue"].extend(new_candidates)
@@ -620,21 +644,24 @@ def main() -> int:
 
     script_text, stats = translate_transcript(target, transcript_lines, total_words)
     stats["diarized"] = diarized
-    episode_id = write_latest_markdown(target, script_text, transcript_lines, stats, feed_dir)
-    print(f"Published latest.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
+    episode_id = write_latest_markdown(
+        target, script_text, transcript_lines, stats, feed_dir, output_stem=output_stem
+    )
+    print(f"Published {output_stem}.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
 
-    if not args.force_latest and state["queue"]:
+    if not args.force_latest and not episode_guid and state["queue"]:
         state["queue"].pop(0)
     if target["guid"] not in state["processed_guids"]:
         state["processed_guids"].append(target["guid"])
         state["processed_guids"] = state["processed_guids"][-100:]
-    state["last_published"] = {
-        "episode_id": episode_id,
-        "podcast": target["podcast_name"],
-        "title": target["title"],
-        "published_at": target["published_at"],
-        "stats": stats,
-    }
+    if output_stem == "latest":
+        state["last_published"] = {
+            "episode_id": episode_id,
+            "podcast": target["podcast_name"],
+            "title": target["title"],
+            "published_at": target["published_at"],
+            "stats": stats,
+        }
     save_json(STATE_PATH, state)
     return 0
 

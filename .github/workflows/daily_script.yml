@@ -30,6 +30,16 @@ on:
           - 'auto'
           - 'gemini'
           - 'deepseek'
+      episode_guid:
+        description: '指定单集 GUID（留空按默认队列）'
+        required: false
+        default: ''
+        type: string
+      output_stem:
+        description: '输出文件名（不含 .md，默认 latest，避免覆盖）'
+        required: false
+        default: 'latest'
+        type: string
 
 permissions:
   contents: write
@@ -80,6 +90,12 @@ jobs:
           fi
           if [ -n "${{ github.event.inputs.feed_id }}" ]; then
             ARGS="$ARGS --feed-id ${{ github.event.inputs.feed_id }}"
+          fi
+          if [ -n "${{ github.event.inputs.episode_guid }}" ]; then
+            ARGS="$ARGS --episode-guid ${{ github.event.inputs.episode_guid }}"
+          fi
+          if [ -n "${{ github.event.inputs.output_stem }}" ]; then
+            ARGS="$ARGS --output-stem ${{ github.event.inputs.output_stem }}"
           fi
           python scripts/pipeline.py $ARGS
 
