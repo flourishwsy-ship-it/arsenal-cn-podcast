@@ -2,8 +2,8 @@ name: Daily Arsenal CN Script
 
 on:
   schedule:
-    # 每天 UTC 20:15 = 北京时间 04:15 自动执行（为 CPU 声纹分离 + 翻译预留充足时间给 05:15 的 Muse）
-    - cron: '15 20 * * *'
+    # 每天 UTC 19:00 = 北京时间 03:00 自动执行（为 CPU PyAnnote 声纹分离 + 翻译预留充足时间给 05:15 的 Muse）
+    - cron: '0 19 * * *'
   workflow_dispatch:
     inputs:
       force_latest:
@@ -52,7 +52,7 @@ permissions:
 jobs:
   generate-script:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
