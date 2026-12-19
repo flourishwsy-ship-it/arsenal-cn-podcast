@@ -2,11 +2,10 @@
 
 在生成中文播客剧本时，以下专有名词、球员绰号与足球术语必须严格按本表翻译，严禁直译或音译走样：
 
-## 1. 教练、管理层与核心球员
+## 1. 教练、管理层与常见译名参考（仅在原音频实际提及时使用，严禁硬凑！）
 - Mikel / Arteta -> 阿尔特塔（或塔子、塔帅）
 - Andrea Berta -> 贝尔塔
 - Big Gabi / Gabriel Magalhães -> 大加布（或加布里埃尔）
-- Gabi / Martinelli -> 马丁内利（注意区分大加布与马丁内利）
 - Bukayo / Saka -> 萨卡
 - Martin / Odegaard -> 厄德高
 - William / Saliba -> 萨利巴
@@ -14,10 +13,8 @@
 - Jurrien / Timber -> 廷贝尔
 - Riccardo / Calafiori -> 卡拉菲奥里
 - Myles / MLS / Lewis-Skelly -> 斯凯利
-- Ethan / Nwaneri -> 恩瓦内里
 - Kai / Havertz -> 哈弗茨
 - David / Raya -> 拉亚
-- Leandro / Trossard -> 特罗萨德
 - Ben White -> 本·怀特
 - Mikel Merino -> 梅里诺
 - Martin Zubimendi -> 苏比门迪
@@ -28,6 +25,12 @@
 - Cristhian Mosquera -> 莫斯克拉
 - Max Dowman -> 道曼
 - Arsene Wenger -> 温格
+
+## 1.5 已离队或外租球员（2026-27 赛季重要纠偏！严禁当作阿森纳现役主力提起）
+- Leandro Trossard -> 特罗萨德（**2026 年 7 月已永久转会贝西克塔斯**）
+- Gabriel Martinelli -> 马丁内利（**2026 年 9 月已永久转会利雅得新月**）
+- Ethan Nwaneri -> 恩瓦内里（**2026 年 9 月已外租多特蒙德**）
+> 除非原播客音频明确聊到他们的转会/外租近况或回顾过往赛季，否则**绝对禁止**在当前比赛和阵容分析中提到上面三人！
 
 ## 2. 播客主播与常见嘉宾（可在开场顺嘴提一句来源）
 - Andrew Mangan / Arseblog -> 安德鲁
