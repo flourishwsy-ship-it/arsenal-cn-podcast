@@ -32,6 +32,9 @@ DEFAULT_CANDIDATE_MODELS = [
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
 ]
+DEEPSEEK_API_URL = os.environ.get("DEEPSEEK_API_URL", "https://api.deepseek.com/chat/completions")
+DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
+TRANSLATION_PROVIDER = os.environ.get("TRANSLATION_PROVIDER", "auto").strip().lower()
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
 CHUNK_TARGET_WORDS = int(os.environ.get("CHUNK_TARGET_WORDS", "1800"))
 CHUNK_SLEEP_SEC = float(os.environ.get("CHUNK_SLEEP_SEC", "6"))
@@ -240,13 +243,86 @@ def generate_with_retry(
     raise RuntimeError(f"All Gemini models failed. Last error: {last_exc}")
 
 
-def translate_transcript_with_gemini(
+def call_deepseek_with_retry(prompt_text: str, api_key: str) -> tuple[str, str]:
+    """Call DeepSeek Chat Completions API with transient 429/5xx backoff."""
+    last_exc: Exception | None = None
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": DEEPSEEK_MODEL,
+        "messages": [{"role": "user", "content": prompt_text}],
+        "temperature": 0.2,
+        "max_tokens": 8192,
+    }
+    for attempt, wait_sec in enumerate((10, 25, 0), start=1):
+        try:
+            print(f"Calling DeepSeek model {DEEPSEEK_MODEL} (attempt {attempt}/3)...")
+            resp = requests.post(
+                DEEPSEEK_API_URL,
+                headers=headers,
+                json=payload,
+                timeout=180,
+            )
+            if resp.status_code in (429, 500, 502, 503, 504) and wait_sec > 0:
+                print(f"DeepSeek transient HTTP {resp.status_code}, retrying in {wait_sec}s...")
+                time.sleep(wait_sec)
+                continue
+            resp.raise_for_status()
+            data = resp.json()
+            content = data["choices"][0]["message"]["content"]
+            return content, f"deepseek:{DEEPSEEK_MODEL}"
+        except Exception as exc:
+            last_exc = exc
+            if wait_sec > 0:
+                print(f"DeepSeek error: {str(exc)[:120]}. Retrying in {wait_sec}s...")
+                time.sleep(wait_sec)
+                continue
+            break
+    raise RuntimeError(f"DeepSeek API failed. Last error: {last_exc}")
+
+
+def translate_chunk_text(
+    prompt_text: str,
+    gemini_client: genai.Client | None,
+    candidate_models: list[str],
+    unavailable_models: set[str],
+    deepseek_key: str,
+) -> tuple[str, str]:
+    """Translate one chunk using configured provider with Gemini -> DeepSeek fallback."""
+    if TRANSLATION_PROVIDER == "deepseek":
+        if not deepseek_key:
+            raise RuntimeError("TRANSLATION_PROVIDER=deepseek but DEEPSEEK_API_KEY is missing")
+        return call_deepseek_with_retry(prompt_text, deepseek_key)
+
+    last_exc: Exception | None = None
+    if gemini_client is not None:
+        try:
+            resp, used_model = generate_with_retry(
+                gemini_client, [prompt_text], candidate_models, unavailable_models
+            )
+            return (resp.text or ""), f"gemini:{used_model}"
+        except Exception as exc:
+            last_exc = exc
+            if TRANSLATION_PROVIDER != "gemini" and deepseek_key:
+                print(f"Gemini failed ({str(exc)[:120]}), falling back to DeepSeek API...")
+                return call_deepseek_with_retry(prompt_text, deepseek_key)
+            raise
+
+    if deepseek_key:
+        return call_deepseek_with_retry(prompt_text, deepseek_key)
+    raise RuntimeError(f"No translation provider available. Last error: {last_exc}")
+
+
+def translate_transcript(
     episode: dict, transcript_lines: list[str], total_words: int
 ) -> tuple[str, dict]:
-    """Translate verbatim English transcript chunks 1:1 into Chinese dual-host lines."""
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY environment variable")
+    """Translate verbatim English transcript chunks 1:1 into Chinese speaker-tagged lines."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if not api_key and not deepseek_key:
+        raise RuntimeError("Missing both GEMINI_API_KEY and DEEPSEEK_API_KEY")
 
     glossary = GLOSSARY_PATH.read_text(encoding="utf-8")
     prompt_rules = PROMPT_PATH.read_text(encoding="utf-8")
@@ -256,9 +332,12 @@ def translate_transcript_with_gemini(
 
     chunks = chunk_transcript_lines(transcript_lines, target_words=CHUNK_TARGET_WORDS)
     total_chunks = len(chunks)
-    print(f"Translating {total_chunks} transcript chunks (target ~{CHUNK_TARGET_WORDS} words/chunk)...")
+    print(
+        f"Translating {total_chunks} transcript chunks (provider={TRANSLATION_PROVIDER}, "
+        f"target ~{CHUNK_TARGET_WORDS} words/chunk)..."
+    )
 
-    client = genai.Client(api_key=api_key)
+    gemini_client = genai.Client(api_key=api_key) if api_key else None
     all_lines: list[str] = []
     previous_tail = ""
 
@@ -266,7 +345,7 @@ def translate_transcript_with_gemini(
         tail_section = ""
         if previous_tail:
             tail_section = (
-                "【上一段末尾 3 句（仅用于保持 [主播A]/[主播B] 说话人连续性，禁止重复翻译）】：\n"
+                "【上一段末尾 5 句（仅用于保持 [主播A/B/C/D] 说话人连续性，禁止重复翻译）】：\n"
                 f"{previous_tail}\n\n"
             )
 
@@ -282,12 +361,12 @@ def translate_transcript_with_gemini(
             f"{chunk_text}\n"
         )
         print(f"Translating chunk {idx}/{total_chunks}...")
-        resp, used_model = generate_with_retry(
-            client, [chunk_prompt], candidate_models, unavailable_models
+        raw_text, used_model = translate_chunk_text(
+            chunk_prompt, gemini_client, candidate_models, unavailable_models, deepseek_key
         )
         used_models.add(used_model)
 
-        raw_text = (resp.text or "").strip()
+        raw_text = raw_text.strip()
         if raw_text == "SKIP_AD_ONLY":
             print(f"Chunk {idx}/{total_chunks} was ad-only; skipped.")
             continue
@@ -297,14 +376,14 @@ def translate_transcript_with_gemini(
             print(f"Chunk {idx}/{total_chunks} format invalid ({chunk_res.errors}); retrying once...")
             fix_prompt = (
                 f"{chunk_prompt}\n\n"
-                "【格式提醒】：刚才的输出未能解析出 `[主播A] ` / `[主播B] ` 对话行。"
-                "请严格每行以 `[主播A] ` 或 `[主播B] ` 开头，不要输出任何标题或说明。"
+                "【格式提醒】：刚才的输出未能解析出 `[主播A]`/`[主播B]`/`[主播C]`/`[主播D]` 对话行。"
+                "请严格每行以 `[主播A] `、`[主播B] `、`[主播C] ` 或 `[主播D] ` 开头，不要输出任何标题或说明。"
             )
-            retry_resp, used_model = generate_with_retry(
-                client, [fix_prompt], candidate_models, unavailable_models
+            retry_raw, used_model = translate_chunk_text(
+                fix_prompt, gemini_client, candidate_models, unavailable_models, deepseek_key
             )
             used_models.add(used_model)
-            retry_raw = (retry_resp.text or "").strip()
+            retry_raw = retry_raw.strip()
             if retry_raw == "SKIP_AD_ONLY":
                 continue
             chunk_res = clean_and_validate(retry_raw, allow_empty=False)
@@ -313,9 +392,9 @@ def translate_transcript_with_gemini(
 
         chunk_lines = chunk_res.cleaned_text.splitlines()
         all_lines.extend(chunk_lines)
-        previous_tail = "\n".join(chunk_lines[-3:])
+        previous_tail = "\n".join(chunk_lines[-5:])
 
-        if idx < total_chunks and CHUNK_SLEEP_SEC > 0:
+        if idx < total_chunks and CHUNK_SLEEP_SEC > 0 and used_model.startswith("gemini:"):
             time.sleep(CHUNK_SLEEP_SEC)
 
     final_res = clean_and_validate("\n".join(all_lines), allow_empty=False)
@@ -324,8 +403,8 @@ def translate_transcript_with_gemini(
 
     stats = {
         "total_lines": final_res.total_lines,
-        "speaker_a_lines": final_res.speaker_a_lines,
-        "speaker_b_lines": final_res.speaker_b_lines,
+        "speaker_counts": final_res.speaker_counts,
+        "speakers_used": sorted(final_res.speaker_counts.keys()),
         "chinese_chars": final_res.chinese_chars,
         "english_words": total_words,
         "chunks": total_chunks,
@@ -348,6 +427,7 @@ def write_latest_markdown(
     safe_title = episode["title"].replace('"', "'")
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     models_str = ", ".join(stats.get("models_used", []))
+    speakers_str = ", ".join(stats.get("speakers_used", []))
 
     md_content = (
         "---\n"
@@ -358,6 +438,7 @@ def write_latest_markdown(
         f'generated_at: "{generated_at}"\n'
         f'char_count: {stats["chinese_chars"]}\n'
         f'english_words: {stats["english_words"]}\n'
+        f'speakers_used: "{speakers_str}"\n'
         f'model_used: "{models_str}"\n'
         f'sha256: "{content_hash}"\n'
         "---\n\n"
@@ -428,7 +509,7 @@ def main() -> int:
         download_audio(target["audio_url"], mp3_path)
         transcript_lines, total_words = transcribe_audio_with_whisper(mp3_path)
 
-    script_text, stats = translate_transcript_with_gemini(target, transcript_lines, total_words)
+    script_text, stats = translate_transcript(target, transcript_lines, total_words)
     episode_id = write_latest_markdown(target, script_text, transcript_lines, stats, feed_dir)
     print(f"Published latest.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
 

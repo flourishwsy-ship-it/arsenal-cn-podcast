@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 SPEAKER_LINE_RE = re.compile(
-    r"^\s*(?:[-*#]+\s*)?(?:\*{1,2})?(?:\[?\s*主播\s*([ABab])\s*\]?)(?:\*{1,2})?\s*[:：]?\s*(.+)$"
+    r"^\s*(?:[-*#]+\s*)?(?:\*{1,2})?(?:\[?\s*主播\s*([ABCDabcd])\s*\]?)(?:\*{1,2})?\s*[:：]?\s*(.+)$"
 )
 STAGE_DIR_RE = re.compile(r"（[^）]{1,15}）|\([^)]{1,20}\)")
 CHINESE_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -16,8 +16,7 @@ CHINESE_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
 class ValidationResult:
     cleaned_text: str
     total_lines: int
-    speaker_a_lines: int
-    speaker_b_lines: int
+    speaker_counts: dict[str, int]
     chinese_chars: int
     errors: list[str]
 
@@ -29,8 +28,7 @@ class ValidationResult:
 def clean_and_validate(raw_text: str, allow_empty: bool = False) -> ValidationResult:
     """Normalize speaker tags, strip markdown/stage directions, and validate output."""
     cleaned_lines: list[str] = []
-    speaker_a = 0
-    speaker_b = 0
+    speaker_counts: dict[str, int] = {}
 
     for raw_line in raw_text.splitlines():
         line = raw_line.strip()
@@ -49,11 +47,7 @@ def clean_and_validate(raw_text: str, allow_empty: bool = False) -> ValidationRe
         if not content:
             continue
 
-        if speaker == "A":
-            speaker_a += 1
-        else:
-            speaker_b += 1
-
+        speaker_counts[speaker] = speaker_counts.get(speaker, 0) + 1
         cleaned_lines.append(f"[主播{speaker}] {content}")
 
     cleaned_text = "\n".join(cleaned_lines)
@@ -61,13 +55,12 @@ def clean_and_validate(raw_text: str, allow_empty: bool = False) -> ValidationRe
 
     errors: list[str] = []
     if not allow_empty and len(cleaned_lines) == 0:
-        errors.append("未解析到任何有效的 [主播A]/[主播B] 对话行")
+        errors.append("未解析到任何有效的 [主播A/B/C/D] 对话行")
 
     return ValidationResult(
         cleaned_text=cleaned_text,
         total_lines=len(cleaned_lines),
-        speaker_a_lines=speaker_a,
-        speaker_b_lines=speaker_b,
+        speaker_counts=speaker_counts,
         chinese_chars=chinese_chars,
         errors=errors,
     )

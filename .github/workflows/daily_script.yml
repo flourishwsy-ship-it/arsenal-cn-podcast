@@ -21,6 +21,15 @@ on:
           - arsenal_vision
           - handbrake_off
           - arsecast
+      translation_provider:
+        description: '翻译引擎（auto=免费Gemini优先+DeepSeek兜底）'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - 'auto'
+          - 'gemini'
+          - 'deepseek'
 
 permissions:
   contents: write
@@ -51,7 +60,9 @@ jobs:
       - name: Run podcast script pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           SECRET_FEED_PATH: ${{ secrets.SECRET_FEED_PATH }}
+          TRANSLATION_PROVIDER: ${{ github.event.inputs.translation_provider || 'auto' }}
         run: |
           ARGS=""
           if [ "${{ github.event.inputs.force_latest }}" = "true" ]; then
