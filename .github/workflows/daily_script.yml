@@ -57,7 +57,8 @@ jobs:
       - name: Install dependencies (CPU PyTorch + pipeline)
         run: |
           pip install --no-cache-dir torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt
+          printf "torch==2.5.1\ntorchaudio==2.5.1\n" > /tmp/torch-constraints.txt
+          pip install --no-cache-dir -c /tmp/torch-constraints.txt -r requirements.txt
 
       - name: Cache faster-whisper and pyannote models
         uses: actions/cache@v4
