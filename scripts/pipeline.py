@@ -163,22 +163,13 @@ def generate_with_retry(client: genai.Client, contents: list, models: list[str])
     raise RuntimeError(f"All Gemini models failed. Last error: {last_exc}")
 
 
-def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, dict]:
+def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, str, dict]:
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable")
 
     glossary = GLOSSARY_PATH.read_text(encoding="utf-8")
     prompt_rules = PROMPT_PATH.read_text(encoding="utf-8")
-    full_prompt = (
-        f"{prompt_rules}\n\n"
-        f"---\n{glossary}\n---\n\n"
-        f"本期原节目名称：{episode['podcast_name']}\n"
-        f"本期原标题：{episode['title']}\n"
-        f"发布时间：{episode['published_at']}\n\n"
-        "请完整收听上传的音频，直接输出合规的中文双人对谈剧本："
-    )
-
     candidate_models = list(
         dict.fromkeys([MODEL_NAME, "gemini-3.5-flash", "gemini-2.5-flash-lite"])
     )
@@ -193,57 +184,94 @@ def generate_script_with_gemini(episode: dict, audio_path: Path) -> tuple[str, d
         if uploaded.state.name != "ACTIVE":
             raise RuntimeError(f"Gemini file processing failed: {uploaded.state.name}")
 
-        part1_prompt = (
-            f"{full_prompt}\n"
-            "【本次仅写上半场（第1/2部分）】：请重点覆盖原节目**前半段**的话题、核心争议、战术细节与吐槽，"
-            "写满 **3,800 到 4,500 汉字**。讲完前半段后自然停在话题过渡处，**不要说再见或总结收尾**。"
+        # Step 1: Extract grounded factual notes from the audio ONLY (no dialogue invention).
+        notes_prompt = (
+            f"请完整收听这期英文阿森纳播客音频，按时间顺序用中文整理出一份**100% 忠实于原音频的详细要点笔记**。\n"
+            f"本期原节目名称：{episode['podcast_name']}\n"
+            f"本期原标题：{episode['title']}\n"
+            f"发布时间：{episode['published_at']}\n\n"
+            "【严格防脑补要求】：\n"
+            "1. 每条要点必须标出大致时间点 `[MM:SS]`，写清原主播/嘉宾实际提到的球员姓名、战术细节、比分/数据、转会/续约消息、观点分歧和具体吐槽。\n"
+            "2. **严禁脑补**：音频里没有真实提到的球员、比赛或旧阵容，一个字都不要写！\n"
+            "3. 请按时间段覆盖整期音频（从头到尾尽量详细，列出 25–45 条高密度要点），后续中文剧本将**完全依据这份笔记**改编，不得添加笔记外内容。\n\n"
+            f"译名参考（仅用于校准音频里真实出现过的词，禁止硬凑）：\n{glossary}"
         )
-        print("Generating Part 1 (first half)...")
-        resp1 = generate_with_retry(client, [uploaded, part1_prompt], candidate_models)
-        part1_res = clean_and_validate(resp1.text or "", min_chars=2400)
-
-        tail_context = "\n".join(part1_res.cleaned_text.splitlines()[-8:])
-        part2_prompt = (
-            f"{full_prompt}\n"
-            "【本次接着写下半场（第2/2部分）】：你们刚刚聊到下面这里：\n"
-            f"{tail_context}\n\n"
-            "请**紧接着上面的对话**无缝往下聊原节目**后半段**尚未覆盖的内容（球员逐个点评、数据/定位球/对手分析、嘉宾分歧、球迷问答与最终收尾），"
-            "同样写满 **3,800 到 4,500 汉字**。不要重复前半段已经聊过的内容，也不要重新开场打招呼。"
-        )
-        print("Generating Part 2 (second half)...")
-        resp2 = generate_with_retry(client, [uploaded, part2_prompt], candidate_models)
-
-        combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (resp2.text or "")
-        result = clean_and_validate(combined_raw, min_chars=5500)
-
-        if not result.ok:
-            print(f"Combined script below target ({result.errors}), expanding Part 2 once...")
-            fix_prompt = (
-                f"{part2_prompt}\n\n"
-                f"注意：刚才合并后总字数仍不足（{result.errors}）。"
-                "请把后半段再充分展开到 4,500 汉字以上，严格每行 `[主播A] ` 或 `[主播B] ` 开头。"
-            )
-            retry_resp2 = generate_with_retry(client, [uploaded, fix_prompt], candidate_models)
-            combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (retry_resp2.text or "")
-            result = clean_and_validate(combined_raw, min_chars=4500)
-            if not result.ok:
-                raise RuntimeError(f"Script validation failed after retry: {result.errors}")
-
-        stats = {
-            "total_lines": result.total_lines,
-            "speaker_a_lines": result.speaker_a_lines,
-            "speaker_b_lines": result.speaker_b_lines,
-            "chinese_chars": result.chinese_chars,
-        }
-        return result.cleaned_text, stats
+        print("Step 1/2: Extracting grounded factual notes from audio...")
+        notes_resp = generate_with_retry(client, [uploaded, notes_prompt], candidate_models)
+        source_notes = (notes_resp.text or "").strip()
+        if len(source_notes) < 400:
+            raise RuntimeError(f"Extracted source notes too short ({len(source_notes)} chars)")
+        print(f"Extracted notes length: {len(source_notes)} chars")
     finally:
         try:
             client.files.delete(name=uploaded.name)
         except Exception as exc:
             print(f"Warning: failed to delete remote Gemini file: {exc}")
 
+    # Step 2: Generate dual-host script strictly grounded in Step 1 notes (text-only, zero audio re-read).
+    grounded_base_prompt = (
+        f"{prompt_rules}\n\n"
+        f"---\n{glossary}\n---\n\n"
+        f"本期原节目名称：{episode['podcast_name']}\n"
+        f"本期原标题：{episode['title']}\n"
+        f"发布时间：{episode['published_at']}\n\n"
+        "【唯一允许使用的事实来源 — 原播客真实要点笔记】：\n"
+        f"{source_notes}\n\n"
+        "【铁律】：你只能展开、润色、讨论上面笔记中**明确出现过**的话题、球员、数据和观点。"
+        "**严禁引入任何笔记里没有出现的球员姓名、过时阵容或虚构比分。**"
+    )
 
-def write_latest_markdown(episode: dict, script_text: str, stats: dict, feed_dir: Path) -> str:
+    part1_prompt = (
+        f"{grounded_base_prompt}\n\n"
+        "【本次仅写上半场（第1/2部分）】：请完整覆盖上面笔记的**前半部分要点**，"
+        "充分展开口语讨论、细节剖析和情绪吐槽，写满 **3,500 到 4,200 汉字**。"
+        "讲完前半部分要点后自然停在话题过渡处，**不要说再见或总结收尾**。"
+    )
+    print("Step 2/2: Generating Part 1 from grounded notes...")
+    resp1 = generate_with_retry(client, [part1_prompt], candidate_models)
+    part1_res = clean_and_validate(resp1.text or "", min_chars=2200)
+
+    tail_context = "\n".join(part1_res.cleaned_text.splitlines()[-8:])
+    part2_prompt = (
+        f"{grounded_base_prompt}\n\n"
+        "【本次接着写下半场（第2/2部分）】：你们刚刚聊到下面这里：\n"
+        f"{tail_context}\n\n"
+        "请**紧接着上面的对话**无缝往下聊上面笔记的**后半部分尚未覆盖的要点**，最后自然收尾。"
+        "同样写满 **3,500 到 4,200 汉字**。不要重复前半段已聊过的内容，也不要重新开场打招呼。"
+    )
+    print("Step 2/2: Generating Part 2 from grounded notes...")
+    resp2 = generate_with_retry(client, [part2_prompt], candidate_models)
+
+    combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (resp2.text or "")
+    result = clean_and_validate(combined_raw, min_chars=5200)
+
+    if not result.ok:
+        print(f"Combined script below target ({result.errors}), expanding Part 2 once...")
+        fix_prompt = (
+            f"{part2_prompt}\n\n"
+            f"注意：刚才合并后总字数仍不足（{result.errors}）。"
+            "请把后半部分笔记里的每一个要点再充分展开讨论（严禁引入笔记外内容），"
+            "确保合并后达到 6,000 汉字以上，严格每行 `[主播A] ` 或 `[主播B] ` 开头。"
+        )
+        retry_resp2 = generate_with_retry(client, [fix_prompt], candidate_models)
+        combined_raw = (part1_res.cleaned_text or resp1.text or "") + "\n" + (retry_resp2.text or "")
+        result = clean_and_validate(combined_raw, min_chars=4200)
+        if not result.ok:
+            raise RuntimeError(f"Script validation failed after retry: {result.errors}")
+
+    stats = {
+        "total_lines": result.total_lines,
+        "speaker_a_lines": result.speaker_a_lines,
+        "speaker_b_lines": result.speaker_b_lines,
+        "chinese_chars": result.chinese_chars,
+        "notes_chars": len(source_notes),
+    }
+    return result.cleaned_text, source_notes, stats
+
+
+def write_latest_markdown(
+    episode: dict, script_text: str, source_notes: str, stats: dict, feed_dir: Path
+) -> str:
     feed_dir.mkdir(parents=True, exist_ok=True)
     docs_root = ROOT_DIR / "docs"
     docs_root.mkdir(parents=True, exist_ok=True)
@@ -252,6 +280,7 @@ def write_latest_markdown(episode: dict, script_text: str, stats: dict, feed_dir
     content_hash = hashlib.sha256(script_text.encode("utf-8")).hexdigest()[:16]
     episode_id = hashlib.sha256(episode["guid"].encode("utf-8")).hexdigest()[:12]
     safe_title = episode["title"].replace('"', "'")
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     md_content = (
         "---\n"
@@ -259,17 +288,28 @@ def write_latest_markdown(episode: dict, script_text: str, stats: dict, feed_dir
         f'podcast: "{episode["podcast_name"]}"\n'
         f'title: "{safe_title}"\n'
         f'published_at: "{episode["published_at"]}"\n'
-        f'generated_at: "{datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}"\n'
+        f'generated_at: "{generated_at}"\n'
         f'char_count: {stats["chinese_chars"]}\n'
         f'sha256: "{content_hash}"\n'
         "---\n\n"
         f"{script_text}\n"
     )
     (feed_dir / "latest.md").write_text(md_content, encoding="utf-8")
+
+    notes_md = (
+        f"# {episode['podcast_name']} — {safe_title}\n\n"
+        f"- 发布时间：{episode['published_at']}\n"
+        f"- 生成时间：{generated_at}\n"
+        f"- 期号：{episode_id}\n\n"
+        "## 原播客真实要点笔记（供核验）\n\n"
+        f"{source_notes}\n"
+    )
+    (feed_dir / "notes.md").write_text(notes_md, encoding="utf-8")
+
     (feed_dir / "index.html").write_text(
         f"<!doctype html><meta charset='utf-8'><title>Arsenal CN Script</title>"
         f"<p>Latest episode: {safe_title} ({episode['published_at']})</p>"
-        f"<p><a href='./latest.md'>latest.md</a></p>\n",
+        f"<p><a href='./latest.md'>latest.md</a> | <a href='./notes.md'>notes.md (事实核验笔记)</a></p>\n",
         encoding="utf-8",
     )
     return episode_id
@@ -313,9 +353,9 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmpdir:
         mp3_path = Path(tmpdir) / "episode.mp3"
         download_audio(target["audio_url"], mp3_path)
-        script_text, stats = generate_script_with_gemini(target, mp3_path)
+        script_text, source_notes, stats = generate_script_with_gemini(target, mp3_path)
 
-    episode_id = write_latest_markdown(target, script_text, stats, feed_dir)
+    episode_id = write_latest_markdown(target, script_text, source_notes, stats, feed_dir)
     print(f"Published latest.md (episode_id={episode_id}, chars={stats['chinese_chars']})")
 
     if not args.force_latest and state["queue"]:
