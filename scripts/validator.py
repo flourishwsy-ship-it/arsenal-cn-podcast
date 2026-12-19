@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 
 SPEAKER_LINE_RE = re.compile(
-    r"^\s*(?:[-*#]+\s*)?(?:\*{1,2})?(?:\[?\s*主播\s*([ABCDabcd])\s*\]?)(?:\*{1,2})?\s*[:：]?\s*(.+)$"
+    r"^\s*(?:[-*#]+\s*)?(?:\*{1,2})?(?:\[?\s*主播\s*([ABCDEFabcdef])\s*\]?)(?:\*{1,2})?\s*[:：]?\s*(.+)$"
 )
 STAGE_DIR_RE = re.compile(r"（[^）]{1,15}）|\([^)]{1,20}\)")
 CHINESE_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -55,7 +55,7 @@ def clean_and_validate(raw_text: str, allow_empty: bool = False) -> ValidationRe
 
     errors: list[str] = []
     if not allow_empty and len(cleaned_lines) == 0:
-        errors.append("未解析到任何有效的 [主播A/B/C/D] 对话行")
+        errors.append("未解析到任何有效的 [主播A-F] 对话行")
 
     return ValidationResult(
         cleaned_text=cleaned_text,

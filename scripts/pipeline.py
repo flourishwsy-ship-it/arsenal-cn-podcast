@@ -38,7 +38,7 @@ DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-chat")
 TRANSLATION_PROVIDER = os.environ.get("TRANSLATION_PROVIDER", "auto").strip().lower()
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
 PYANNOTE_MODEL = os.environ.get("PYANNOTE_MODEL", "pyannote/speaker-diarization-3.1")
-MAX_DIARIZATION_SPEAKERS = int(os.environ.get("MAX_DIARIZATION_SPEAKERS", "4"))
+MAX_DIARIZATION_SPEAKERS = int(os.environ.get("MAX_DIARIZATION_SPEAKERS", "6"))
 CHUNK_TARGET_WORDS = int(os.environ.get("CHUNK_TARGET_WORDS", "1800"))
 CHUNK_SLEEP_SEC = float(os.environ.get("CHUNK_SLEEP_SEC", "6"))
 MAX_AUDIO_BYTES = 300 * 1024 * 1024
@@ -440,7 +440,7 @@ def translate_transcript(
         tail_section = ""
         if previous_tail:
             tail_section = (
-                "【上一段末尾 5 句（仅用于保持 [主播A/B/C/D] 说话人连续性，禁止重复翻译）】：\n"
+                "【上一段末尾 5 句（仅用于保持 [主播A-F] 说话人连续性，禁止重复翻译）】：\n"
                 f"{previous_tail}\n\n"
             )
 
@@ -471,8 +471,8 @@ def translate_transcript(
             print(f"Chunk {idx}/{total_chunks} format invalid ({chunk_res.errors}); retrying once...")
             fix_prompt = (
                 f"{chunk_prompt}\n\n"
-                "【格式提醒】：刚才的输出未能解析出 `[主播A]`/`[主播B]`/`[主播C]`/`[主播D]` 对话行。"
-                "请严格每行以 `[主播A] `、`[主播B] `、`[主播C] ` 或 `[主播D] ` 开头，不要输出任何标题或说明。"
+                "【格式提醒】：刚才的输出未能解析出 `[主播A]`～`[主播F]` 对话行。"
+                "请严格每行以 `[主播A] `、`[主播B] `、`[主播C] `、`[主播D] `、`[主播E] ` 或 `[主播F] ` 开头，不要输出任何标题或说明。"
             )
             retry_raw, used_model = translate_chunk_text(
                 fix_prompt, gemini_client, candidate_models, unavailable_models, deepseek_key
