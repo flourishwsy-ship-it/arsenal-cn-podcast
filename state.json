@@ -6,15 +6,15 @@
   ],
   "queue": [],
   "last_published": {
-    "episode_id": "75c84a7e8b77",
-    "podcast": "Handbrake Off (The Athletic)",
-    "title": "Arsenal v Man United preview + Timber Renews!",
-    "published_at": "2026-12-17 14:46 UTC",
+    "episode_id": "34ce11797458",
+    "podcast": "Arsecast (Arseblog)",
+    "title": "Episode903 - Extensions : Renewals : January",
+    "published_at": "2026-12-17 14:03 UTC",
     "stats": {
-      "total_lines": 50,
+      "total_lines": 49,
       "speaker_a_lines": 25,
-      "speaker_b_lines": 25,
-      "chinese_chars": 5726
+      "speaker_b_lines": 24,
+      "chinese_chars": 5906
     }
   }
 }
