@@ -40,6 +40,11 @@ on:
         required: false
         default: 'latest'
         type: string
+      skip_diarization:
+        description: '跳过 PyAnnote CPU 声纹分离（长节目提速防超时）'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -96,6 +101,9 @@ jobs:
           fi
           if [ -n "${{ github.event.inputs.output_stem }}" ]; then
             ARGS="$ARGS --output-stem ${{ github.event.inputs.output_stem }}"
+          fi
+          if [ "${{ github.event.inputs.skip_diarization }}" = "true" ]; then
+            ARGS="$ARGS --skip-diarization"
           fi
           python scripts/pipeline.py $ARGS
 

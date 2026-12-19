@@ -609,6 +609,7 @@ def main() -> int:
     parser.add_argument("--feed-id", default="", help="Optional feed id (arsecast, arsenal_vision, handbrake_off)")
     parser.add_argument("--episode-guid", default="", help="Optional exact episode GUID to process")
     parser.add_argument("--output-stem", default="latest", help="Output markdown filename stem without .md")
+    parser.add_argument("--skip-diarization", action="store_true", help="Skip PyAnnote CPU diarization for faster runs")
     args = parser.parse_args()
 
     config = load_json(CONFIG_PATH, {})
@@ -652,7 +653,9 @@ def main() -> int:
         download_audio(target["audio_url"], mp3_path)
         seg_items, total_words = transcribe_audio_with_whisper(mp3_path)
         turns: list[tuple[float, float, str]] = []
-        if hf_token:
+        if args.skip_diarization:
+            print("PyAnnote diarization skipped (--skip-diarization); using text-only speaker inference.")
+        elif hf_token:
             try:
                 turns = diarize_audio_with_pyannote(mp3_path, hf_token)
             except Exception as exc:
