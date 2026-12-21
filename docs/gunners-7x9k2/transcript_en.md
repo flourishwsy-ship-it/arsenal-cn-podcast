@@ -1,1322 +1,899 @@
-# The Arsenal Vision Podcast — It's Time To Finally Hammer United
+# Arsecast (Arseblog) — Arsecast Extra Episode 726 - 21.12.2026
 
-- 发布时间：2026-12-17 17:22 UTC
-- 生成时间：2026-12-19 05:42 UTC
-- 期号：398ab1ae7dff
+- 发布时间：2026-12-21 13:15 UTC
+- 生成时间：2026-12-21 20:47 UTC
+- 期号：2da44c7af745
 - 转写模型：faster-whisper `small.en` (int8)
-- 声纹分离：none
-- 英文词数：10776
+- 声纹分离：pyannote
+- 英文词数：15339
 
 ## 英文原声逐字稿（100% 原始转写，供核验）
 
-[00:00] After 22 years of glue, it's about to go fast!
-[00:27] There may be no scarier fixture in world football than Arsenal vs Manchester United when they're shit.
-[00:32] This is the Arsenal Vision Podcast, my name is Alex Pithke,
-[00:34] and I'm on Twitter, yank and gunner, that's right.
-[00:36] The only thing that scares me more than playing United when they're good
-[00:38] is playing United when they're crap,
-[00:40] because that's when we seem not to be able to take advantage of it.
-[00:43] But this time, surely this time is our time.
-[00:47] They came to the Emirates last season when they were, to be fair,
-[00:50] back on a trajectory of success by their new standards when they were playing once a week.
-[00:56] And I mean, let's not forget, they leveraged that to finish.
-[00:58] I want to say third, they are currently not third or fourth or fifth or sixth or seventh
-[01:04] or eighth or ninth or tenth or eleventh or twelfth or thirteenth or fourteenth or fifteenth
-[01:10] or sixteenth or seventeenth or eighteenth.
-[01:13] They are nineteenth and we have to and have the chance to send them to the bottom
-[01:19] of the table where they would finish were it not from Manchester City's 1000 point deduction.
-[01:25] That's incoming.
-[01:25] So, should be, hopefully, a very fun weekend for Arsenal coming off a very big win.
-[01:31] We'll have to see about that.
-[01:32] My league cup slander will be in this episode too, so stay tuned for that.
-[01:36] And we scouted Nico Paz.
-[01:39] Clive and I talked about the skyrocketing price of Antonio Nusa,
-[01:43] Timbers signing, and Nico Paz, and we scouted him and,
-[01:46] I don't know what to tell you, he looks good.
-[01:48] But it's over on Patreon.
-[01:49] Ho, ho, ho is the code.
-[01:51] One buck for about a month, about one buck for a full month,
-[01:54] and you can check it out and see what you think.
-[01:55] We'd love to have you there, but we're just glad to have you here.
-[01:56] And here with you now is Lewis.
-[01:57] Hello, Lewis.
-[01:59] Hello, Elliot.
-[02:00] Can we just-
-[02:00] Hello, Lewis.
-[02:03] You're way somewhere, thank you.
-[02:05] All those numbers you were counting that man United, not 10.
-[02:08] One out of 11.
-[02:09] Placed in the league.
-[02:10] And here with me now is Paul.
-[02:11] Hello, Paz.
-[02:12] Woohoo!
-[02:12] Woohoo indeed.
-[02:13] So, gosh, I do just want to start with this super quick.
-[02:19] Doesn't need a whole long conversation,
-[02:21] but Lewis, are you prepared to lean into my league cup slander?
-[02:24] Because Liverpool are through to the semifinal.
-[02:28] Manchester City are through to the semifinal.
-[02:33] And based on what happens today, we'll get a draw.
-[02:37] Everton, I assume, will get past Fleetwood.
-[02:38] And it is possible that Liverpool will have either Everton in the league,
-[02:46] Everton in the cup, and Arsenal at the Emirates.
-[02:50] Or Everton in the league, City in the cup, Arsenal at the Emirates,
-[02:54] in a span of seven days for the second leg of their league cup semifinal.
-[02:57] While we just sit back and, I don't know, tan ourselves in Dubai or something.
-[03:02] So, now that you're seeing it play out,
-[03:04] now that you're seeing how this draw could shake out where the fixtures could fall,
-[03:07] does it just make you that much more convinced that all things being equal with our ambitions,
-[03:12] being out of this competition is probably a boon for us this season?
-[03:15] I am good with that, yep.
-[03:16] Always, I think always with the league cup.
-[03:19] Once you get to the semifinal and you're playing all those games anyway,
-[03:23] then I'd like to win it and it means a bit more.
-[03:26] It means more than nothing.
-[03:29] Otherwise, I am absolutely fine with going out the league cup.
-[03:34] We lost to Fleetwood.
-[03:35] It's a really big horrible upset and a couple of weeks later,
-[03:39] nobody was thinking about it anymore because it doesn't really matter
-[03:44] who you go out to, when you go out.
-[03:46] And I think if you're not going to win this competition, just go out early.
-[03:50] And that's what we've done this time around.
-[03:53] And yeah, you sort of reel off those Liverpool fixtures and I am more than happy
-[03:57] for them to go have their little day, possibly at Wembley,
-[04:00] if they get through the semifinal, but have to play all of those games.
-[04:05] And at the end of the season, whether or not we've had a successful season
-[04:08] will not depend on what we did in the league cup.
-[04:10] Like you can win the league cup and everybody still want all the players
-[04:15] sold in the manager's act or you can go out in the third round of the league cup
-[04:19] and still have the greatest season in the history of the football club.
-[04:22] Yeah.
-[04:25] And I think ultimately, this is the point I've always made, right?
-[04:28] Look, when you're in a trophy drought and you just need a trophy
-[04:30] to get the monkey off your back and the league cup is there and available
-[04:34] for you, like sure, you don't want to turn your nose up at it.
-[04:36] It's just never the litmus test for success.
-[04:38] And in an era where injuries, rec seasons and fixture congestion
-[04:42] causes the injuries that rec seasons.
-[04:43] If I have to pick some fixtures not to have, I'm not going to pick not
-[04:46] having the Champions League semifinal.
-[04:48] I'm not going to pick not having important league fixtures in April,
-[04:51] unless you've won the league in March.
-[04:53] I'm not going to have, you know, not having important FA cup ties,
-[04:57] even though those would be sort of below those first two on the list.
-[04:59] I want those.
-[05:00] It's the league cup that you could do without.
-[05:03] And we don't have to go over this anymore because people are well
-[05:05] familiar with this at this point, but I do just have to throw in the
-[05:08] most hilarious thing.
-[05:08] I saw a clip going around of Sky, Jamie Redknapp saying for Liverpool,
-[05:13] the league cup and top four would be a really successful season.
-[05:17] Oh, how I laughed.
-[05:18] Oh, how I laugh.
-[05:19] No, you don't get to buy EZAC and Virts and Barkala and Moonyose
-[05:25] and all the players that they bought and then rock up with your
-[05:29] league cup and top four is a trophy nonsense.
-[05:31] Get out of here.
-[05:32] I mean, technically the league cup is a trophy, but that's beside
-[05:34] the point.
-[05:35] So yeah, that's how I feel about that.
-[05:37] Pause on more Arsenal-centric news.
-[05:40] Yuri and Timber signed a new deal.
-[05:42] And I think this is a great moment for just reminding ourselves
-[05:46] of the importance of eliminating recency bias because before
-[05:52] you got injured last season, I was convinced that Yuri and
-[05:54] Timber was the first or second best right back in the world.
-[05:57] I mean, it's him and Akimi.
-[05:59] Those were the two.
-[06:00] And I think Timber, the better defender, Akimi, obviously,
-[06:03] it'll more impactful going forward.
-[06:05] But I wouldn't have traded Timber for anyone for our system.
-[06:08] You fast forward.
-[06:08] He gets an injury.
-[06:09] His form's a little indifferent.
-[06:11] Ben White all of a sudden, who I had on the scrap heap of
-[06:13] not being at the top level anymore, finally get some time
-[06:15] to get fit.
-[06:16] A World Cup summer, he didn't have to play in and everybody
-[06:19] else did.
-[06:19] And now Ben White back to his best in Timber may be struggling
-[06:22] for form and some could say struggling with a role that
-[06:25] Mikel has made just that much more intricate and complicated
-[06:28] for him, which could be a part of it as well.
-[06:30] But anyway, you look at it, Yuri and Timber signing in my
-[06:36] mind is a good thing.
-[06:37] So is this a nice moment to just reflect on the importance
-[06:39] of this player to this project?
-[06:42] And, you know, again, the good work, if we want to
-[06:45] criticize the work being done in the market, the good
-[06:47] work that's been done behind the scenes to tie down the
-[06:50] core pieces of this project so that we're not, you know,
-[06:54] water isn't leaking out of the boat while we're trying
-[06:56] to get what you don't want water in the boat.
-[06:58] That's not a good analogy.
-[06:59] Water.
-[06:59] You don't want water leaking out of the boat.
-[07:03] Stuff isn't leaking out.
-[07:04] The stuff you want isn't leaking out of the thing
-[07:05] it's supposed to be.
-[07:06] And while okay, let me just say it like this.
-[07:08] Players aren't leaving while you're trying to add
-[07:10] players.
-[07:10] You're tying down the core pieces so we can focus on
-[07:12] the last pieces we need.
-[07:14] Let me tell you what's going on in this podcast at
-[07:16] the moment.
-[07:16] There's three guys in a boat.
-[07:18] Two of us are scooping water out.
-[07:19] We turn around behind us and you've got your pan and
-[07:22] you're scooping the bloody water in the boat, Elliot.
-[07:25] He's doing hoes in it as well.
-[07:27] I mean, that's Manchester United's strategy in a
-[07:31] nutshell, right?
-[07:32] That's their back line.
-[07:34] Why isn't this working?
-[07:35] We put all the water in the boat.
-[07:37] Why are we sinking?
-[07:39] And then there's Lenny Yolo scooping the water into
-[07:42] the boat.
-[07:43] Yoro.
-[07:45] Okay.
-[07:46] Where has he gone now?
-[07:47] I do have to tell you a very funny quick story.
-[07:49] We did the Nico Paz scouting video and all of a
-[07:52] sudden Como versus United in the Champions League
-[07:55] comes up as some of the clips and there's a clip.
-[07:58] And if you watch the scouting video, I just
-[08:00] lose it completely because it's Nico Paz like
-[08:03] walking into the box to score a goal while Koonya
-[08:06] just stands behind him.
-[08:06] He's got a great view of it.
-[08:07] He's walking behind him.
-[08:09] Harry Maguire's dropping away just to give him an
-[08:11] open path to goal.
-[08:13] I mean, I want to be careful about jinxing this.
-[08:15] We're going to talk about this fixture coming up,
-[08:16] but that was a very fun moment.
-[08:18] Anyway, yeah, pause.
-[08:19] You're in timber.
-[08:20] I think is what we're talking about.
-[08:21] I can't remember.
-[08:21] It is.
-[08:22] It's a great test of possibly the greatest ever
-[08:27] test of recency bias because he hasn't been
-[08:30] brilliant lately, but he also hasn't been terrible.
-[08:33] So you got to it's comparative to what your
-[08:37] view of him should be.
-[08:39] It's a glowing endorsement of the fact that
-[08:43] Arsenal have moved to a model where we have
-[08:46] two strong players at each position and you
-[08:48] don't need to go around every position.
-[08:50] I was thinking last night, he says getting
-[08:53] slightly off the topic immediately, there's only
-[08:56] one real player in our team that we don't have
-[08:59] competition and backup for.
-[09:01] And that's like Gabrielle.
-[09:04] I'm not going to jinx anything by saying
-[09:06] anything on that, but I have some jinxy
-[09:08] thoughts on that.
-[09:08] But like what a glowing endorsement for Gabrielle.
-[09:12] You could say we don't have competition for
-[09:14] Rice, but we have plenty of players who could
-[09:16] compete if he wasn't so world class.
-[09:18] Everybody else has two very, very valid rivals
-[09:24] for their spot or if the other guy stepped
-[09:27] up they would do and Timberer has white
-[09:30] and we've been talking about how, well,
-[09:33] people have been talking, I never quite
-[09:35] get it about, oh, it'll be off this summer.
-[09:37] They meant last summer.
-[09:38] I'm like, will he?
-[09:40] Why would, why is, hey, stop saying that.
-[09:45] He's fantastic.
-[09:47] He's found his home.
-[09:48] He doesn't even watch football.
-[09:51] And like he's with this club and he plays
-[09:54] great for us.
-[09:55] And if we can keep him fit, then he's brilliant.
-[09:59] And you have two different types of right full back
-[10:04] and they both have a way of playing that makes us,
-[10:10] that's horses for courses against different
-[10:12] competitors, different opponents, different setups.
-[10:17] And like the recency bias is, is big with this one
-[10:21] because he was the best right full back in the league.
-[10:26] Arguably, Arguable Lee last season.
-[10:30] And this season he may well end up being that,
-[10:32] but he seems a little underpowered.
-[10:34] It feels like he's lost a little bit of sharp,
-[10:38] a little bit of physical sharpness.
-[10:41] Maybe a little, he kind of lost muscle
-[10:44] because he's had time in the gym, but it feels
-[10:46] like he's not as powered, not quite as fast,
-[10:48] not quite as sharp.
-[10:50] And that has an impact on your form.
-[10:52] He's still really good.
-[10:54] And so I think this is a great time to get
-[10:57] him contracted up and have him locked in.
-[11:02] We've seen white with a little bit of time build
-[11:06] up his strength and speed and power.
-[11:08] There was a while he looked like he was
-[11:10] woefully underpowered and now he's getting
-[11:13] there and he's feeling stronger.
-[11:14] And it's really a question we should revisit
-[11:18] later in the season or early next season.
-[11:20] How happy are we to get Yuri and Timbre signed up again?
-[11:24] He's well capable of establishing himself
-[11:26] as basically the best right full back in the league.
-[11:30] And yet for Ben White to still be such a different character,
-[11:34] such different patterns in the attacking third.
-[11:37] And look, we've gone from Yuri and Timbre
-[11:39] not been a factor in the final third
-[11:43] to Arteta having evolved this role that very much includes him in rotations
-[11:50] and like, why is he at strike or why is he over there?
-[11:52] Why is he over here?
-[11:54] And we haven't liked it recently
-[11:56] because we got a few draws with Timbre in the lineup.
-[12:01] But that's like we do this thing where we're like,
-[12:04] now we don't like Timbre or we don't,
-[12:06] we want him to stop doing that as if it's the only way he can play.
-[12:11] And it's Yuri and Timbre's idea.
-[12:15] And like, the team needs to play better when we're doing those things.
-[12:19] But you need to be in a man to man game,
-[12:22] where that's the meta,
-[12:24] where in the Premier League, you're going to come up against team,
-[12:26] against team, you're going to try and work out.
-[12:29] How do you get a free man?
-[12:31] How do you move their players around so that man to man
-[12:34] actually works against the opponent?
-[12:36] Probably rotating Yuri and Timbre and Califiori
-[12:40] and everybody else all over the pitch is how you're going to do it.
-[12:43] You just got to learn how to do it game to game.
-[12:45] So it's brilliant.
-[12:47] I love that we have these two players at each position.
-[12:50] I love that Ben White is coming into his own
-[12:52] and he's in fantastic form.
-[12:53] And it's a yin and yang.
-[12:55] There we go, Elliot.
-[12:56] I finally got to my point.
-[12:57] This is yin and yang when you look at Ben White and Yuri and Timbre.
-[13:01] And if you couldn't see where this point was going at the start, Elliot, that's on you.
-[13:04] And apparently you as well, but you know.
-[13:07] And everybody else.
-[13:09] You landed the plane.
-[13:10] That's what matters.
-[13:11] Louis, I think that covered it.
-[13:14] But I'll give you an opportunity to add anything that may have come into your mind at the time.
-[13:19] Look, Paul's landing the plane.
-[13:20] You're filling the boat with water.
-[13:22] I think we're fine.
-[13:23] Yeah, at least he's not landing the plane in the water or on the boat.
-[13:26] We don't know anything.
-[13:27] You said he landed the plane.
-[13:28] You didn't say that.
-[13:28] Yeah, that's true.
-[13:28] I didn't specify where.
-[13:29] Yeah, I think as well, like the one thing just the next few windows that I guess I've
-[13:34] got an eye on is definitely the age of the squad.
-[13:38] And we have an older team now than, you know, a few years ago, we were starting to compete
-[13:44] with the youngest team in the league and now we have one of the oldest teams in the league.
-[13:48] And I am sort of very keen to win the league this season, but I'm sort of keenly aware and
-[13:55] conscious of what does Arsenal look like in two years?
-[13:58] And do we end up in a situation where because we've gone all in on win now, we end up
-[14:03] needing to rebuild it in a big way in two years.
-[14:07] If we don't get the next couple of windows right in two or three years and
-[14:11] timber doesn't feed into that, which is also great.
-[14:13] Like Ben Wyatt is not in in three years, four years going to be a player who can play 30
-[14:19] games for Arsenal anymore.
-[14:21] But Juri and timber is 25 years old.
-[14:24] And as a right back as defender should have the next four or five years realistically
-[14:31] as the best in his career.
-[14:32] So, you know, I think he's exceptional and I am really, really happy.
-[14:38] Yeah, that we're going to see him for the next few seasons.
-[14:40] Yeah, look, I think one of the hardest things to do in football is to build a
-[14:44] continuity plan for a really good squad that wants to try to win everything.
-[14:50] And the reason I think it's hard is every game you play is consequential,
-[14:55] consequential, and it is hard to find the opportunities to give minutes to players
-[15:02] that are sort of developing.
-[15:04] So it's very difficult to maintain developmental players in your squad.
-[15:08] Christian Mascara is a great example.
-[15:10] He came into the club and looked very good.
-[15:13] But playing a developmental defender can cost you and you could argue it cost us a
-[15:16] Champions League.
-[15:19] That's very harsh on him, by the way, I understand, but you follow where I'm
-[15:21] going here.
-[15:22] So Christian Mascara right now isn't making match day squads.
-[15:25] It's not even in the squad and he's probably going to leave because we just
-[15:27] don't have the minutes to develop him and at his age, he has to play.
-[15:32] Right?
-[15:32] I mean, at Ethan Winery's age, he has to play.
-[15:34] There's a striker Marcus Reed.
-[15:36] He's 18.
-[15:36] He's Norwegian.
-[15:37] David Ornstein mentioned him recently and now he's probably going to go from
-[15:40] five million pounds to 500 million pounds, but he is the next sterling
-[15:44] Holland, right?
-[15:44] Because he's Norwegian and he's a striker, but he does look quite good.
-[15:47] But what happens if you sign an 18 year old striker who could be the next
-[15:50] Holland and then give them 300 minutes in a season?
-[15:55] That doesn't work.
-[15:56] Can you send them out on loan?
-[15:57] That seems to be sort of less of a strategy.
-[16:00] You look at a Chelsea that's got all the players and none of the players
-[16:03] are developing in their career and they don't have a path to using them.
-[16:06] So it's very, very difficult.
-[16:08] If you're a team whose aspirations are top four, you know, you can drop some
-[16:12] points here and there and you can bet in a young player, see what you got,
-[16:16] see if they can get to the mountaintop, develop them.
-[16:18] We're in a very difficult position because we want to fill in the aging
-[16:24] players with young talent behind them so that we can be ready for the
-[16:27] next evolution of this group.
-[16:29] We just don't necessarily have the minutes to give them, which means A,
-[16:32] they may not want to be here and B, they may not develop Lewis as needed.
-[16:36] So I think this is a tricky one, especially because the fans expectation
-[16:40] right now is win now.
-[16:41] I've used that phrase, win now.
-[16:42] I'm sure Michael Artero's expectation is to win now.
-[16:45] I'm sure if you're Declan Rice or William Saliba or Gabby or Raya or
-[16:50] Timber, right?
-[16:50] These players that are in their mid to late thirties or twenties.
-[16:54] Pardon me, mid to late thirties.
-[16:56] That'd be young in my book, but not to them.
-[16:59] You know, they want to win now.
-[17:01] And if you're going to the market and you buy 20 year olds who are
-[17:03] developmental players, you can't help the young player and you can't
-[17:06] necessarily use them to win now.
-[17:07] So this is the conundrum, right?
-[17:09] How do you take one of the older squads and fill it in with talent that
-[17:14] can help it be ready for the next evolution when that comes?
-[17:18] Yeah, for the absolute necessity to be able to sort of, I guess,
-[17:23] transition from one team to the next.
-[17:26] Is that you have players carrying the burden and load enormous amount
-[17:31] of the burden in their peak years, and that's going to be at the back.
-[17:35] It's going to be timber and Saliba over the next few, not over the next few
-[17:38] years, they'll do it with Gabriel, but then for the two or three years
-[17:41] that follow on from that, it will be them kind of carrying that torch
-[17:45] into the next iteration of what an Arsenal team looks like.
-[17:49] You know, the three years from now, Gabriel will be 31, but timber and
-[17:53] Saliba with 28.
-[17:55] And you're kind of probably looking at Gabriel then having his last
-[17:59] couple of years at the absolute top level, but they'll still have a few
-[18:02] left beyond that.
-[18:03] So yeah, it's really important to have those two in particular, I
-[18:06] think at the back tied down now for the long term.
-[18:10] Yeah, yeah.
-[18:11] Well, I think in the summer we can worry about and in January,
-[18:16] maybe we can worry a little bit about how you add the right
-[18:18] level of talent we need and still maintain the longevity of this
-[18:22] project.
-[18:23] I don't think we have to worry about that now because there's
-[18:25] not much that can be done about it.
-[18:26] But Paul, one thing that does seem to be a problem that we can
-[18:29] maybe worry about now, I always have bandwidth to worry about
-[18:31] multiple things at once, is that however we want to address
-[18:34] our needs, the market seems to be going through this very
-[18:37] weird period where there is no mid tier, there is no longer a
-[18:44] player who is 40 or 50 million pounds, there is a punt player,
-[18:48] and there is the star player.
-[18:50] And this has never been clearer than with Antonio Nusa.
-[18:53] Antonio Nusa is a player I like a lot, a player that I think
-[18:56] would improve us.
-[18:57] He's a player who Brentford wanted for, I want to say it
-[19:00] was 35 million when they were in for him.
-[19:03] And it shows you just how smart the Arnek Brentford
-[19:05] would probably be interested.
-[19:07] He's kicked on, he looks good, he's come through his injury
-[19:10] issues, he's stayed fit.
-[19:13] I don't know that I'd class him as a sure thing elite star,
-[19:16] but he's the kind of talent that I think looks like he
-[19:18] could fit on our left hand side, Paul.
-[19:20] And like, this is the conundrum.
-[19:22] He was 35 million, he's had a decent season last season
-[19:26] and a half of what looks like a starting to breakout
-[19:28] kind of season this season.
-[19:30] And he didn't go from 35 million to 55 million or 60
-[19:33] or even 70 million.
-[19:34] Red Bull are briefing, they want 120 million euros for
-[19:37] him to move in January.
-[19:38] This poses a huge problem for clubs because you can
-[19:41] pay 120 million euros for a Declan Rice or an Erling
-[19:44] Holland, or maybe a Vinnie Jr. if you even think that
-[19:47] that player is still in there.
-[19:49] And I'm not as sure.
-[19:50] Can you pay that for a player with half of a breakout
-[19:52] season happening if you want to even class it that way?
-[19:55] I don't know that you can.
-[19:56] And yet there will be a demand from fans to address
-[19:58] the clear need we have.
-[19:59] So how do you think about maybe not Antonio Nusa
-[20:03] the player so much, but the conundrum of an Antonio
-[20:05] Nusa and players like that where there's no sure
-[20:10] thing, but the prices are elevated to suggest a sure thing.
-[20:15] Yeah, it's nuts.
-[20:16] But on the one hand, you're over a barrel.
-[20:21] If you choose to walk up to that barrel, I think
-[20:25] maybe the it crystallizes it into.
-[20:28] I got to stop you because you're having the same
-[20:31] problem I have.
-[20:32] I don't think you can be over the barrel if you're
-[20:34] walking up to the barrel.
-[20:35] You can't be over the barrel until you've already
-[20:37] walked up to the barrel and gotten over the barrel.
-[20:39] It was a conditional clause, Elliot.
-[20:41] Don't have to pull you up on this.
-[20:43] If you're going to criticize me putting water
-[20:44] in the boat, I can criticize you walking up to a
-[20:46] barrel you're already over.
-[20:48] Carry on.
-[20:48] You come at the court jester.
-[20:52] You can afford to miss.
-[20:53] You can afford to miss.
-[20:55] Yeah.
-[20:55] There you go.
-[20:56] The famous.
-[20:58] Where was I?
-[20:59] So like the bar.
-[21:02] You're over a barrel that you're walking to.
-[21:03] No, I was considering walking up to the barrel.
-[21:05] All right.
-[21:07] We're losing it. Carry on.
-[21:08] I think we should throw the barrel out of the boat.
-[21:10] That's probably the thing that means it's
-[21:11] got all that water in it.
-[21:13] I have to field the emails, Paul.
-[21:14] Please carry on.
-[21:16] So we got a binary whether we're really going
-[21:20] to try and win the Champions League this season.
-[21:24] Because on paper, we kind of don't have enough
-[21:27] in an attacking sense.
-[21:29] And so we got to do something.
-[21:30] And so that's your kind of top line decision.
-[21:35] To lose this point, this team is getting to a point
-[21:38] where it's a win now team.
-[21:40] And the weird thing, though it's not that weird,
-[21:45] is one more season, everybody's a year older.
-[21:48] And suddenly that average squad age goes from peak
-[21:52] to one year past peak.
-[21:55] And so I think it would be a very stressful thing
-[22:00] to be a sporting director for any club.
-[22:03] It must be like one of the most difficult jobs
-[22:07] on the planet.
-[22:07] Because actually, you don't control that much.
-[22:10] You control the fact that you need to do something,
-[22:12] and then you go into the market and you look
-[22:14] at all the options.
-[22:15] And there's like, what, 20 teams?
-[22:20] There's like 200 players in every league.
-[22:22] There's five major leagues and a few others
-[22:24] you might look at.
-[22:26] Like there's a thousand players out there,
-[22:28] but there's only one, apparently, that Arsenal can sign
-[22:31] to make them better in the window.
-[22:33] It's like this weird, weird framing
-[22:37] and the way the world works and the way the market works.
-[22:40] There's only one player of a thousand players,
-[22:43] and that might actually be true.
-[22:45] And like, what do we need?
-[22:47] Okay, there might be two.
-[22:48] I mean, you never know.
-[22:50] They might be back with Venetius Jr.
-[22:53] and decide that's them.
-[22:55] So we might, there's one player,
-[22:56] and maybe there's another one out there.
-[22:59] And yet, weirdly, Brighton, Brentford, Bournemouth
-[23:03] can find players.
-[23:04] Now, they mightn't be ready to help their team
-[23:07] win the Champions League that window.
-[23:10] It does make you think there are other players out there,
-[23:12] and yet we live in this weird world
-[23:14] in which there is one player,
-[23:16] and he's gone from, as you said, 35 million
-[23:18] to not 50 million, not 75 million.
-[23:21] Some version of more than 100 million if you want him.
-[23:25] I mean, fair play to Leipzig.
-[23:27] They don't need to sell them now.
-[23:29] But like, this guy has one thing we need.
-[23:31] We have a left winger who refuses to dribble,
-[23:35] and this guy dribbles a shit ton,
-[23:38] and that's what we need.
-[23:39] So we need Antonio Nusa.
-[23:42] It's weird.
-[23:42] It's very weird.
-[23:44] I don't understand how it always comes down to one player,
-[23:46] and yet when you look around your options,
-[23:50] when you trim them down,
-[23:51] you look at what's realistic and possible,
-[23:54] and like, we could go for Jonny Linkley.
-[23:58] I've made that one made up.
-[23:59] He's in the Dutch league,
-[24:01] and he's valued at 20 million.
-[24:04] But if we go for Jonny Linkley,
-[24:06] he'd be valued at 80 million.
-[24:08] Welcome to the, like, suck it up to Premier League.
-[24:11] That's how it is.
-[24:11] I'm sympathetic to Arsenal,
-[24:13] but I'm not like,
-[24:15] that's how they get their money in the other leagues.
-[24:18] We can sell them in the summer,
-[24:19] or we can sell them to you now,
-[24:21] Arsenal, and you're from the Premier League,
-[24:22] and you desperately need this,
-[24:24] and it's 100 million,
-[24:25] because we can sell them in the summer.
-[24:28] I don't know, Lewis.
-[24:28] I think, I get Paul's point that it feels like
-[24:32] the market seems to consolidate around a single name
-[24:36] or a single target,
-[24:37] and surely there are more than that.
-[24:38] And yet, when people say,
-[24:40] well who, you know,
-[24:42] no one seems to know who that person is.
-[24:44] You wind up saying Vinnie Jr.,
-[24:45] which I wouldn't do.
-[24:48] Not because of the fee,
-[24:49] but the fee plus wages
-[24:51] plus circumstance of his celebrity,
-[24:53] I think would be challenging for our project.
-[24:55] And I don't think in his current situation,
-[24:57] we have confidence of what we're getting.
-[24:59] If you're going to do something of that scale,
-[25:02] you have to have confidence in what you're getting.
-[25:05] Plus now you could say,
-[25:07] the vibes around it would not be the same.
-[25:10] It was going to be this big uplift in the summer,
-[25:13] but if we get him this January,
-[25:14] it'd be like, oh,
-[25:15] Arsenal only got him because his star has fallen.
-[25:20] I totally agree about the vibes.
-[25:22] I would say that if he landed and scored a hat trick
-[25:26] and got two assists in the next game
-[25:28] and two goals in the next game,
-[25:29] the vibes would change very, very quickly.
-[25:30] But my point wasn't around him, Lewis.
-[25:34] My point was basically that whoever we signed,
-[25:39] my guess is we're not going to find a bargain.
-[25:40] Nobody's in the mood for another Christo Solis,
-[25:42] even though I think Solis is a good player.
-[25:44] We're looking for a guy at the upper echelon of talent,
-[25:49] whether you think that's new star or not,
-[25:50] that's going to be expensive.
-[25:52] How do you resolve this conundrum?
-[25:53] The issue of knowing you have to probably spend big
-[25:57] to get elite talent,
-[25:59] but even speculative or developmental talent
-[26:02] seems to be priced at the top of the market now,
-[26:04] making it very hard to determine
-[26:09] or even just differentiate between these targets.
-[26:13] The answer is, it's the unanswerable
-[26:16] because the only way out of it
-[26:18] is that you take the chance and it comes off
-[26:24] because you never know.
-[26:25] Like, by the way, I completely agree with Paul.
-[26:28] What Paul was getting at,
-[26:30] there are always other players
-[26:32] and we fixate around a player
-[26:36] and I think it's kind of silly how it happens.
-[26:40] There are always other players,
-[26:42] Napoli signed Krakowie from playing
-[26:46] in the Georgian Premier League
-[26:47] and he'd had a few years before that in Russia
-[26:50] where he'd not sort of ripped the league apart.
-[26:53] It's been a few seasons playing okay in Russia.
-[26:58] And no, not to discredit him.
-[27:00] He was a teenager, he was 19, 20 years old.
-[27:03] But he was all right.
-[27:05] He was pretty good for a 20-year-old playing in Russia.
-[27:08] Then he was back in Georgia for a little while,
-[27:12] scoring every week and then Napoli went and signed him.
-[27:15] They took a chance.
-[27:16] They took a chance and it worked out.
-[27:19] And there are loads of times you take it.
-[27:20] Like when you say,
-[27:21] oh, we can't do it with another Christos Stolis,
-[27:23] but Arsenal didn't sign necessarily Christos Stolis
-[27:26] thinking there's no way he'll explode.
-[27:29] Maybe they thought he could.
-[27:31] That every transfer is a risk, whether it works out.
-[27:37] And as we've seen over the course of the last few months,
-[27:38] probably, Vanisses Jr.
-[27:40] If he'd have arrived in the summer for that amount of money
-[27:43] and then had the first half of the season
-[27:44] that he's had in Madrid,
-[27:45] that obviously would have been a huge disappointment.
-[27:47] And that's about as sure a thing as you can ever have
-[27:50] in the transfer market.
-[27:51] A player who's played at the absolute top level,
-[27:54] who's been one of the best players in the world,
-[27:57] who has decided the biggest games for years.
-[28:01] It's a bit similar.
-[28:03] It'd be probably even more of a sure thing
-[28:06] with the Vanisses links,
-[28:08] but it's similar to like how we sound.
-[28:09] Lexi Sanchez from Barcelona, right?
-[28:12] So I just don't think a sure thing exists.
-[28:17] And maybe it's because we're Arsenal fans
-[28:20] and what we're used to.
-[28:21] I feel uneasy about the idea of spending
-[28:23] that amount of money on Antonio Nusa.
-[28:25] Antonio Nusa, who has never been particularly prolific,
-[28:29] who this season has scored five goals.
-[28:32] And it's not like a crazy season he's having.
-[28:34] He's having a much better season
-[28:37] end product now than he's ever had before.
-[28:40] And he has five goals in the league
-[28:42] and three of them non-penalties.
-[28:44] So like two penalties, including those five goals.
-[28:47] If we spent a hundred million on a winger
-[28:51] and they didn't take the penalties for us
-[28:52] because we have Yocorre's or Zacher or Havart's on the pitch
-[28:56] and we got halfway through the season
-[28:59] and our 100 million pound winger had three goals.
-[29:02] I think a lot of people will be quite upset with that return.
-[29:05] But that is what we would be buying right now.
-[29:07] They'd be our second leading scorer, Lewis.
-[29:11] But that's what we'd be buying right now.
-[29:14] Products, that's what we'd be buying for 100 million
-[29:17] in a week a league as more of a,
-[29:19] I guess, star man, if you talk about gravity,
-[29:22] I know in football why we don't get the usage stats,
-[29:25] like they get used in basketball
-[29:28] because I think that would be really useful.
-[29:30] And it doesn't really get talked about
-[29:31] in the same way in football.
-[29:32] But the usage that I would wager that Antonio Nusa sees
-[29:35] a lot more of the ball for Leipzig
-[29:37] than he would see for Arsenal.
-[29:38] And he has turned it into three goals
-[29:40] playing in a league where no one can defend.
-[29:43] If you want to spend 100 million on a player,
-[29:45] on a left winger, I want him to come
-[29:47] and I want him to, every two weeks,
-[29:50] decide the game in Arsenal's favor.
-[29:52] And that's a massive ask for any player on the planet.
-[29:58] And I do, when the numbers start to get that high,
-[30:00] I start to Paul's point, look at it and go,
-[30:03] really, there's no one else who could maybe offer us
-[30:07] a lot of what this guy does for not 100 million pounds?
-[30:11] But then as Paul says, you go to the table,
-[30:13] was Arsenal was Premier League champions
-[30:14] desperate to have a tricky winger who takes everybody on.
-[30:19] And maybe anyone that we go for,
-[30:22] the selling club goes 100 million pounds, please.
-[30:25] And I think it's, I don't know what we expect
-[30:28] from 100 million pound transfer on the left wing.
-[30:31] But if you look around the Premier League right now,
-[30:33] Jeremy Dokku has one league goal this season.
-[30:36] And Ilhaman Njai has one league goal this season.
-[30:39] And Bradley Barco has one league goal this season.
-[30:42] And how much does all those guys cost?
-[30:43] So maybe we're in an era where you pay
-[30:46] 100 million pounds for a left winger
-[30:48] who can score you one goal every 10 games
-[30:50] in the Premier League, I don't know.
-[30:51] Yeah, I don't know.
-[30:53] And this is the thing that,
-[30:56] I don't usually like this as an intellectual argument, right?
-[30:59] If I can't, if I don't have a good answer,
-[31:02] I don't like just saying, well, it's not my job, you answer it.
-[31:04] But I sort of feel that way here, right?
-[31:07] I'm not a mathematician, so I can't prove
-[31:12] millennium math problems.
-[31:14] Riemann's hypothesis.
-[31:15] Yeah, I can't prove that.
-[31:17] It turns out neither can humans.
-[31:18] But that's beside the point.
-[31:20] My point is, I expect the mathematicians to do it.
-[31:22] And like Andrea Burda, Michael Arterta,
-[31:25] and all the people behind the scenes that do the scouting
-[31:27] and identify players like the extensive data team we have,
-[31:31] they have to find these players and they have to bring them in.
-[31:33] I mean, Michael Arterta almost assuredly is frustrated
-[31:38] with the options that have been provided to him in the attack.
-[31:42] And if there is any doubt at all about sticking with Kai Havert's
-[31:46] long term with his contract, Stryker is on the menu again,
-[31:49] and left wing is certainly on the menu as well.
-[31:51] And look, I can accept a January window goes by where we don't sign one.
-[31:56] And then even the subsequent summer window,
-[31:58] if we don't identify the right target,
-[32:00] this is something we've had to address for a while.
-[32:02] And at some point, even if it's true that it's hard
-[32:06] and there's no clear option, I don't think it's hard
-[32:09] and there's no clear option is an acceptable solution.
-[32:11] Now, I do want to make one point, though,
-[32:13] and this is where I think fans struggle
-[32:16] because we have every right to throw our toys out of the frame
-[32:18] and say, sign a freaking forward.
-[32:20] Buy the same token.
-[32:21] There is nothing you can do worse than paying big money
-[32:23] for a player that isn't the right guy.
-[32:25] That doesn't help you.
-[32:26] Nikola Pepe, who I actually think was probably a little bit better than we think,
-[32:30] but like, Nikola Pepe didn't help us.
-[32:33] That didn't help us, right?
-[32:34] Buying Lacazette and Obamiang in consecutive windows didn't help us.
-[32:38] Now, you say it did because Obamiang won multiple gold boots,
-[32:41] but like, that wasn't a sensible approach to squad building.
-[32:44] We got Lacazette, we didn't think it was the guy,
-[32:45] so then we went for Obamiang again, right?
-[32:48] So as a final point in this, I will simply say,
-[32:51] I don't know if it's Antonio Nusa.
-[32:53] I like him.
-[32:54] I don't like him at the price red bull or quoting.
-[32:56] I do think we have to get someone,
-[32:59] but I accept that just splashing cash on a player who isn't the solution won't fix this.
-[33:05] And this, by the way, is where Manchester City have had a huge advantage over the years.
-[33:09] Their huge advantage is not that they can spend on players.
-[33:13] We've all spent on players.
-[33:14] Their huge advantage is they can spend 100 million on a player,
-[33:17] have it not really work out and just walk away from the train wreck.
-[33:20] And A, sell the player through some shady deal to a club
-[33:23] that'll take them for money that nobody understands why.
-[33:25] And B, just buy another player behind them.
-[33:27] And the spreadsheets are littered with players Manchester City broke transfer records for,
-[33:33] who never hit for them, and they can just walk away from those things
-[33:37] and buy a new player to replace them.
-[33:38] You know, Omar Marmouche didn't work out as a January signing.
-[33:41] He's now at Tottenham.
-[33:43] They've brought in new players.
-[33:44] Right?
-[33:45] I mean, Jack Grealish, whether you regard him as having ever been good for City or not,
-[33:50] look at what they spent on him.
-[33:51] And they were able to walk away from that.
-[33:53] And I can list you dozens of players like that for City
-[33:57] that have been near the 100 million pound threshold.
-[33:59] And that is the big advantage when you don't have to worry that 100 million,
-[34:02] like they could buy a new set.
-[34:04] And if it doesn't work out on their current financial model anyway, they don't care.
-[34:07] We can't.
-[34:09] So there is a pressure to get it right and getting it wrong
-[34:11] can have devastating consequences for the long term.
-[34:13] So tricky one to solve, whether we do it in January or not,
-[34:17] you want my honest opinion right now?
-[34:19] You may not because you're not gonna like what it is.
-[34:21] I don't think we do it in January.
-[34:22] I don't.
-[34:24] And I think people are gonna be very frustrated, probably myself included.
-[34:28] But if it is like a Nico Paz in the summer,
-[34:32] you know, you sort of have to be willing to do that.
-[34:35] But I also accept there are gonna be some people listening as a final, final point
-[34:39] who will say, Elliot, I would have accepted keeping the powder dry
-[34:42] for the bigger signing next window three windows ago.
-[34:47] But I'm not prepared to take that excuse anymore.
-[34:51] Because that was the excuse last January.
-[34:52] And that was the excuse this summer.
-[34:54] And that's going to be the excuse this January.
-[34:55] And so I totally appreciate if you find yourself on the side of the ledger
-[34:59] where you're like, jam tomorrow, you know, it's always jam tomorrow.
-[35:03] So I, you know, anyway, I think we can move on from that.
-[35:06] I think we can preview the United game because that is the more important discussion for now.
-[35:10] We got a lot of time to spend the summer talking transfers.
-[35:12] We did scout Antonio Nusa.
-[35:14] And I think it's a really good scouting video to watch because
-[35:18] I take Louis's point about his output.
-[35:19] I think he looks really good from a talent standpoint.
-[35:22] He's a very exciting player.
-[35:23] If he was 70 million, I wouldn't bat an eye at 120.
-[35:26] Obviously different story.
-[35:27] So you can check that out.
-[35:28] The Nico Paz scouting videos up as well.
-[35:30] But you know what else could be up?
-[35:33] Your pictures.
-[35:36] What do I mean?
-[35:36] Well, let me tell you about some brands right now.
-[35:40] Your pictures could be up in an Aura frame.
-[35:43] Aura frame is the beloved gift of the holidays and it's not too late.
-[35:47] The best part is getting together and making memories.
-[35:49] And I have to say, I have 5,000 plus pictures on my phone.
-[35:53] How many of them you think I look at?
-[35:55] None.
-[35:56] Baby pictures, wedding photos, birthday parties, you know, me doing the things I do in my life
-[36:04] that I'd like to celebrate.
-[36:06] You wonder what those things are?
-[36:07] Well, I'm not going to tell you, but they're there.
-[36:08] Trust me.
-[36:09] No, I'd like to look at these pictures.
-[36:11] We just don't.
-[36:11] And so you take all these pictures.
-[36:12] We carry a camera around in our pocket.
-[36:14] We take thousands of pictures.
-[36:15] We're standing in front of the world's most beautiful tourist sites or
-[36:18] or most special day of our life taking pictures.
-[36:21] And then we never look at them again.
-[36:23] It's just a bizarre paradigm.
-[36:25] So the right thing to do is look at them again.
-[36:27] And Aura frames allows you to do that.
-[36:28] It is a digital frame.
-[36:29] Looks beautiful.
-[36:30] You hang it and then you fill it up with the pictures you love
-[36:33] so that they are there in front of you.
-[36:35] You know, nothing drives me crazy.
-[36:36] I have one of these smart device things where you can shop with it
-[36:40] and set reminders with it and things like that.
-[36:43] It plays advertisements on the screen.
-[36:46] Like I brought an ad billboard on my screen.
-[36:47] I thought it would play my pictures.
-[36:48] It won't play my pictures without showing me ads.
-[36:51] So Aura frames is a frame.
-[36:52] You put it on your wall.
-[36:53] You see your pictures.
-[36:53] You see the pictures you want.
-[36:54] You relive those memories.
-[36:56] Come on.
-[36:56] This just makes sense.
-[36:57] Feel closer to this Christmas with Aura frames.
-[36:59] Aura is the number one digital frame loved by millions of families
-[37:02] and is the gift of the season.
-[37:03] For a limited time, visit AuraFrames.com
-[37:05] and get up to $40 off select frames plus additional $5 off
-[37:08] with your order with promo code arsenal vision.
-[37:10] That's Aura.
-[37:11] A-U-R-A, kind of like what Lewis has on this podcast.
-[37:14] AuraFrames.com, promo code arsenal vision support the show
-[37:17] by mentioning us at checkout terms and digital supply.
-[37:19] Paul, is that enough of that?
-[37:22] Indeed.
-[37:23] I've got Aura.
-[37:25] You do.
-[37:25] You do, Paul.
-[37:26] I got Aura on this pod.
-[37:28] Especially when you're over a barrel.
-[37:30] Okay.
-[37:31] So Paul, Manchester United this weekend.
-[37:35] We have faced weak Manchester United teams and determined
-[37:39] to play the badge and not the team in front of us.
-[37:41] That surely has to stop this time.
-[37:42] Tell me why it won't.
-[37:45] Yeah.
-[37:46] Look, I'm going back to the, this surely has to stop.
-[37:50] And like, I don't have any powers in this universe.
-[37:54] So if it all goes tits up lads, it's not because I jinxed it.
-[37:59] I'm just going to say what I think.
-[38:00] They're absolutely terrible.
-[38:04] They're a literally clown car of a team.
-[38:11] We have to absolutely demolish them.
-[38:13] It's like I was thinking, oh, maybe,
-[38:16] because we were going to talk about Manchester,
-[38:18] maybe we need to come up with some kind of,
-[38:20] like, I need to have some kind of idea of how we'd set up.
-[38:24] It doesn't matter how we set up against them.
-[38:26] They're absolutely terrible.
-[38:28] Go at them.
-[38:29] What's the tactics for Sunday?
-[38:32] Go at them.
-[38:34] In every game, it's important to score the first goal.
-[38:38] In every game, it's vital to score the first goal.
-[38:40] In this game, it's probably vital for us to score the first two goals as quickly as we can.
-[38:46] I know this is silly stuff and this isn't how football works.
-[38:50] But like, lads, go for it.
-[38:52] Do not stop till your two goals up, because at that stage,
-[38:56] that team will shit itself and stop any pretense of,
-[39:01] okay, for this game, and one game only, Manchester United gets itself up
-[39:06] because they're going to play for their badge against our badge,
-[39:10] and this is the kind of game that will fix them.
-[39:12] We've got to absolutely effing demolish them from the get-go.
-[39:18] Okay, so, Lewis, I'm going to throw out the cause for worry,
-[39:22] because I think that's my role in this.
-[39:27] I agree with Paul.
-[39:29] My cause for worry is simply this.
-[39:31] I think United are shit.
-[39:33] I do.
-[39:34] I believe they are like 16th and XG allowed,
-[39:37] but they're much more upper-mid table in XG,
-[39:40] and the reason for my worry is very simple.
-[39:44] They have Kunya.
-[39:45] They have Bruno.
-[39:46] They have Imbumo, right?
-[39:48] They have some players that I think are actually talented
-[39:50] in the attacking part of the pitch,
-[39:53] and I think they are this weird team where,
-[39:56] when they get to play like the Minnows,
-[39:58] when they can sit deep and counter,
-[40:02] they can hurt you.
-[40:04] This is a team that if they can kick the ball
-[40:06] up the pitch to Imbumo,
-[40:07] or kick the ball up the pitch to Kunya,
-[40:08] like they can cause you some trouble.
-[40:10] Their biggest issue is that they are shambles defensively.
-[40:13] They're not keeping a clean sheet in this game,
-[40:16] but I can see them causing us issues going the other direction,
-[40:19] and you know, the way we've been playing,
-[40:20] switching to this very man-to-man system
-[40:23] where we can be cut open on the counter with pace,
-[40:26] and can be cut open a little bit,
-[40:28] you know, as we're still, I think,
-[40:29] sort of learning our shape around how we want to be
-[40:31] out of possession with this evolution that we're doing.
-[40:33] They are, I think, reasonably set up
-[40:37] to cause us problems with that.
-[40:38] So if you were building the case for concern,
-[40:43] and there's always case for concern,
-[40:44] seemingly when we play United, no matter how shit they are,
-[40:46] is that the case for concern that actually,
-[40:48] we are the kind of opponent that could suit them
-[40:53] in terms of what they can do well versus what they can't?
-[40:56] And I think that married with what this fixture
-[41:01] tends to end up looking like,
-[41:02] which is, as you kind of alluded to,
-[41:05] no matter how shit Manchester,
-[41:08] Arsenal make it a game against them,
-[41:10] and yeah, don't always come out on the right end of that result.
-[41:15] Yeah, you're right.
-[41:16] Like, they do, they have for a long time now,
-[41:20] kind of competed in these games.
-[41:23] I know they didn't, obviously, the other week
-[41:24] in Pochettino's first game at Anfield,
-[41:27] when United went down to 10 men early on,
-[41:31] which is the main reason.
-[41:32] We didn't really get to see how that would have played out,
-[41:34] 11 v 11.
-[41:36] But yeah, over the years,
-[41:38] against us, against Liverpool, against Manchester City,
-[41:42] it is when United have had their best moments.
-[41:46] And when there isn't expectation to win or the burden
-[41:49] with 55, 60% of the ball to make stuff happen,
-[41:54] you know, they are a team that can't break teams down,
-[41:56] they're a team that get hit on the break themselves.
-[42:00] And when the onus is on them,
-[42:02] they are not good enough.
-[42:05] When the onus is on the other team,
-[42:06] it's a lot easier to sit back in your shape
-[42:08] and then wait for your moment on the counter attack,
-[42:10] which is why this game has given us a few headaches at times
-[42:14] over recent seasons.
-[42:16] There are players, obviously,
-[42:17] you spend all that money on players
-[42:19] who have done it in the Premier League before,
-[42:21] Konya, Bummo, Marcus Rashford is still there,
-[42:24] and Bruno Fernandez,
-[42:25] they're all players who have done well against Arsenal
-[42:28] at different times.
-[42:29] I think the difference though, in this Manchester United,
-[42:32] is how soft they are.
-[42:36] I think the midfield and the centre backs,
-[42:40] I do think if you ask me to make the other case,
-[42:44] but I do think the difference this year
-[42:47] compared to previous seasons is,
-[42:49] you've had nastiness and physicality
-[42:53] and running power at times,
-[42:55] like Casemiro,
-[42:57] Mctominay and Fred together.
-[43:00] These are great players, but they can all run.
-[43:02] They can all run and they can all be a bit nasty.
-[43:05] And you think if you can take the football out of it,
-[43:09] the equation and turn it into a fight,
-[43:11] they can all hold their own in that fight
-[43:13] and those individual battles.
-[43:15] And that is not the case with Andres Santos
-[43:18] and Durotilumans or Mason Mount
-[43:21] or whoever might play in there.
-[43:23] And it's not the case with Aiden Heaven
-[43:25] and it's not the case with Lenny Yoro
-[43:27] or this version of Matias De Licht
-[43:30] or Harry Maguire.
-[43:32] None of them can run.
-[43:34] None of them are in sync with each other.
-[43:36] None of them should be winning 50-50 duels
-[43:39] with Arsenal players in the same positions.
-[43:42] So I think the only thing that is going to hold us back
-[43:50] this time around is if we go do that thing
-[43:53] of playing the badge and not actually playing
-[43:55] the 11 players that are on the pitch against us.
-[43:57] Because 11v11, we should win every single individual battle
-[44:00] on Sunday.
-[44:01] I don't see how they keep the ball.
-[44:03] I don't see how they keep us out.
-[44:05] I don't see what defense they can pick
-[44:08] that has a chance to live with us whoever we pick.
-[44:12] It is really such a huge deficit of talent to have.
-[44:16] The only thing I can see,
-[44:17] the only thing that could cause us problems,
-[44:20] is Kunian and Bummo and Fernandez get in behind
-[44:24] and they get a goal.
-[44:25] And we have one of those days where we have 3.5 xg
-[44:27] and we don't get a goal because that is still in the range
-[44:29] of outcomes for this team.
-[44:30] But I mean, again, I'm talking edge cases,
-[44:33] but the names on the back of the shirt
-[44:37] going in one direction from Manchester United
-[44:39] still can cause you problems.
-[44:41] And we saw this, I think, with City when they played us.
-[44:44] City have mostly laid down this season, I think.
-[44:46] They've been very distracted,
-[44:47] but they came to the Emirates incredibly focused
-[44:50] and fired up and played probably their best game of the season.
-[44:53] Manchester United, whatever limited pride they have left,
-[44:55] will show up against the champions at our place.
-[44:58] And they won this fixture last season
-[45:00] and they will want to prove themselves again.
-[45:02] But the numbers are staggering.
-[45:04] Let me give you some things that are incredible.
-[45:05] First of all, they have not won away this season.
-[45:07] They don't have an away win this season.
-[45:10] They have lost six of their last eight in the league.
-[45:18] Six losses in their last eight.
-[45:19] The only other results, a win at home to Coventry
-[45:22] and a 4-4 draw with Villa.
-[45:25] They have two wins this season.
-[45:28] 5-2 over Ipswich at home, 3-1 over Coventry at home.
-[45:31] Those are the only wins they have.
-[45:34] They have lost eight times in the league
-[45:37] with just the two wins.
-[45:38] They do not have a clean sheet this season, period.
-[45:44] But, you know, somehow the worry still exists.
-[45:51] Just to put it in perspective, too, in this run,
-[45:52] they went to Liverpool and lost 4-0.
-[45:54] They hosted Brentford and lost 4-0.
-[45:57] They conceded four at home to Villa.
-[45:59] They went to Newcastle, conceded two and lost.
-[46:02] They went to Palace, by far the worst team I've seen this season,
-[46:06] and conceded two and lost.
-[46:08] They obviously beat Coventry, but the second half,
-[46:10] I think they lost 1-0 in the second half,
-[46:12] and they didn't look very good against Coventry.
-[46:14] This is a very, very bad team in a very, very bad moment.
-[46:19] So, Paul, I guess the question is how we set up for it.
-[46:23] I would have probably picked Jocres on form before this,
-[46:25] but I'm also not sure this is a game for Jocres.
-[46:27] I think we want the combination play
-[46:29] and maybe someone who's a little better in the air
-[46:32] with how camped we'll be in their half.
-[46:35] I like the idea of Eze here again for a team
-[46:40] they should be sitting very deep,
-[46:41] and we should have a lot of the ball.
-[46:42] I'd probably go with Ben White again.
-[46:45] He's in such a rich vein of form,
-[46:47] and he seemed to really bring the best out of Odegard and Kai.
-[46:52] So, I think it's the same team that played Bournemouth,
-[46:54] except I'd probably bring at least one of Calipheoria Ezza back in,
-[47:00] if not both, although they haven't always looked like they click together.
-[47:02] What about you?
-[47:03] Yeah, so, I mean, my knee jerk is don't change anything.
-[47:10] Now, that doesn't mean you change nothing,
-[47:11] but basically don't change anything.
-[47:13] I know that we're playing a very, very different team
-[47:17] between Bournemouth and Man United.
-[47:19] Bournemouth were very good, aggressive.
-[47:22] Manta Man came out our back line from the get-go
-[47:26] and had 30 great minutes before they relaxed a little bit,
-[47:30] ran out of puff.
-[47:31] You can't do what they do for 90 minutes,
-[47:34] and we came into it.
-[47:35] This will be different.
-[47:37] Man United are utter shite.
-[47:40] They'll be pinned back potentially.
-[47:42] And that, you know, what's the worry?
-[47:44] That's probably the one scenario where they could actually play
-[47:48] some constructive football with the players you mentioned,
-[47:52] Bruno, Kunjem, and Buma, whoever it may be.
-[47:57] But you can't not play the game you should play
-[48:00] just because they might be able to string a few passes together,
-[48:03] and they might.
-[48:03] But we'd still have a hell of a back line
-[48:06] and a hell of a goal keeper and a hell of a midfield.
-[48:10] Given that we know how that goal would come,
-[48:14] you keep an eye on Bruno,
-[48:17] and you don't let them have that lightning counter-attack.
-[48:21] So, had you set up, I think you hit on it,
-[48:24] the one question, Mark, you might have is Califiori back in.
-[48:27] Yeah, sorry, he was in for Bournemouth.
-[48:29] I apologize, I got that.
-[48:30] He's starting against Bournemouth.
-[48:32] Yeah, Hincapier came on later when we needed a bit more stiffening on that side.
-[48:37] Like I just think you set up the same way.
-[48:39] Why wouldn't you?
-[48:40] They played once they started playing on 32, 33 minutes.
-[48:44] They played second grade, so like,
-[48:48] what's the thinking to say,
-[48:50] that was great, we haven't played that well for a while.
-[48:52] Let's do something different the next time out.
-[48:54] Like, you just go with the muscle memory.
-[48:56] Everybody knows then what you're trying to do.
-[48:59] You have Ben White doing his thing on the right.
-[49:02] They're terrible defensively,
-[49:04] and Ben White does things from the right that
-[49:08] Durian Timmer is not quite hitting those notes right now.
-[49:11] And from the left, I think it's perfect for Tzolice.
-[49:15] Where we've seen him struggle, I think,
-[49:17] is up against a good mid-block and a good midfield,
-[49:21] where his tendency is to come infield rather than to
-[49:24] beat his man with speed or to dribble down the wing,
-[49:27] because that's not his game.
-[49:29] But against a low block,
-[49:30] he's really good at taking the option inside
-[49:33] and spinning in across to Kai Havarts or whoever.
-[49:38] Ben White at the far post, he knocks it back in.
-[49:41] I mean, you can see how it makes perfect sense,
-[49:43] having Tzolice lazer in,
-[49:46] passes, crosses, cut back is maybe the wrong word,
-[49:50] but the cross across to Odegard or whoever's,
-[49:54] you know, Rice coming in to the edge of the box.
-[49:57] You can just see the pattern, how it should work.
-[50:00] Games always pan out differently,
-[50:02] but I think that's how you set up and go for it.
-[50:04] And you got the strong bench.
-[50:06] You absolutely start with Bruno,
-[50:08] because you need somebody who can play aggressive,
-[50:12] progressive passes.
-[50:15] And Odegard's in form, and Kai Havarts starts up front
-[50:19] till he shows a reason why that isn't the way
-[50:22] we should be playing on the pitch, his movement.
-[50:25] It was great and a big reason
-[50:28] of why we're so good against Bournemouth.
-[50:30] I think it's easy to pick the team.
-[50:32] Yeah, what about you, Lewis?
-[50:34] It's really boring.
-[50:35] I'm just going to agree with all of that.
-[50:36] It's terrible.
-[50:36] Well, come on, disagree with someone, please.
-[50:39] I know.
-[50:40] I mean, I think you can, I can make a case for Ezzer
-[50:45] instead of Tzolice, but I liked Tzolice a lot
-[50:48] on Sunday against Bournemouth.
-[50:51] I think Odegard was great.
-[50:53] Bruno, I think he needs to play for the reason.
-[50:55] Paul just outlined.
-[50:56] It has to be Kellefury and Ben White.
-[50:59] There's got to be a game that you approach
-[51:01] from our perspective, thinking, right,
-[51:03] how do we make sure we score three goals?
-[51:05] And then let them.
-[51:07] Oh, Lewis had to go one better than me.
-[51:10] I was only looking for the two.
-[51:12] Don't let them hit us on the counter-attack,
-[51:13] but they might hit us on the counter-attack,
-[51:15] and if they do once or twice,
-[51:16] it's not going to hurt if you score three.
-[51:18] Yeah, score three goals.
-[51:19] Can I say something here, Lewis?
-[51:21] This is the ultimate moment in my mind
-[51:24] to not give a shit what they do.
-[51:26] This is the, because they are so weak defensively
-[51:29] and so vulnerable.
-[51:31] Whatever we do, Miquel's plan should be
-[51:33] stay on top of them physically,
-[51:35] stay on top of them out of possession,
-[51:37] press them like mad
-[51:38] and put pressure on their back for it
-[51:40] and they will fold.
-[51:41] And if they beat our press once
-[51:42] and they get a goal, go get five.
-[51:44] If they beat our press twice and get a goal,
-[51:46] go get six.
-[51:47] If we show up with the intensity we can play with
-[51:50] and the organization we have out of possession
-[51:52] and our pressing structure in place
-[51:54] and we put pressure on them,
-[51:56] that back line will fold.
-[51:58] They give you so much room in possession.
-[52:00] They are not intense.
-[52:01] They do not pressurize the man on the ball well.
-[52:04] I mean, if it's D'Lo,
-[52:06] Yoro Maguire or D'Lo, Heaven Maguire,
-[52:09] and I don't know,
-[52:10] who are they even playing it right back right now?
-[52:12] Shaw still or left back Shaw and right right?
-[52:14] Shaw, left back and down low.
-[52:16] I mean, that is horrific.
-[52:18] So just like Nani run at them as a embarrassment,
-[52:23] pressure when you lose the ball,
-[52:25] get in their face.
-[52:25] And if they get behind us once and they get one,
-[52:27] like I said, go get four.
-[52:28] I think Louis, this is a game.
-[52:31] You almost have to talk about it
-[52:32] like you would talk about if it was Coventry,
-[52:33] which is don't worry about what they can do well.
-[52:36] Worry about what we do well and do that well
-[52:39] and the result will sort itself out.
-[52:40] Yeah, completely.
-[52:42] I think this is how we have to approach it.
-[52:44] This is the man United team
-[52:45] that we're playing against this time around.
-[52:47] And I also think in terms of like getting in their faces
-[52:50] and not giving them an inch physically,
-[52:52] especially winning those battles early on,
-[52:55] I think this is a man United that isn't obviously
-[52:58] it's a lot worse,
-[52:59] but it's not wildly different to a couple of really bad runs
-[53:02] that we had.
-[53:04] If you go back to like the that first season,
-[53:07] that first full season under Oteta this time of year,
-[53:10] we were on an incredibly long run without a win.
-[53:13] I think if you go back to that Arsenal team,
-[53:16] what we all experienced and you know,
-[53:18] some of the some of the times with Emery before as well,
-[53:20] and sometimes with Arsenal,
-[53:21] then go to like what we all experienced was as soon as,
-[53:25] especially those big away games,
-[53:27] Stanford Bridge and Anfield and City.
-[53:29] When we let in the first one, you felt, oh God,
-[53:33] here we go again.
-[53:34] And I think you see that when man United are playing
-[53:38] at the moment and there's been a couple of games
-[53:39] like that Villa game was weird and they rallied a couple of times,
-[53:42] but you can tell that the players are going like,
-[53:46] oh shit, it's happening again.
-[53:47] As soon as they let that first goal in,
-[53:49] like you're playing for a club where the expectation
-[53:51] is to win every single game and you cannot win a single game.
-[53:56] And the second you go one goal down, it's like, oh no.
-[54:03] Oh, this isn't the day it ends.
-[54:06] And I think you can, you don't even have to beat the belief out of them.
-[54:10] There is no belief there.
-[54:11] Do not give them an inch and score that first goal.
-[54:14] And I think when they score that first go, go for the throat
-[54:16] and they will crumble.
-[54:18] Yeah, absolutely.
-[54:19] My biggest worry, my biggest worry is always just that
-[54:22] we can dominate a game and not get the goals our dominance deserves.
-[54:26] But I think the thing that makes this United team
-[54:29] so uniquely beatable, even though they have attacking talent,
-[54:33] is that they play with such a low level of intensity off the ball.
-[54:38] The Premier League is a war every weekend.
-[54:40] You know what this won't be?
-[54:42] It won't be a war.
-[54:43] They don't create wars.
-[54:45] They don't have the physicality and the organization to make it a war.
-[54:48] Now you can say, well, they'll show up and see our badge
-[54:50] and it'll get the best out of them.
-[54:52] They don't have those players.
-[54:54] They don't.
-[54:55] They don't have the tigerish midfielders to hang with us.
-[54:58] Cubby Minu can't run.
-[55:00] Bruno Fernandez is not a hard worker out of possession.
-[55:03] He'll do a little bit here and there and slide into tackles
-[55:04] and maybe get a red card.
-[55:05] It wouldn't surprise me if him or Koonya get a red card
-[55:07] if things aren't going their way.
-[55:09] But the key is just stay on top of them.
-[55:10] Look, it's a big moment.
-[55:13] It's a moment where we have to not play the badge, of course.
-[55:17] But I really think Mikkel shouldn't get them fired up
-[55:19] by playing videos of the 8-2 and saying we owe them
-[55:22] and he should get them fired up by saying,
-[55:24] this team is worse than Ipswich.
-[55:25] This team is worse than Coventry.
-[55:26] Play them like that.
-[55:27] And if we do that, the rest will sort itself out.
-[55:29] And by the way, our bench is so strong
-[55:31] that even if we don't have them buried by 50 minutes,
-[55:34] we could have them buried by 70.
-[55:35] So just go play like we did against Bournemouth.
-[55:38] Play like we have been.
-[55:40] These games that ended 1-1, that should have been 3-1,
-[55:43] this could end 5-6-7-8 if we just stay on top of them.
-[55:47] I think they will fold.
-[55:48] So we're going to have a Friday Night Clibe
-[55:49] to run through it tomorrow.
-[55:51] But we're going to leave this one here for now.
-[55:52] Ho, ho, ho is the code if you want to join Patreon
-[55:54] for a $1 month.
-[55:55] Otherwise, up the arsenal.
-[55:57] Big weekend for us to right some wrongs.
-[55:59] Louis, great job.
-[56:00] Thank you.
-[56:01] Thank you.
-[56:02] Paul, great job by you.
-[56:03] Woo-hoo!
-[56:04] Short one today.
-[56:05] So go check out the scouting video from yesterday
-[56:06] or hang out with us for Friday Night Clibe tomorrow.
-[56:08] We've been answering your reaction on Sunday.
-[56:09] We love you.
-[56:09] And we'll talk after Arsenal 10 United and El.
+[00:03] [SPEAKER_02] This is Arscast Extra.
+[01:04] [SPEAKER_00] Hello and welcome to another Arscast Extra as always with James from Gunnar Blogg.
+[01:08] [SPEAKER_00] James, good morning to you.
+[01:10] [SPEAKER_00] Good morning Andrew.
+[01:11] [SPEAKER_00] How are you doing?
+[01:12] [SPEAKER_00] Alright thanks.
+[01:13] [SPEAKER_00] It is a goodly morning.
+[01:14] [SPEAKER_00] We've beaten Manchester United.
+[01:16] [SPEAKER_00] There's a lot to delve into.
+[01:18] [SPEAKER_00] We're top, they're bottom and I do want to start this on a positive note because we are
+[01:24] [SPEAKER_00] going to be delving into some things that might have caused people a little anxiety
+[01:27] [SPEAKER_00] or frustration yesterday.
+[01:28] [SPEAKER_00] So I do think it's important that we set the context.
+[01:32] [SPEAKER_00] We're top, they're bottom.
+[01:34] [SPEAKER_00] So let's go with this positive thing.
+[01:36] [SPEAKER_03] We need a bit of positive news this Christmas.
+[01:38] [SPEAKER_03] Crystal Palace were winning 2-1 at Sunderland but Sunderland have got a late equal amount
+[01:42] [SPEAKER_03] of
+[01:46] [SPEAKER_03] I can't believe that's a positive but small positives we will take.
+[01:55] [SPEAKER_01] Deary me.
+[01:56] [SPEAKER_01] Deary me.
+[01:58] [SPEAKER_01] On the first day of Christmas my Arsenal gave to me United Bottom of the Premier League.
+[02:04] [SPEAKER_01] Lovely.
+[02:05] [SPEAKER_00] I love it.
+[02:06] [SPEAKER_00] Lovely.
+[02:07] [SPEAKER_00] Me too.
+[02:08] [SPEAKER_00] I've been sort of wrestling with how I felt about that game and certainly the second
+[02:13] [SPEAKER_00] half of this game where I felt and I think you did too at times that we were on the cusp
+[02:19] [SPEAKER_00] of giving United another present.
+[02:22] [SPEAKER_00] We gave them small gifts but not the gift of any points thankfully but it did feel a
+[02:27] [SPEAKER_00] little bit like oh god we're living on the edge here.
+[02:30] [SPEAKER_00] We're living a little bit dangerously I think as you said to me at one point on WhatsApp
+[02:35] [SPEAKER_00] but they are bottom of the Premier League.
+[02:38] [SPEAKER_00] History tells us that many times the team that is bottom of the league at Christmas time
+[02:43] [SPEAKER_00] goes down all the way down and I have to say I would enjoy that a great deal.
+[02:51] [SPEAKER_00] A huge amount if they were to go down.
+[02:53] [SPEAKER_00] I know we should probably be more focused on ourselves and everything else but come on.
+[02:59] [SPEAKER_00] It's been a weird last few months for various reasons so I think the universe owes me this
+[03:04] [SPEAKER_00] one at least.
+[03:06] [SPEAKER_01] I think that is fair Andrew.
+[03:08] [SPEAKER_01] Imagine if come May we get a Premier League table that has both Manchester United and
+[03:13] [SPEAKER_01] Manchester City in the relegation zone.
+[03:16] [SPEAKER_01] I mean I'd be printing out that Premier League table and wallpapering my house with it.
+[03:21] [SPEAKER_00] I suspect.
+[03:23] [SPEAKER_00] People going round with tattoos of the Premier League table on their arms and stuff just
+[03:27] [SPEAKER_00] because.
+[03:28] [SPEAKER_01] Yeah I mean honestly last season it was all you know it's not done but this year
+[03:34] [SPEAKER_01] just that Premier League table would be an absolute beauty.
+[03:38] [SPEAKER_00] They're going down.
+[03:39] [SPEAKER_00] That's it.
+[03:40] [SPEAKER_01] Oh man.
+[03:41] [SPEAKER_01] I mean yeah it's a thrill and I do have room for that this morning.
+[03:48] [SPEAKER_01] Maybe last night you know if we were in the instant reaction business Andrew.
+[03:53] [SPEAKER_01] I think this would have been a gloomier podcast because it was a really frustrating
+[03:57] [SPEAKER_01] second half and I think quite a poor second half from Arsenal but we got to be able especially
+[04:03] [SPEAKER_01] this time of year to step back to see the beautiful snow laden picture of Arsenal riding
+[04:10] [SPEAKER_01] high at the top of the Premier League and Manchester United on the naughty list right
+[04:15] [SPEAKER_00] at the bottom.
+[04:16] [SPEAKER_00] Oh absolutely.
+[04:17] [SPEAKER_00] Satan Claus is really doling out the gifts to Manchester United so far this season and
+[04:22] [SPEAKER_00] let's face it they deserve it for everything that they've done to us for everything that's
+[04:26] [SPEAKER_00] happened over the years for all the rivalries for Alex Ferguson for Roy Keane for Gary
+[04:34] [SPEAKER_00] Neville again for Ruud van Nistelroy.
+[04:37] [SPEAKER_00] Let's never forget Ruud van Nistelroy.
+[04:39] [SPEAKER_00] Just list them.
+[04:40] [SPEAKER_00] You know we could be here until next Christmas listing off all the things that Manchester
+[04:45] [SPEAKER_00] United have done to deserve this.
+[04:47] [SPEAKER_00] So I'm happy to sort of begin there and then let's take a look at the game and let's
+[04:52] [SPEAKER_00] take a look at how things went and what a great start we got to the game as well.
+[04:58] [SPEAKER_00] You know Arsenal haven't been replete with early goals so far this season but this was
+[05:03] [SPEAKER_00] one of those.
+[05:04] [SPEAKER_00] I think seven minutes in Christoph Solis with his first Arsenal goal and what a really
+[05:08] [SPEAKER_00] lovely goal to get himself off the mark.
+[05:10] [SPEAKER_00] Woof yeah what a goal.
+[05:12] [SPEAKER_01] Shades of Alexis Sanchez maybe?
+[05:14] [SPEAKER_00] Yes that's a fair comparison actually yeah.
+[05:18] [SPEAKER_01] Was that Manchester United as well?
+[05:19] [SPEAKER_01] He hit a similar shot from a similar area.
+[05:21] [SPEAKER_01] Flew into the far top corner.
+[05:24] [SPEAKER_01] Great strike.
+[05:25] [SPEAKER_01] And I mean in that early period of the game Michael Arteza seemed to get all his big selection
+[05:31] [SPEAKER_01] calls right.
+[05:32] [SPEAKER_01] You know he went with Cappier and White at full back and they were really shining.
+[05:39] [SPEAKER_01] Bruno Midfield did well and Solis on the left was another cool.
+[05:43] [SPEAKER_01] I think no surprise really given that he'd started the last couple of games there and
+[05:46] [SPEAKER_01] done well.
+[05:47] [SPEAKER_01] But the thing that's been missing is the goals and you wouldn't know it the way
+[05:52] [SPEAKER_01] he hit this.
+[05:53] [SPEAKER_01] I mean it was beautifully struck and I was looking back at his record in Belgium last
+[05:59] [SPEAKER_01] season when you know admittedly it's a very different competition but he was a very streaky
+[06:04] [SPEAKER_01] goal scorer you know when he got one he tended to get a few in a patch.
+[06:07] [SPEAKER_01] So I'm hopeful hopeful that this could be the start of something for him.
+[06:12] [SPEAKER_01] He's a very likeable lad and you could see that from his teammates reaction to the
+[06:18] [SPEAKER_00] goal.
+[06:19] [SPEAKER_00] I mean listen I think you know it's fair to say after what he did in the second half in
+[06:24] [SPEAKER_00] particular last week against Bournemouth that chance that he missed you know and we talked
+[06:28] [SPEAKER_00] about it last week where maybe his head could have gone down or whatever but he had a really
+[06:32] [SPEAKER_00] good second half.
+[06:33] [SPEAKER_00] So sometimes you hear commentators in a game say oh the goal was coming etc etc it sort
+[06:39] [SPEAKER_00] of felt a little bit like that from Solis over the last week or so that maybe there
+[06:43] [SPEAKER_00] was something like that coming.
+[06:44] [SPEAKER_00] But I think he took it really really well the movement is really good and we should
+[06:49] [SPEAKER_00] talk about the role played by Harry Maguire who went full Mustafie by standing about four
+[06:55] [SPEAKER_00] yards behind the Manchester United off sideline in order to play Solis on.
+[07:00] [SPEAKER_00] So thank you very much indeed for that he did obviously exact some revenge via the referee
+[07:06] [SPEAKER_00] and we'll get to that but I think that role or that part of the goal shouldn't be underestimated.
+[07:11] [SPEAKER_00] It's a really good finish though as well isn't it and maybe the goal you were thinking
+[07:13] [SPEAKER_00] of was Manchester City for Alexis Sanchez.
+[07:17] [SPEAKER_00] I think so I think he did score a cracker against United as well.
+[07:22] [SPEAKER_00] What did you make then of the period after we scored that goal because I was saying okay
+[07:25] [SPEAKER_00] listen that's a great start United haven't been good if we've rattled their confidence
+[07:31] [SPEAKER_00] you know we should really step it to them and really take advantage of this game but
+[07:36] [SPEAKER_00] as so often happens with this Arsenal team we score and I'm sure it's not conscious
+[07:42] [SPEAKER_00] or deliberate in any way but we sort of sit back a bit and allow the opposition back into
+[07:48] [SPEAKER_00] the game and there was a period I think where United had had 75% possession in the previous
+[07:53] [SPEAKER_00] ten minutes where they didn't do a great deal with it but they had control of the
+[08:00] [SPEAKER_00] possession in a way that I was sort of a little frustrated by.
+[08:04] [SPEAKER_01] Yeah because it was a dream start for us and a nightmare start for United I mean and
+[08:10] [SPEAKER_01] I think that is the context to the game that you have to take into consideration in terms
+[08:14] [SPEAKER_01] of people's reaction to it.
+[08:16] [SPEAKER_01] We all turned up kind of hoping to see United get a bit of a pasting I mean I'm not saying
+[08:23] [SPEAKER_01] we necessarily expected it or believed it was realistic but we all want that you know
+[08:27] [SPEAKER_01] we've suffered at the hands of United down the years for various reasons less so recently
+[08:34] [SPEAKER_01] but there have been some conspicuous defeats but of course they've got those famous results
+[08:38] [SPEAKER_01] the 8-2, a 6-1 and I think a lot of people came to this game thinking this is the worst
+[08:42] [SPEAKER_01] United side in a generation surely we can really you know drive home our advantage and
+[08:50] [SPEAKER_01] a goal seven minutes in seems to set you up perfectly to do that but we didn't really
+[08:57] [SPEAKER_01] kick on from there I agree we weren't able to sort of we had our foot on the throat
+[09:04] [SPEAKER_01] but we didn't quite press it home you know.
+[09:06] [SPEAKER_00] Yeah or we sort of had it more on the chest than the throat or just not at all I mean I'm
+[09:12] [SPEAKER_00] curious as to what you thought certainly you know watching on TV listen you can be fooled
+[09:17] [SPEAKER_00] by the acoustics or whatever but it did feel like the crowd was getting in just a little
+[09:22] [SPEAKER_00] bit antsy in the sort of 10-15 minutes after it had gone to that period where United had
+[09:27] [SPEAKER_00] a lot of the ball there was a mistake by David Ria well I think he played a pass into
+[09:31] [SPEAKER_00] midfield that they intercepted it ended up with Mason Mount having a shot on goal
+[09:35] [SPEAKER_00] I think Ben White blocked one and then Ria made a save from the other one it wasn't a
+[09:38] [SPEAKER_00] particularly convincing finish from Mount but you sort of could sense a little bit of unease.
+[09:45] [SPEAKER_01] Yeah I think so I think so I mean again I think it was that that pent up desire to see
+[09:54] [SPEAKER_01] see United get smashed really and that was generating a bit of a fractious atmosphere and I
+[09:59] [SPEAKER_01] think Arsenal's performance was part of that as well I just don't think that we were quite
+[10:03] [SPEAKER_01] able to sustain what we produced in those early moments there were good things I thought
+[10:10] [SPEAKER_01] the way that we pressed was impressive I thought the way we sort of closed them down in their
+[10:14] [SPEAKER_01] half I thought our full backs were outstanding in the first half I think maybe Pierre
+[10:21] [SPEAKER_01] Incapie more than anybody I mean I thought he was excellent and as Arsenal came back
+[10:27] [SPEAKER_01] into that first half it was Incapie who several times found himself in all scoring positions
+[10:33] [SPEAKER_01] in the manlike penalty area I mean you talk about the feeling that for Solis a goal was
+[10:36] [SPEAKER_01] coming in the context of this game it felt like a goal for Incapie was coming well it's true and
+[10:41] [SPEAKER_00] we sort of came back to life it was like someone had flicked a switch almost and we started to
+[10:46] [SPEAKER_00] find space behind them there was one for Havarts I think Bruno played him in behind and he squared
+[10:51] [SPEAKER_00] it back and they cleared it before Incapie could get there there was this nice interchange between
+[10:56] [SPEAKER_00] Odegaard and Gimmerich again where I think he should shoot from the edge of the box but he
+[11:01] [SPEAKER_00] tried to return the ball to Odegaard I think we just sort of overcooked that one we hit the post
+[11:07] [SPEAKER_00] there was a moment there where we again caused havoc in their box it was I can't remember who
+[11:14] [SPEAKER_00] crossed it but it was Incapie had a shot keeper made a save it came back off the post and all
+[11:22] [SPEAKER_00] of a sudden we are on top again and we're really taking the game to Manchester United after which
+[11:28] [SPEAKER_00] we score that second goal which is again really well worked Bruno picked the ball up I think
+[11:34] [SPEAKER_00] Madawake had been fouled the ref actually just let play go Bruno passed to Ben White who's on
+[11:40] [SPEAKER_00] the overlap again the cross is brilliant and the diving header a thumping diving header the best
+[11:46] [SPEAKER_01] kind of diving header there can be yeah tantalizing cross wasn't it I said attack me and Incapie was
+[11:54] [SPEAKER_01] in the mood to oblige great goal fantastic goal and I must say I mean Bruno's pass here was
+[12:01] [SPEAKER_01] a feature of his performance I think this was the game where I almost want to say it's the game
+[12:09] [SPEAKER_01] where I sort of got what Michel Arteta is looking for from Bruno you know where I sort of saw it
+[12:16] [SPEAKER_01] for the first time and was like okay I sympathize I understand your persistence and your
+[12:25] [SPEAKER_01] determination to make this work because the way he was finding those full backs with those passes
+[12:32] [SPEAKER_01] between the lines was really really effective and Ben White is just flying at the minute
+[12:38] [SPEAKER_01] you know he's got the composure to pick out that cross and Incapie meets it yeah it kept
+[12:45] [SPEAKER_01] a brilliant half for Incapie I mean I just thought he was excellent in every aspect I mean
+[12:51] [SPEAKER_00] he could have he could have had more because there was a there was a free kick we had out on the the
+[12:57] [SPEAKER_00] right hand side which Odegar clipped in Ben White flicked it on and Incapie was nearly there at the
+[13:02] [SPEAKER_01] back post to well and exactly and Andrew he should have had an assist oh he should definitely
+[13:09] [SPEAKER_00] have had an assist definitely I mean this is this is the perfect ball across the goal to the
+[13:15] [SPEAKER_00] back post for Nani Madaweke to to tap it in I think this is this is a really bad miss from Nani
+[13:23] [SPEAKER_00] and there were things about what happened between that point and the end of the first half that
+[13:28] [SPEAKER_00] will obviously frustrate people and we'll come to that now in a second but I found that very
+[13:35] [SPEAKER_00] very very frustrating because I think he couldn't ask for a better chance there I think the delivery
+[13:41] [SPEAKER_00] of the ball from the left from Incapie is brilliant he doesn't sort his feet out he sort
+[13:45] [SPEAKER_00] of clumps it wide at the near post it's a really really bad miss but I also think at three nil
+[13:51] [SPEAKER_00] this game is over we go in three nil at half time you know the the passage of play that leads to the
+[13:57] [SPEAKER_00] penalty obviously doesn't happen if we score a goal everything resets right so that for me was a
+[14:05] [SPEAKER_00] big frustration exacerbated by obviously what went on with the penalty because I think you know
+[14:12] [SPEAKER_00] it's something Michael Artero talks about quite a lot is focusing on the things that we can control
+[14:19] [SPEAKER_00] right you can't control a referee going rogue and giving a penalty that should never be a penalty
+[14:24] [SPEAKER_00] that's just completely out of your hands you could say okay maybe Gabrielle shouldn't do what
+[14:29] [SPEAKER_00] he does and and I'm gonna ask you about that in a second but what we what we definitely can
+[14:33] [SPEAKER_00] control is tapping the ball in from inside the six yard box at the back post you know we we
+[14:40] [SPEAKER_00] should be scoring that goal and I think it's a just a really really poor miss from Madaweke
+[14:47] [SPEAKER_01] yeah I mean I've watched it back several times sort of trying to understand
+[14:51] [SPEAKER_01] what even happens he just can't seem to quite sort his feet but it's a brilliant opportunity and
+[14:58] [SPEAKER_01] I would echo what you just said there are certain things that happen in this game that are
+[15:03] [SPEAKER_01] effectively outside of our control yeah but there were things within our control
+[15:09] [SPEAKER_01] that we could have done way better and this chance was won you know the game should be dead
+[15:14] [SPEAKER_01] at that point in time United listen they had a little spell in the first half they showed
+[15:19] [SPEAKER_01] in the second half they do have threat and they have good attacking players there were a couple of
+[15:25] [SPEAKER_01] glimpses in the first half where we saw that a clever little back header from Bruno
+[15:29] [SPEAKER_01] through ball that was just behind I think it was Dallow on the overlap but they're brittle
+[15:35] [SPEAKER_01] they're brittle when they when they're under pressure they concede and when they concede
+[15:39] [SPEAKER_01] they're vulnerable to more they've got a poor defense the worst in the league and you know
+[15:45] [SPEAKER_01] it was within our gift really to to end this game for ourselves and we didn't do that no we
+[15:51] [SPEAKER_00] didn't and that's why what happened subsequently was was so frustrating wasn't it because the game
+[15:57] [SPEAKER_00] should have been over instead we go in at halftime and it's a contest because United were
+[16:03] [SPEAKER_00] given a penalty a lovely Christmas gift from Jared Gillitt
+[16:09] [SPEAKER_00] what's your take on the penalty in the context of obviously how the game played out but also
+[16:17] [SPEAKER_00] Michael Arteta's post game comments which are really really interesting I think you know he was
+[16:21] [SPEAKER_00] on the one hand saying this cannot be a penalty it should not be a penalty no way should this
+[16:27] [SPEAKER_00] be a penalty but also he said I showed them seven clips before the game this morning and told them
+[16:34] [SPEAKER_00] don't do what Gabrielle was perceived at least to have done in that moment so what's your sort
+[16:41] [SPEAKER_01] of overall take on on the award of the penalty well it's not a penalty no I think I think that
+[16:49] [SPEAKER_01] much we we wouldn't we know Harry McGuire is virtually on his knees by the time he arrives
+[16:56] [SPEAKER_01] at Gabrielle he's going to ground so early I particularly enjoyed the sort of little
+[17:04] [SPEAKER_01] dramatics after he rolled over onto his back and kicked his legs in the air
+[17:11] [SPEAKER_01] like a beetle you know help I'm a beetle he seemed to say from the ground and the referee
+[17:20] [SPEAKER_01] said okay I will help you he loves loves a beetle I mean there's a good there's a decent replay where
+[17:27] [SPEAKER_01] you can see the referee's viewpoint and he's looking at it from the get-go I think
+[17:36] [SPEAKER_01] he's pretty eager to give that penalty like bear in mind he's got a video referee
+[17:42] [SPEAKER_01] who can by all means advise him if something egregious has happened that he's missed
+[17:46] [SPEAKER_01] but he takes the responsibility on himself to be like no I want to award this spot kick
+[17:52] [SPEAKER_01] now at that point the responsibility passes to the people in the video room and that's the bit
+[17:58] [SPEAKER_01] I think that is maybe even more flabbergasting is that they watch that and go yeah we think that
+[18:05] [SPEAKER_01] is a pen I mean that it's an extraordinary decision and a yellow card as well what was
+[18:11] [SPEAKER_00] the yellow card for yeah I mean it's it's not like he's prevented a goal scoring opportunity the ball
+[18:18] [SPEAKER_00] isn't even anywhere near Harry McGuire I'm with you I think it's you know it's one of those where
+[18:23] [SPEAKER_00] the you you probably wouldn't have seen it there was a bit on sky when at halftime I don't tend to
+[18:30] [SPEAKER_00] always watch the halftime analysis but there was a bit on sky obviously where they were discussing
+[18:34] [SPEAKER_00] the penalty I was curious to see what they were going to say Ian Wright did not believe it was a
+[18:38] [SPEAKER_00] penalty Roy Keane was saying that well you know what's he doing putting his hands on him
+[18:44] [SPEAKER_00] sometimes he should be punished for stupidity and I'm like well that's not really the laws of the game
+[18:48] [SPEAKER_00] here you know that there's there are people who will say well Gabrielle gave the official a
+[18:57] [SPEAKER_00] decision to make by putting his hands on him I mean the the thing about it is if anything
+[19:04] [SPEAKER_00] what Gabrielle's hands do should stop Harry McGuire from falling but as you said he's already
+[19:09] [SPEAKER_00] on the way down he's a long way on the way down before it happens and I think you know it sort of
+[19:16] [SPEAKER_00] muddies the waters a little bit too much to say this is on Gabrielle in any way regardless of what
+[19:23] [SPEAKER_00] Michael Arteta said regardless of what anyone else says it's a it's a horrible decision from the
+[19:28] [SPEAKER_00] referee in real time and it's even worse by the fact that Var backed it up and didn't say actually
+[19:35] [SPEAKER_00] he's falling before Gabrielle even touches him I just can't understand why why that is the case
+[19:41] [SPEAKER_00] in that moment and the thing is he paused for a bit as well didn't he for dramatic effect
+[19:46] [SPEAKER_00] there was a sort of a pause and then he pointed at the spot you know to I don't know become
+[19:52] [SPEAKER_00] center of attention or whatever it is I just think it's a really really horrible decision
+[19:57] [SPEAKER_00] you just can't give penalties for that and I think we we always try and be fair don't we and say how
+[20:02] [SPEAKER_00] would it be if it was up the other end or how would we feel about that if it was up the other
+[20:06] [SPEAKER_00] end and if we get a penalty for that I'm just like that's that's generous to say the very
+[20:12] [SPEAKER_01] fucking least no I mean one of the things um the the booking side was just mind-blowing because as
+[20:21] [SPEAKER_01] far as I understand it the booking indicates that it's considered a reckless challenge but the only
+[20:27] [SPEAKER_01] thing reckless is Harry Maguire kamikaze himself into the ground um to try and win a penalty
+[20:36] [SPEAKER_01] I wonder if this is one of those situations where Arsenal's set piece reputation
+[20:43] [SPEAKER_01] precedes them I wonder if it's one of those situations where you know the last time we had
+[20:48] [SPEAKER_01] a big game at the Emirates live on Sky in the Premier League Arsenal escaped a penalty decision
+[20:53] [SPEAKER_01] thinking of the Victor Yocares handball I do think all these factors kind of play into the moment
+[21:02] [SPEAKER_01] they shouldn't but that's that's not real life you know and I think they do um but yeah if
+[21:10] [SPEAKER_01] I uh I was sat next to Laurie Whitwell um who's my colleague at the athletic and obviously covers
+[21:16] [SPEAKER_01] United for us and it's one of the things I actually do like about the press box is that
+[21:21] [SPEAKER_01] um I get sort of pick the brains of someone who knows a bit about the other team and
+[21:25] [SPEAKER_01] he said Maguire's up to this all the time you know he's always looking for these tangles in the box
+[21:32] [SPEAKER_01] um at both ends frankly and sort of you know that's part of his game clearly Michael Arteta
+[21:39] [SPEAKER_01] identified that as well um I was interested by what Arteta said
+[21:46] [SPEAKER_01] my thought it weirdly it took because he said you know I showed them this before
+[21:50] [SPEAKER_01] weirdly it took me back to Fleetwood and the Max Dowman sending off and I did think it was
+[21:57] [SPEAKER_01] interesting that when Max was sent off Michael was apopletic you know partly because we lost the
+[22:05] [SPEAKER_01] game but said you know we spoke about this before and exactly this happened I thought it was
+[22:09] [SPEAKER_01] interesting that he did say I spoke to my team about not getting involved in anything with Harry
+[22:14] [SPEAKER_01] but there was none of that censure attached to Gabrielle and maybe that's because he's making
+[22:18] [SPEAKER_01] a point about the decision and he doesn't want to deflect from that but I wonder if behind closed
+[22:23] [SPEAKER_01] doors he was a bit more frustrated yeah maybe but I don't agree that we gave the referee a
+[22:30] [SPEAKER_01] decision to make I do agree that we gave the VAR an out to stick with the on field decision
+[22:37] [SPEAKER_00] if that makes sense anyway they get the penalty the penalty stands and Bruno Fernandez did what
+[22:43] [SPEAKER_00] we thought Bruno Fernandez was going to do and that was just scored the penalty because that's
+[22:47] [SPEAKER_00] what he normally does so we go in at 2-1 rather than 3-0 which is where I think this game should
+[22:53] [SPEAKER_00] have been and everyone would have had a nice relaxing second half or halftime break um
+[23:00] [SPEAKER_00] but we did go ahead or go further ahead very early in the second half and that's kind of
+[23:05] [SPEAKER_00] just what the doctor ordered right that's the response you want from your team whatever they
+[23:10] [SPEAKER_00] said at halftime it it it worked and again it's a really nice Bruno Guimarraes pass cross to the
+[23:18] [SPEAKER_00] back post he spots the run of Ben White Ben White beats Dorgou in the air I think you could see in
+[23:23] [SPEAKER_00] this goal as well the the sort of creakiness or brittleness of the Manchester United defence
+[23:30] [SPEAKER_00] they're playing Luke Shaw as a center half his center half instincts are not there whatsoever
+[23:36] [SPEAKER_00] he sort of takes a step or two towards the ball weirdly um rather than paying attention to where
+[23:42] [SPEAKER_00] Kai Haverts is Ben White heads it across Kai Haverts I think it's a really good finish actually
+[23:48] [SPEAKER_00] you know considering he's on the stretch near post quite close range I think it's a really
+[23:52] [SPEAKER_00] really good finish from Haverts and it's 3-1 we scored three beautiful goals yeah that's that's a
+[23:58] [SPEAKER_00] really I was gonna ask you about that because we did score really good goals in this game
+[24:04] [SPEAKER_00] and a lot of it I think is clouded by what happened subsequent to that third goal
+[24:09] [SPEAKER_01] yes and listen understandably so like I think we had one shot after this Kai Haverts goal yeah in
+[24:16] [SPEAKER_01] the remainder of the second half yeah and if we know anything about this United team it's that
+[24:20] [SPEAKER_01] they are brittle and we showed that you know we could play through them we could create chances
+[24:24] [SPEAKER_01] and our our failure to keep doing that is a is a big disappointment like really this should have been
+[24:31] [SPEAKER_01] or could have been a 5-2 game you know a 6-2 game something like that and I think I started
+[24:40] [SPEAKER_01] playing some good stuff going forward I really you know so if you look at our goals against Madrid
+[24:46] [SPEAKER_01] against Bournemouth against United they're playing some really lovely football Arsene Wenger was
+[24:53] [SPEAKER_01] up in the director's box last night he would have enjoyed these goals and I think that's a really
+[24:58] [SPEAKER_01] encouraging development but it's just interesting isn't it because it seems to be happening
+[25:05] [SPEAKER_01] in parallel with some other less positive aspects in our in our game yeah yeah it almost feels like
+[25:12] [SPEAKER_01] in this kind of evolution we're going through we've we've sacrificed some of our
+[25:17] [SPEAKER_01] kind of fundamental core principles from last season to to change a bit um I'm fascinated
+[25:23] [SPEAKER_00] yeah I'm really interesting I'd like to know what you think about this because this part of me thinks
+[25:29] [SPEAKER_00] you know and I think we can see that there is clearly something different about the way we're
+[25:33] [SPEAKER_00] setting up and the way we're trying to play and I think it worked yesterday to good effect in
+[25:39] [SPEAKER_00] terms of the goals that we scored and there's so much discourse around Bruno Gimerayes which I
+[25:42] [SPEAKER_00] completely understand by the way and I think in the second half certainly midway through the second
+[25:46] [SPEAKER_00] half there's a discussion to be made about what we did or didn't do from a substitutions point of
+[25:50] [SPEAKER_00] view but as we said he was involved in two of the goals really good passes progressive passes
+[25:56] [SPEAKER_00] that helped us open up the United defence and score goals and there are other moments where I
+[26:00] [SPEAKER_00] think he was he was good and then there's the defensive frailty that we seem to have at
+[26:05] [SPEAKER_00] this moment in time right we with this sort of counterintuitive idea that we are deficient from
+[26:11] [SPEAKER_00] an attacking perspective on a day where we scored three lovely goals right but that general sense
+[26:16] [SPEAKER_00] of what we can do or can't do in the opposition final third I think is is there but now it's been
+[26:22] [SPEAKER_00] undermined a little bit right by the the worry that we have over our defensive foundations
+[26:28] [SPEAKER_00] they feel a bit crumbly in a way that they haven't been for probably two and a half seasons
+[26:34] [SPEAKER_00] maybe a bit more because that is how we built you know this team on this incredibly solid
+[26:41] [SPEAKER_00] defensive foundation and I was wondering you know do you think that this is a consequence purely a
+[26:46] [SPEAKER_00] consequence of what we're trying to do differently by being a bit more attack-minded with our
+[26:55] [SPEAKER_00] midfield or is it potentially a sort of a weird blip in the season because we had 10
+[27:02] [SPEAKER_00] clean sheets in our first 16 games this season and we now haven't had a clean sheet for eight games
+[27:09] [SPEAKER_00] and I do wonder if maybe and I'm not trying to say this is the case I'm I'm I'm struggling to
+[27:15] [SPEAKER_00] understand it maybe as much as anybody else but I do wonder if it is just a part of the season
+[27:20] [SPEAKER_00] where perhaps you know you go through these periods where you don't score a goal
+[27:24] [SPEAKER_00] we don't score or and you're like how do we score a goal it feels like you'll never score again
+[27:30] [SPEAKER_00] and then all of a sudden you score a couple of goals and the floodgates open and things get a
+[27:33] [SPEAKER_00] little bit back to normal I do wonder if that's a there's a defensive version of that where
+[27:39] [SPEAKER_00] you go through a little period in the season where you are more vulnerable where you are
+[27:43] [SPEAKER_00] more open where for various reasons whether it's the goalkeeper not quite being where he is
+[27:49] [SPEAKER_00] or where he used to be you know the central defenders yesterday not being quite where they are
+[27:54] [SPEAKER_00] um you know various reasons why mistakes happen at the back or you're a little more open through
+[28:00] [SPEAKER_00] midfield and that is a consequence or as a consequence right you become a bit more
+[28:04] [SPEAKER_00] vulnerable you concede more goals I do you think it is completely structural or structural or is
+[28:09] [SPEAKER_00] there a point um is there something to what I'm saying that that it might be just one of those
+[28:15] [SPEAKER_00] periods we look back on and go hey remember when we couldn't couldn't defend for a while that
+[28:20] [SPEAKER_00] wasn't a lot of fun was it but we got our shit together it wasn't like last season where
+[28:25] [SPEAKER_00] teams weren't even having a shot they couldn't even have a shot on target for weeks and weeks
+[28:29] [SPEAKER_00] and weeks and then all of a sudden it's like hey where did that go well mate it was November
+[28:35] [SPEAKER_01] that we went to Anfield and I think set a Premier League record by restricting them to not having
+[28:40] [SPEAKER_01] a single shot on target and and that for me was kind of the apotheosis of this
+[28:46] [SPEAKER_01] uh defensive monster that is Arsenal right the structure was superb the individual one-to-one
+[28:54] [SPEAKER_01] defending the way we protected our penalty area right coming out and claiming crosses
+[28:59] [SPEAKER_01] it was sort of the pinnacle of that to go to Anfield maybe the most difficult place to go
+[29:03] [SPEAKER_01] in the Premier League and not face a single shot on target you know you'd be forgiven for
+[29:08] [SPEAKER_01] thinking how's anybody's going to score against this team and then you look at the last six
+[29:13] [SPEAKER_01] weeks or whatever it's been and it's a totally different story and I think you're right and
+[29:18] [SPEAKER_01] Mikel has said it himself there is a degree to which this is just football and these undulations
+[29:25] [SPEAKER_01] are part of a season something you said last night thought was really interesting is like
+[29:30] [SPEAKER_01] just when you think you've mastered something that's when you're most in danger of losing it
+[29:35] [SPEAKER_01] uh I'm paraphrasing but it's when you have to work hardest to maintain it um so I think I
+[29:42] [SPEAKER_01] think there is definitely truth in that this is partly there it's a bit like a spell where you
+[29:46] [SPEAKER_01] know suddenly strikers can't hit a barn door we've certainly had a few of those in the last few years
+[29:50] [SPEAKER_01] at Arsenal and then it'll just change on a dime but I do think at the same time there is something
+[29:58] [SPEAKER_01] tactical and structural going on here I am convinced that Mikel believes he needs to
+[30:08] [SPEAKER_01] move this team forward that we need to become a side that can win games by three or four and
+[30:15] [SPEAKER_01] kill them early and I think I don't think he's doing that to answer criticism about style I think
+[30:23] [SPEAKER_01] he's doing it because he thinks that dominating in that fashion will allow Arsenal to win games
+[30:30] [SPEAKER_01] more comfortably in a way that makes their domestic campaign more serene and means they
+[30:37] [SPEAKER_01] can really focus on the sharp end of the season in March April May particularly in the Champions
+[30:42] [SPEAKER_01] League I think he looks at what PSG have in France what Bayern have in Germany and he's like
+[30:49] [SPEAKER_01] how do I how do I give us that breathing room in games and in season the interesting thing is
+[30:58] [SPEAKER_01] as he tinkers and as he searches for that balance we're actually ending up in these games that are
+[31:05] [SPEAKER_01] like much more open and much more chaotic yeah because we're not executing it well enough yet
+[31:13] [SPEAKER_01] and and Bruno is the sort of personification of that that strategy in my mind because he is a
+[31:22] [SPEAKER_01] player who on the ball gives you more threat gives you a greater sense of creativity and adventure
+[31:28] [SPEAKER_01] but off the ball as we saw in the second half is more vulnerable yeah and we're a much more open
+[31:36] [SPEAKER_01] team with him in it than some of the alternatives so I suppose the really frustrating thing about
+[31:43] [SPEAKER_01] this game is that we have this massive squad and we have so many options and when the game
+[31:48] [SPEAKER_01] did change and when it did start going against us it seemed like we were very slow to react
+[31:53] [SPEAKER_00] yes I completely agree with that I mean we'll touch on the second United goal very quickly
+[32:00] [SPEAKER_00] Gabriel's yellow card do you think that played a part in his
+[32:05] [SPEAKER_00] sort of decision to to back off when I think under normal circumstances that's a 50-50 he
+[32:15] [SPEAKER_00] would back himself to win do you think that played a part I think the pass from cons is
+[32:19] [SPEAKER_00] if he it's not a great pass and I saw an interview with cons after the game where he said uh yeah
+[32:24] [SPEAKER_00] the pass wasn't great to Gabriel but I do wonder if a non-yellow carded Gabriel would
+[32:30] [SPEAKER_00] sort of engage more readily there yeah it's an interesting one because
+[32:37] [SPEAKER_01] so on first watch I was like oh that's a terrible pass from cons uh you know what's
+[32:41] [SPEAKER_01] he thinking and it's not a good pass but I think you're right that Gabriel whether he's
+[32:47] [SPEAKER_01] worried to engage or whether he's just not 100% on his toes or alert when the pass played across
+[32:54] [SPEAKER_01] I think it's kind of on both of them really um but yeah terrible sloppy goal to concede and
+[33:04] [SPEAKER_01] just let United straight back into the game which I think would have hugely frustrated
+[33:10] [SPEAKER_00] yeah yeah I mean we were sort of caught out of position defensively then it's a good ball in
+[33:14] [SPEAKER_00] from rashford and fernando scores I mean I think there was a good chance for Bruno Gimmerais by the
+[33:21] [SPEAKER_00] way before united really sort of got on top of us in that second half there was an ode guard
+[33:27] [SPEAKER_00] corner to the back post it reminded me quite a lot of what we asked do you remember Leandro
+[33:32] [SPEAKER_00] Trussard would always end up in that position oh yeah I've just remembered the chance I was
+[33:37] [SPEAKER_01] scratching my head thinking yeah yeah I think I mean even if you're in that position
+[33:43] [SPEAKER_01] even if you just get it back across goal I think that's it hits someone and goes in you know
+[33:49] [SPEAKER_00] he tried the header near post and it's wide after which united had by some distance the best
+[33:56] [SPEAKER_00] chances in the game there were really good opportunities I think for them to score
+[34:03] [SPEAKER_00] the equalizer there was one for Marcus rashford where as play was going on on commentary Gary
+[34:10] [SPEAKER_00] Nevel was going oh he's offside he's offside play went on he shot straight at the goalkeeper and
+[34:15] [SPEAKER_00] replay showed that there was no offside it was in bueno I think who was not offside dalo went
+[34:21] [SPEAKER_00] through another bit of hesitation in the box from gabrielle where you expect him to deal with a
+[34:25] [SPEAKER_00] bouncing ball he didn't and dalo poked wide at the near post there was a fernandes shot there
+[34:31] [SPEAKER_00] was a rashford sort of cross shot which actually raya got some fingertips on there was the fernandes
+[34:37] [SPEAKER_00] shot from distance then there was the rashford sort of through ball one wasn't there where
+[34:44] [SPEAKER_00] he sort of ran through and took an extra touch and we had made changes at that point
+[34:50] [SPEAKER_00] but what I find fascinating interesting frustrating was that I felt the changes
+[34:55] [SPEAKER_00] that we made weren't really designed to address the issues that we were seeing
+[34:59] [SPEAKER_00] that there was a lot of open space in midfield that we weren't maybe as compact that we weren't
+[35:05] [SPEAKER_00] able to deny united space so we bring on timber for white naza for madawake and move solace out
+[35:11] [SPEAKER_00] to the right hand side and and for me that didn't really address the issues that we have and
+[35:16] [SPEAKER_00] I think it was the 83rd minute when he brought on merino and zubimendi for
+[35:24] [SPEAKER_00] odigard and gimmerich and in his post game interview his post game press conference and on tv as well
+[35:30] [SPEAKER_00] he said yeah we couldn't get control until we brought those two players on
+[35:37] [SPEAKER_00] and I'm sort of struggling to understand why he went that far with it why he didn't react more
+[35:43] [SPEAKER_00] quickly why if he was confident of the impact that those players might have he didn't make
+[35:49] [SPEAKER_00] those changes do you think it's it's potentially taking that risk reward thing where he's thinking
+[35:56] [SPEAKER_00] well maybe Bruno can give us another pass in the opposition half and that could make it four two
+[35:59] [SPEAKER_00] at which point we can keep this game safe or was it just a case that he he for I think was slightly
+[36:07] [SPEAKER_00] atypical reasons just didn't react in the way that you would expect him to react to a problem
+[36:12] [SPEAKER_00] that was quite I think identifiable on the pitch at that moment in time yeah and I have to say my
+[36:18] [SPEAKER_01] mind wondered I you know I do sometimes think that Michael he invests a lot in these sort of coaching
+[36:28] [SPEAKER_01] duels against you know key people in his life and Pochettino is absolutely one of those of
+[36:36] [SPEAKER_01] of an old friend a former mentor former teammate and it made me think about some of the games
+[36:42] [SPEAKER_01] between Michael and pep at times where it felt almost like he would overthink or be paralyzed by
+[36:49] [SPEAKER_01] thought and I did wonder if there might be something in that because I couldn't understand it you know
+[36:53] [SPEAKER_01] I just couldn't understand why you wouldn't change the shape of the midfield and try and give arsenal
+[36:57] [SPEAKER_01] some semblance of control back when they'd lost it quite so badly I understood timber because
+[37:02] [SPEAKER_01] Dorgou's a very different threat to mount and it has a directness and an athleticism on that side
+[37:08] [SPEAKER_01] so a fresh timber made sense but the midfield was was a problem and and as I say the game was kind
+[37:17] [SPEAKER_01] of turning against Bruno in that half I think the second half really passed Martin Odegard by yeah
+[37:22] [SPEAKER_01] he didn't really feature so yeah I thought it was odd um really odd and again you know when
+[37:30] [SPEAKER_01] Michael said oh they came on they were great for seven minutes it's like 17 would have been
+[37:34] [SPEAKER_00] much nicer you know I completely agree with you I just find it hard to understand why
+[37:39] [SPEAKER_00] you know when you're looking there was one moment I think when United drove forward and you could
+[37:45] [SPEAKER_00] see Gimmer I trying to get back but it's sort of I don't want to be too harsh here um it sort of
+[37:55] [SPEAKER_00] was a bit denilson getting overtaken by the referee at one point and I think when a game gets to that
+[38:03] [SPEAKER_00] yeah well slightly but it did that's what it reminded me of a little bit that he was like
+[38:09] [SPEAKER_00] I can't fault his effort to try and get back because he was trying to do it but he he can't
+[38:16] [SPEAKER_00] really play that game and I think when the game gets into that state I think it's incumbent on
+[38:23] [SPEAKER_00] the manager to recognize the the players that he has on the pitch and also the solutions that
+[38:30] [SPEAKER_00] he has on the bench and his job to implement them regardless of how you know he might feel
+[38:38] [SPEAKER_00] about particular players or his desire to make something work in midfield I think you can make
+[38:43] [SPEAKER_00] a very good argument that in the first half that's you know that worked that midfield
+[38:48] [SPEAKER_00] trio was really good very influential Bruno in particular very influential and as we said played
+[38:54] [SPEAKER_00] a big part in those goals but then you have to adapt to the way the game plays out in the game
+[38:59] [SPEAKER_00] state that you have right in front of you and I'm not sure he did that quickly enough so I don't know
+[39:05] [SPEAKER_00] whether it's sort of stubbornness or intransigence or you know I don't think really it's a lack of
+[39:11] [SPEAKER_00] faith in either Marino or Zubamendi because uh you know I think he trusts those players um you
+[39:17] [SPEAKER_00] know these are two world cup winning midfielders that he has at his disposal in order to bring
+[39:22] [SPEAKER_00] on I just think it felt a bit rabid in headlights or something I don't know that's what I mean yeah
+[39:28] [SPEAKER_01] I do sometimes feel that yeah there's certain games or certain opponents where
+[39:35] [SPEAKER_01] Michael can get a bit spooked he used a fascinating word about the game uh he was talking about Bruno's
+[39:42] [SPEAKER_01] performance and he said oh you know he's good in those moments where the game gets a bit creepy
+[39:48] [SPEAKER_01] um creepy creepy yeah I just found I mean maybe that's revealing that Artetto was finding elements
+[39:54] [SPEAKER_01] that second half creepy as the game sort of got away from him but I think yeah clearly we needed
+[40:00] [SPEAKER_01] him to be more proactive from the touch line I I think you know we've spoken about the kind of
+[40:07] [SPEAKER_01] structural flux that the team is in and some of the issues that gives us but I think we also have
+[40:13] [SPEAKER_01] to say that like the performance was also poor within that structure like our composure completely
+[40:22] [SPEAKER_01] deserted us and and we had options to to get through the remainder of this game you know we could
+[40:28] [SPEAKER_01] take up the attack again and and hurt United where they're vulnerable or we could just keep the ball
+[40:34] [SPEAKER_01] knock it around let's have a few ollays right as we close out the game with the Arsenal top of
+[40:40] [SPEAKER_01] the table and United bottom but we didn't do any of that really like there was one moment towards
+[40:44] [SPEAKER_01] the end where Declan Rice just booted it out into touch and I was like yeah we're panicking now
+[40:50] [SPEAKER_00] when you see Declan Rice do that you know you're panicking for sure because that was a moment where
+[40:55] [SPEAKER_00] he actually did have time and he did have space to sort of get the ball under control which is what
+[40:59] [SPEAKER_00] he normally does 99 times out of 100 and you're right he just sort of booted it away but I I also
+[41:05] [SPEAKER_00] think there were moments where we sort of caused panic and you know there was a really really bad
+[41:10] [SPEAKER_00] riot pass in the last five minutes which United could have punished I know we had that break
+[41:15] [SPEAKER_00] away up the other end when Maguire got back and tackled Haverts where we had maybe I'm not going
+[41:24] [SPEAKER_00] to say exerted control but decided you know after the subs of Marino and Zuba Mende that we could
+[41:30] [SPEAKER_00] actually play a little bit of football at home in front of our own fans against a team that's
+[41:34] [SPEAKER_00] bottom of the fucking table you know and we got there in the end we got the three points it's
+[41:40] [SPEAKER_00] a big win any win over Manchester United is good right I'm not going to begrudge that in any way
+[41:45] [SPEAKER_00] shape or form just cannot do it at the same time though you sort of where do you stand I saw so
+[41:51] [SPEAKER_00] many people go this the worst United team it's a disgrace though he didn't beat them 7-0 whatever
+[41:56] [SPEAKER_00] it is which I know is a little bit hyperbolic and I think that is a bit over the top but but
+[42:01] [SPEAKER_00] were you frustrated by the not the score line obviously because we won and we have three points
+[42:07] [SPEAKER_00] and they didn't get any points in their bottom of the table and hopefully we'll get relegated
+[42:12] [SPEAKER_00] and relegated again but was it how do you get your head around the sort of conflicting emotions
+[42:20] [SPEAKER_00] where you go yes we've beaten Manchester United I always like to beat Manchester United
+[42:25] [SPEAKER_00] but also this team has kind of put me through something here in order to do that you know when
+[42:29] [SPEAKER_00] they when they shouldn't have do you know what I mean when we know they're kind of capable of
+[42:34] [SPEAKER_00] doing better than that against the team that you know to all intents and purposes has been the
+[42:39] [SPEAKER_00] worst team or one of the worst teams in the Premier League this season yeah it all comes back
+[42:44] [SPEAKER_01] to composure for me you know when I think about even as far back as Nonny's chance at the end of
+[42:50] [SPEAKER_01] the first half just having the composure in those moments and even when things go against you
+[42:55] [SPEAKER_01] you know when ref gives a penalty or you give the ball away at the back and concede a goal
+[43:01] [SPEAKER_01] can you keep your composure in those moments can you you are better but can you know you're better
+[43:07] [SPEAKER_01] can you play with that conviction and that confidence and we've got a title under our
+[43:13] [SPEAKER_01] belts you know they've all got the medals at home but I think this is one of those moments
+[43:19] [SPEAKER_01] where you see that they're not quite comfortable yet in that status you know that there is I think
+[43:26] [SPEAKER_01] room for growth and improvement and for us to just play with that swagger of champions slightly more
+[43:35] [SPEAKER_01] you know that I do wonder if it's a case of we've spent three or four years having our nerves
+[43:42] [SPEAKER_01] collectively absolutely frayed right the players crowd and I think that maybe
+[43:49] [SPEAKER_01] maybe some of that sort of jeopardy and jangliness and nervousness lingers somehow in the in the
+[43:57] [SPEAKER_01] feeling of the club but it's not really necessary anymore and in fact I think we put to go to the
+[44:02] [SPEAKER_01] next level we probably have to shed that does it surprise you that it is a thing though because
+[44:07] [SPEAKER_00] this is not a young team you know the the 22 23 23 24 iteration of this Arsenal team was
+[44:15] [SPEAKER_00] it was relatively young relatively inexperienced at the top of the table right and they've spent
+[44:22] [SPEAKER_00] x amount of years together developing and maturing into this you know really really solid really
+[44:27] [SPEAKER_00] effective title winning team I think we've had these discussions before where you're sort of
+[44:34] [SPEAKER_00] going right when we win it the pressure will be off and we'll feel like champions and we'll feel
+[44:41] [SPEAKER_00] like we've achieved the thing and that's that's what you need to kind of kick on a bit but it
+[44:45] [SPEAKER_00] does feel and I do agree with you that there is or can be a sort of frailty within this group of
+[44:54] [SPEAKER_00] players and I don't really think should be there based on the the age the experience the maturity
+[45:00] [SPEAKER_00] and the length of time that they've spent together no but certain opponents
+[45:06] [SPEAKER_01] sort of spook you more than others certain players creepier to use Michael Artez's words and and you
+[45:12] [SPEAKER_01] know United are creepy and Bruno Fernandez when it comes to playing us is creepy it has that effect
+[45:19] [SPEAKER_01] and we've had some difficult afternoons against United in recent memory you know the defeat last
+[45:24] [SPEAKER_01] season the FA Cup exit before that and maybe that is a factor in the players minds but
+[45:31] [SPEAKER_01] yeah I think players and managers alike should look back on this and think we kind of forgot who we
+[45:39] [SPEAKER_01] were in that second half and we didn't do basic things well enough and that's a dangerous dangerous
+[45:48] [SPEAKER_01] dangerous game to play I mean I was I was fairly confident you know if we're going to get an
+[45:53] [SPEAKER_01] equalizer I must say like if we spoke about goals for a in capier and solid
+[45:59] [SPEAKER_01] in capier and solace feeling they were coming it felt to me like a united equalizer was coming
+[46:04] [SPEAKER_01] and I don't think of course we would have had complaints over the penalty but
+[46:10] [SPEAKER_01] I equally my sympathies would only have extended so far because there's no way that game should
+[46:15] [SPEAKER_00] have become as difficult as it did no but is that not the arsenal way you know genuinely is
+[46:24] [SPEAKER_00] a you know you talk about winning the Champions League is is hardwired into Real Madrid's DNA
+[46:30] [SPEAKER_00] an arsenal being Dr. Arsenal and breathing life back into the sort of barely breathing corpse of
+[46:35] [SPEAKER_00] a team that's struggling for all the jokes that we make about it there is a there is a sort of
+[46:42] [SPEAKER_00] element of truth to that right because it it happens all the time and and maybe there are
+[46:48] [SPEAKER_00] particular opposition particular teams that you play against that it is always going to be a
+[46:53] [SPEAKER_00] struggle regardless of where they are and how good they are or how bad they are
+[46:58] [SPEAKER_00] that within the the sort of framework of who we are as a football club these games are going to
+[47:03] [SPEAKER_00] be difficult it feels like Manchester United are one of those teams for us you know yeah you know
+[47:09] [SPEAKER_00] I and I don't know how to explain it and I'm not trying to make an excuse here but it is
+[47:15] [SPEAKER_00] the reality of what happens when we face them um you know sometimes we've come out well on top
+[47:21] [SPEAKER_00] but not necessarily as comprehensively as you would like I think yesterday we blew a big opportunity
+[47:26] [SPEAKER_00] to completely destroy them you know I think if we go in at halftime three nil that game could end
+[47:31] [SPEAKER_00] four five you know absolutely because they go in at halftime going fuck we're three nil down
+[47:36] [SPEAKER_00] against the champions they played us off the park in that first half apart from that little period
+[47:40] [SPEAKER_00] where we had a lot of sterile possession and all of a sudden their nerves are shredded and we're
+[47:45] [SPEAKER_00] confident and we get a couple of goals so I you know I just don't really understand why
+[47:51] [SPEAKER_00] we allow ourselves to to let these things happen other than fuck I don't know it just is what it
+[47:58] [SPEAKER_01] is it's part of who we are yeah maybe it's just football might say but it is interesting I mean
+[48:06] [SPEAKER_01] you know it wasn't a conventional top versus bottom game you know I know that when you look
+[48:13] [SPEAKER_01] at it on paper you look at the records of the two teams it appears black and white but
+[48:18] [SPEAKER_01] you're right to point out there's a lot of history there's a lot more to it than that and um I suppose
+[48:26] [SPEAKER_01] that you know the essential thing is that we did ultimately win the game and you know credit to the
+[48:33] [SPEAKER_01] team for for getting a result that we needed and that makes the table look very very healthy
+[48:39] [SPEAKER_00] it does look very very healthy from an arsehole perspective and very unhealthy from a Manchester
+[48:45] [SPEAKER_00] United perspective two things that I think anybody listening to this can absolutely enjoy right I think
+[48:49] [SPEAKER_00] we'll take a break here we will come back with your questions and more in part two right after this
+[49:04] [SPEAKER_00] welcome back to the Arsecast Extra this is part two of the show where we answer the questions
+[49:08] [SPEAKER_00] that you sent to us on blue sky at gunnerblog.bsky.social and at arseblog.com also on the
+[49:14] [SPEAKER_00] arse blog discord chat server which you get access to if you are an arse blog member on patreon before
+[49:19] [SPEAKER_00] we get on with the question so I just want to do the competition that we did on the arsecast on
+[49:24] [SPEAKER_00] friday because of the way the schedule is there there isn't going to be an arsecast this week
+[49:28] [SPEAKER_00] so I want to get the competition winner done the question um was about a film die hard because the
+[49:36] [SPEAKER_00] t-shirt is kai hard and the question was is die hard a christmas movie is die hard a christmas
+[49:44] [SPEAKER_00] movie are you asking me yeah uh yes right lots of people said yes lots of people said no there was no
+[49:55] [SPEAKER_00] right answer here I don't give a shit one way together so if you answered yes you're in with
+[50:00] [SPEAKER_00] a chance if you answered no you're also in with a chance and the the winner is a yes chris
+[50:05] [SPEAKER_00] thornley well done to you you'll get your kai hard t-shirt we'll get it sent out if you want to
+[50:10] [SPEAKER_00] have a look at the show notes you'll find a link to a store like 94 and you can use the code xmas blog
+[50:17] [SPEAKER_00] to get 10 off from a store like 94 thanks to dan and the team there for giving us that prize to give
+[50:23] [SPEAKER_00] away right uh questions uh I'm focused on doing this so I'll let you go first if that's all right
+[50:30] [SPEAKER_01] sorry I was just looking at the uh kai hard t-shirt oh it's good it's cool yeah I really like
+[50:36] [SPEAKER_01] store like 94 they make nice things the saka t-shirt was legendary oh mate yeah I always had to text you
+[50:43] [SPEAKER_01] to be like you're not wearing the saka t-shirt um okay that's true actually that has that is a true
+[50:50] [SPEAKER_01] fact yeah um we've got loads of questions here a couple of questions about big gabby right um gw
+[51:04] [SPEAKER_01] said there seemed to be a few errors creeping into gabriel magalice's games could you do with
+[51:09] [SPEAKER_01] a bit of a rest and a chance to refocus kiwi guna kia ora boys have we underestimated how much big
+[51:15] [SPEAKER_01] gabby is played is it time to have celibra and cons are played so he can sit for a game or two
+[51:20] [SPEAKER_01] um and lots of messages along those lines what's going on with gabby does he need a break
+[51:28] [SPEAKER_00] I mean I do think we have to look at the minutes he's played he's played as he played
+[51:31] [SPEAKER_00] every minute of every premier league game I think I'm right in saying that possibly gonna have a look
+[51:37] [SPEAKER_00] here uh bum bum bum bum bum I think it's started every game he certainly started yeah um I think
+[51:48] [SPEAKER_00] there might be something to that you know that there is a big burden on him I mean the one thing
+[51:52] [SPEAKER_00] you'd say is that he absolutely will want to play every minute of every game because that's just the
+[52:00] [SPEAKER_00] kind of player he is right he has played every minute played every minute of every premier league
+[52:05] [SPEAKER_00] game and every minute of every champions league game this season and 45 minutes in the efl cup
+[52:13] [SPEAKER_00] for good measure as well I think there are or there is a need to manage players I mean
+[52:22] [SPEAKER_00] I didn't ask you about this at the start but as reconsa started this game and I saw a lot of
+[52:29] [SPEAKER_00] discussion about whether that was the right decision or not and why aren't we playing William Saliba in
+[52:34] [SPEAKER_00] a game like this I find it interesting you know because one of the things that Michael Artero is
+[52:39] [SPEAKER_00] accused of with some frequency and I think there is some merit to it is perhaps overplaying players
+[52:46] [SPEAKER_00] certain players right or you know when a player is injured they come back they're in the team and
+[52:52] [SPEAKER_00] then they're in the team and they just sort of keep going it just struck me yesterday the the
+[52:57] [SPEAKER_00] consa decision was probably about the fact Saliba is back just back from a five-month layoff
+[53:04] [SPEAKER_00] and they're being sensible or cautious about his fitness but does that then not apply to
+[53:11] [SPEAKER_00] Gabrielle that you can't keep playing him in every single game and and there is scope for
+[53:17] [SPEAKER_00] a consa Saliba partnership for some of the games that we've got coming up
+[53:21] [SPEAKER_01] I think so I mean yeah look Gabrielle's already over 2000 minutes he's on about 2100 the next
+[53:27] [SPEAKER_01] closest outfield player he's around 1800 minutes might know to guard he's it's not just a physical
+[53:34] [SPEAKER_01] burden it's probably the mental burden as well I mean he has been the guy charged with holding this
+[53:40] [SPEAKER_01] defense together in the absence of his partner William Saliba he's done a terrific job at that
+[53:47] [SPEAKER_01] he's given us continuity he's given us solidity until recently and yeah I think he is duress
+[53:56] [SPEAKER_01] I was surprised Saliba didn't play I must say I was a little too but I can rationalize the decision
+[54:01] [SPEAKER_00] in the context of A I think his sort of absence and the prolonged nature of his absence and B
+[54:08] [SPEAKER_00] I'm not saying this is the case but I did wonder if Michael Artero was you know after what happened
+[54:14] [SPEAKER_00] against Real Madrid taking cons off at halftime Saliba started the next game and he was a little
+[54:20] [SPEAKER_00] bit culpable for the goal that we conceded against Bournemouth but like how long do you leave consa out
+[54:28] [SPEAKER_01] for it not to become a thing you know I think I think yeah I thought there was probably an element
+[54:34] [SPEAKER_01] of that of this idea of I've taken consa off at halftime against Madrid and I want to keep his
+[54:41] [SPEAKER_01] I want to protect his confidence as much as I can and show I still have faith in him and
+[54:49] [SPEAKER_01] still considering an important player but I like the idea of look maybe we we trial Saliba in consa
+[54:57] [SPEAKER_01] and give Big Gabby a break I don't know when it's going to happen I don't know if it'll be this week
+[55:01] [SPEAKER_01] we've got sort of seven days off seven days between games I should say there was a question
+[55:07] [SPEAKER_00] on the discord from thoroughly serious Simon King just in case you thought he wasn't serious he's
+[55:14] [SPEAKER_00] thoroughly serious he said I think Big Gabby needs to sit down which of our next three games would be
+[55:20] [SPEAKER_00] best to test out a Saliba consa pairing and you look at the fixtures and we've got
+[55:28] [SPEAKER_00] we've got palace away next then it's full of my way and then we've got ip switch at home
+[55:36] [SPEAKER_00] and that's like 27th of December 30th of December 2nd of January there is a need over the course
+[55:43] [SPEAKER_00] of those games to rotate I don't think Gabrielle can or should play in all three of those games
+[55:51] [SPEAKER_01] no I mean I'm tempted to say palace might not be a bad place I know it's traditionally a difficult
+[55:58] [SPEAKER_01] place to go but Matata picked up a hamstring injury in the dime minutes of their game yesterday
+[56:04] [SPEAKER_01] um it could be Eddie and Kettier leading the line and and I think consa and Saliba should
+[56:10] [SPEAKER_01] have more than enough to handle him um certainly in his current form or lack thereof so I think sooner
+[56:18] [SPEAKER_01] maybe is better I think on yesterday's showing Gabrielle just looked a little afraid at the
+[56:24] [SPEAKER_01] edges in a way that we're not accustomed to seeing him I know he had some good moments too
+[56:28] [SPEAKER_01] made a brilliant block didn't he and it's a deny in bermo uh in the second half involved in the
+[56:34] [SPEAKER_00] the first goal for solace it's his it's an assist for being technical about it he was up there for
+[56:41] [SPEAKER_01] a set piece but we ended up going sure um so yeah I think maybe I'd do that straight away and then
+[56:49] [SPEAKER_01] you can make an assessment for the for the two games that follow what about you would you
+[56:53] [SPEAKER_01] tempted to wait for that the security of that home game maybe
+[56:56] [SPEAKER_00] um I think you know the fact that there's a week off
+[57:04] [SPEAKER_00] I do wonder if it might be Fulham more than more than palace more than palace where he might
+[57:11] [SPEAKER_00] go palace away traditionally quite a tricky game we can do Saliba and uh Gabrielle for
+[57:19] [SPEAKER_00] palace away we can maybe do consa and Saliba for Fulham away and then maybe we do consa
+[57:28] [SPEAKER_00] Saliba or you you rotate one of them out again you bring Gabrielle back in for the game against
+[57:33] [SPEAKER_00] for the game against Ipswich you know um but I do think it is important that he rotates
+[57:38] [SPEAKER_01] those three central defenders for sure yeah I agree um another question should Martin Zubermendi
+[57:48] [SPEAKER_01] start against palace would he bring some much needed control in the midfield that was missing
+[57:53] [SPEAKER_01] in the second half against United we had a lot of questions about Martin Zubermendi and what sort of
+[57:59] [SPEAKER_01] role uh he might have to play now that he has returned to fitness should he start or will he start
+[58:16] [SPEAKER_00] that's the question I think Michael Arteta will be pleased with what he got from Arsal in the
+[58:21] [SPEAKER_00] first half and understandably so I think where there's maybe you know as we touched on in the
+[58:28] [SPEAKER_00] first half where there's you know a stronger argument for Zubermendi is to bring him on sooner
+[58:34] [SPEAKER_00] in the second half um but I'm not against him starting I think we had a very solid midfield
+[58:41] [SPEAKER_00] last season with him and Declan Rice and sometimes Martin Odegard sometimes Ebereci
+[58:45] [SPEAKER_00] as sometimes Michael Marino ahead of them because of the injuries that we had in the
+[58:49] [SPEAKER_00] sort of the ostensible number 10 position where there was a little less uh we're a little less
+[58:57] [SPEAKER_00] dynamic there than we can be when Odegard is in good form you know I'd be surprised if Zubermendi
+[59:04] [SPEAKER_00] started this one but what I would like to see is that if in the second half of a game if things are
+[59:10] [SPEAKER_00] getting a bit stretched if we aren't able to continue causing the opposition problems with the
+[59:15] [SPEAKER_00] midfield trio I think he's going to pick then I would like Zubermendi on the pitch earlier than we
+[59:21] [SPEAKER_00] saw against Manchester United yeah I mean if you've got that card in your deck you need to
+[59:28] [SPEAKER_01] to play it um I mean I should say Wuffinelli on Blue Sky has sent us the Zubermendi question
+[59:35] [SPEAKER_01] two weeks in a row so um thank you for that but his thesis really is that the longer Zubi
+[59:42] [SPEAKER_01] doesn't play the more I think he's our best partner for Rice. Mars was running in treacle
+[59:47] [SPEAKER_01] Bruno cannot run back Zubi isn't the most mobile than both of them I mean do you think
+[59:55] [SPEAKER_01] there's something to that as we look for like the right midfield complement? I mean I thought the
+[1:00:01] [SPEAKER_00] selection of the bench was very interesting you know when you look at we haven't touched on that
+[1:00:06] [SPEAKER_00] no well that's it there was no place for Miles Lewis Skelly and maybe I don't know is there an
+[1:00:11] [SPEAKER_00] injury I don't know if you've got any information on that it doesn't haven't certainly haven't
+[1:00:15] [SPEAKER_00] heard of one. Nobody's heard of one so it feels like a selection decision right where he along
+[1:00:21] [SPEAKER_00] with Christian Mosquera is the guy who's been left out and I did wonder about what that meant or
+[1:00:30] [SPEAKER_00] why Michael Arteta would have come to that decision and I think Zubermendi can bring you control
+[1:00:39] [SPEAKER_00] you know it's too easy to forget how good he was in the first half of last season
+[1:00:43] [SPEAKER_00] he was both influential in terms of how we played in terms of control as a good partner
+[1:00:53] [SPEAKER_00] for Rice but he also scored goals he scored goals and Mikkel Marino you know we know he can play
+[1:00:59] [SPEAKER_00] nine but he's also somebody who can score goals and I wonder if that was something that went against
+[1:01:03] [SPEAKER_00] Miles when the manager was thinking about how he picked his team and it's not great for him is
+[1:01:09] [SPEAKER_01] it at all that he's not even on the bench for a game like this? No no if he's a defeat and that's
+[1:01:15] [SPEAKER_01] just a tactical omission then that's a bit of a worry I mean it's a consequence of how healthy
+[1:01:22] [SPEAKER_01] our squad is by the way touch wood with the exception of Bukay Saka who we expect back
+[1:01:28] [SPEAKER_01] imminently we've basically got full complement haven't we with everybody available and you know
+[1:01:34] [SPEAKER_01] that's for an Arsenal squad in December that's unheard of so people are having to be left out
+[1:01:42] [SPEAKER_01] I mean mascara is being left out pretty frequently of the matchday squad and someone in that midfield
+[1:01:50] [SPEAKER_01] is not going to get picked because we've got so many options there yesterday it was Miles
+[1:01:56] [SPEAKER_01] it'll be interesting to see if that's the case next weekend too and how Mikkel handles that
+[1:02:07] [SPEAKER_01] but as for Zubi I think it's great to have him back in the squad I think he's a great option
+[1:02:13] [SPEAKER_01] I do think he restores a bit of balance and composure but I don't think Mikkel is ready to sort of
+[1:02:20] [SPEAKER_01] abandon the experiment you know I think he thinks that this is the right way forward and everything
+[1:02:28] [SPEAKER_01] he's saying suggests that he thinks Arsenal need to keep going down the path they're currently on
+[1:02:33] [SPEAKER_01] and I think Bruno Guimar is certainly from the start of games appears to be a big feature in that
+[1:02:39] [SPEAKER_00] yeah all right what about this one from Tola on the discord how much of Nani Madaweke's profligacy
+[1:02:46] [SPEAKER_00] in front of goal and general lack of end product do you put down to him starting basically every
+[1:02:51] [SPEAKER_00] game since Saka's injury I have to think it's not a complete coincidence that he's gone from being
+[1:02:56] [SPEAKER_00] our player of the month in November to zero goals or assists in December is he just our latest victim
+[1:03:03] [SPEAKER_01] of being overplayed it's possible it's possible but I think we also have to countenance the
+[1:03:14] [SPEAKER_01] possibility that it could also be Nani Madaweke returning to being Nani Madaweke you know a player
+[1:03:23] [SPEAKER_01] who has struggled to deliver consistently over long periods and he did have a real hot streak
+[1:03:31] [SPEAKER_01] there's no getting away from that and it was fantastic to watch but he appears to have sort
+[1:03:38] [SPEAKER_01] of fallen out of that at this point in time is it the minutes maybe but I would say it feels like
+[1:03:45] [SPEAKER_01] something that's been a bit of a feature of his entire career so and maybe a little bit more
+[1:03:51] [SPEAKER_01] inclined to believe this is sort of reversion to the mean than anything else what about you?
+[1:03:56] [SPEAKER_00] I mean I don't think the minutes explain missing that chance yesterday like I can understand if
+[1:04:02] [SPEAKER_00] you know having started every game and being asked to do a lot on that right hand side
+[1:04:08] [SPEAKER_00] and I think he is asked to do a lot and I think he's a very willing player I can understand how
+[1:04:15] [SPEAKER_00] overall performance level might dip a little bit because you've been playing a lot of minutes but
+[1:04:19] [SPEAKER_00] I don't think it explains just fluffing your lines that badly in front of goal at the back
+[1:04:25] [SPEAKER_00] post you know and he sort of feels like a player who has these moments where he could sort of
+[1:04:33] [SPEAKER_00] he could use them as a launch pad not launch pad but you know what I mean where yesterday
+[1:04:41] [SPEAKER_00] after a couple of indifferent performances he gets a goal scores that at the back post are still going
+[1:04:46] [SPEAKER_00] three nil up maybe you know the second half goes really well maybe he gets another or he gets an
+[1:04:51] [SPEAKER_00] assist or you know and he just feels like a player who in those moments typically doesn't
+[1:04:59] [SPEAKER_00] make the most of them and I think that probably tallies with what you're saying about a reversion
+[1:05:05] [SPEAKER_00] to the mean in many ways so I understand like if he is a bit fatigued because he has played a lot of
+[1:05:11] [SPEAKER_00] minutes and the options aren't really there on the right hand side like you you know he put
+[1:05:15] [SPEAKER_00] solace over there yesterday to bring Ez on on the left because I don't think yesterday was
+[1:05:22] [SPEAKER_00] necessarily a max down and game by any stretch you know but I also think that he is in control of
+[1:05:30] [SPEAKER_00] things that go above and beyond any sort of fatigue or tiredness he might have I think he
+[1:05:35] [SPEAKER_00] should just I think he should just be able to score that goal that's the level that he should be at
+[1:05:42] [SPEAKER_00] so I don't want to use tiredness or or anything like that as an excuse. Yeah I mean we did have
+[1:05:50] [SPEAKER_01] a question actually about the right hand side where has it gone? Yes A is for Arsenal on Blue Sky
+[1:06:01] [SPEAKER_01] said do you think the respective upturn and downturn in performances from solace and maruéke
+[1:06:07] [SPEAKER_01] plus the imminent return of buccaiosaka and the cost of nusa mean we're more likely to prioritize
+[1:06:13] [SPEAKER_01] a right-sided backup attacker than a left-sided starter? No. I don't think so either. I don't
+[1:06:21] [SPEAKER_00] think so either at all I think you know we have maruéke as the backup we have buccaiosaka as the
+[1:06:25] [SPEAKER_00] first choice but like let's be realistic about you know what we can expect from buccaiosaka after
+[1:06:31] [SPEAKER_00] another long injury layoff you know he's going to take some time to get back to match fitness
+[1:06:36] [SPEAKER_00] and match rhythm and I think we have to be cautious about how much we use him. I do think
+[1:06:41] [SPEAKER_00] he is a much better player than Nani but also you know a player who has had his own struggles over
+[1:06:50] [SPEAKER_00] the last 18 months or so right so let's be realistic about what we can expect but we've also got Max
+[1:06:56] [SPEAKER_00] Damman who can play there as well and that's where Max's minutes are coming from so you've got
+[1:07:00] [SPEAKER_00] three options there and then on the left hand side you've got solace and you've got Ezza who
+[1:07:05] [SPEAKER_00] the manager feels you know there are times you think oh he likes Ezza there I can see that he's
+[1:07:13] [SPEAKER_00] picked him in a big game like Manchester City away last season and then there's other times you go
+[1:07:18] [SPEAKER_00] he doesn't really seem that willing to do it so I think you know overloading the right hand side
+[1:07:23] [SPEAKER_00] and ignoring the left would be mad so I don't really see that as a possibility. No, no I don't
+[1:07:30] [SPEAKER_01] think so either. I enjoyed this question from Gunnar Walker who said how worried are you both
+[1:07:37] [SPEAKER_01] for the safety and well-being of Harry Maguire on Christmas morning when his wife and children go
+[1:07:42] [SPEAKER_01] to give him a festive hug do you think he'll be able to survive the contact sufficiently
+[1:07:47] [SPEAKER_00] to eat his five dozen pigs in blankets? I mean he's just going to go head first into the Christmas
+[1:07:53] [SPEAKER_00] tree isn't he? He's taking the tree down with him isn't he? A whole lot like and then looking
+[1:07:57] [SPEAKER_00] at the tree like the tree tripped him up or something so. I have one here which I think
+[1:08:04] [SPEAKER_00] is an interesting one from Jammie Kim on Blue Sky who's at jammiekim.bsky.social.
+[1:08:11] [SPEAKER_00] Goodly morning how concerned should we be about Raya? Hasn't looked the same post-injury
+[1:08:17] [SPEAKER_00] flapping at high balls distribution is off and put us under real pressure with dallying on the
+[1:08:22] [SPEAKER_00] ball and loose passing from the back the back line looks nervous as a result. Do you think there's a
+[1:08:28] [SPEAKER_00] correlation between some of the defensive issues that we've had of late and the fact that maybe
+[1:08:33] [SPEAKER_00] David Raya has not been as assured as we know he can be? I think mistakes are contagious. I think
+[1:08:42] [SPEAKER_01] anxiety spreads doesn't it for a team and when a player who's usually as composed as David Raya
+[1:08:49] [SPEAKER_01] is having those kind of nervous moments it's likely to affect others around him. He had a couple of
+[1:08:56] [SPEAKER_01] really bad ones yesterday one pass into midfield went straight to a United player he had the
+[1:09:01] [SPEAKER_01] giveaway in the second half on a pretty straightforward ball he even sort of dropped
+[1:09:08] [SPEAKER_01] across didn't he at one point which is very much not like him. So yeah I think he's not right
+[1:09:16] [SPEAKER_01] to be honest with you I think he's still feeling the effects of something.
+[1:09:24] [SPEAKER_01] You know I think that's the best explanation for it he just doesn't look quite 100% he's still our
+[1:09:29] [SPEAKER_01] best goalkeeper oh yeah he's still got a play but yeah he's having by his standards a little
+[1:09:37] [SPEAKER_00] wobble at this point. Yeah I think that's fair and I do think it is part of why we haven't been
+[1:09:44] [SPEAKER_00] quite as defensively solid as we might be I know there are issues in midfield and that's
+[1:09:49] [SPEAKER_00] maybe the more contentious discussion but I think when the the player who actually transmits
+[1:09:57] [SPEAKER_00] so much cam and reassurance to your team does the opposite I think that has to have an effect right?
+[1:10:05] [SPEAKER_00] Yeah I think so I think so. I have another one here I want to ask you.
+[1:10:10] [SPEAKER_00] Um non-flying Dutchman on the discord do you expect the January market to be more quiet than usual?
+[1:10:17] [SPEAKER_00] I know it's an already difficult market to buy players in but do you think clubs will be waiting
+[1:10:21] [SPEAKER_00] for the man city verdict and likely punishment to reset player values? I personally feel I'm
+[1:10:28] [SPEAKER_00] getting sanctioned and likely barred from buying players immediately takes 15 to 20% value off
+[1:10:34] [SPEAKER_00] every player since so much of the liquidity in the market will be immediately gone.
+[1:10:38] [SPEAKER_01] That's really interesting and and of course like
+[1:10:42] [SPEAKER_01] we don't yet know what city's capabilities in January will be. You know if their punishment
+[1:10:51] [SPEAKER_01] is announced early in the window it might well include a transfer ban which immediately takes
+[1:10:57] [SPEAKER_01] them out of the market. Some would say are they a viable destination for a player anyway
+[1:11:02] [SPEAKER_01] if they're going to go down that season? I suspect there are players in world football who would
+[1:11:09] [SPEAKER_01] take that bet and take the salary and think I'll be back in the Premier League within 12 months or
+[1:11:14] [SPEAKER_01] whatever it might be but we there's so many unknowns at this point in time it's difficult to say.
+[1:11:21] [SPEAKER_01] I think there'll be clubs active in January. I think there'll be business going on. I understand
+[1:11:28] [SPEAKER_01] the point about the difficulty of the market but when I look around the table I mean Manchester
+[1:11:33] [SPEAKER_01] United for one you know they have to spend I think to improve their chances of staying in the
+[1:11:38] [SPEAKER_01] Premier League. There are other clubs who'll be looking to address their league position.
+[1:11:43] [SPEAKER_01] You know you've got Spurs in the bottom half, you've got Chelsea in ninth. I think there'll
+[1:11:50] [SPEAKER_01] be clubs thinking this is a relatively compressed league. Can I bring somebody in who can get me
+[1:11:57] [SPEAKER_01] six points and that's four places up the table. See I think money will be spent in England
+[1:12:03] [SPEAKER_01] as it invariably is. Does that mean that we can find the right player for us?
+[1:12:12] [SPEAKER_01] I don't know. We'll have to wait and see when we're there. Seems to be all about Noosa anyway.
+[1:12:17] [SPEAKER_00] Yeah how do you feel about that? I mean I don't know. I'm not chatting to you about it really but
+[1:12:23] [SPEAKER_01] what's your take on the interest and the value? I mean I had this discussion on the
+[1:12:31] [SPEAKER_00] ARSCAST on Thursday, Friday with Kaya that trying to actually assess the value of a player
+[1:12:37] [SPEAKER_00] in the current market is so difficult. Like this part of me is that's too much for a player who
+[1:12:45] [SPEAKER_00] you know is doing it in the Bundesliga. You wonder about whether or not they can translate it to
+[1:12:50] [SPEAKER_00] the Premier League. Then if he continues to play as well as he has been playing in the Bundesliga,
+[1:12:58] [SPEAKER_00] maybe it's more expensive in the summer if a little less complicated. The conclusion we
+[1:13:04] [SPEAKER_00] sort of reached myself and Kaya was that Michael Artero won't give a shit about how much he costs
+[1:13:09] [SPEAKER_00] if he really wants him. Then it's a question for the club as to whether or not they're willing to
+[1:13:15] [SPEAKER_00] spend that kind of money. But I think you know based on what you've discussed on here and certainly
+[1:13:22] [SPEAKER_00] reported that that would then also have an impact on the summer window. If you're spending 100
+[1:13:28] [SPEAKER_00] million in January it's going to have an impact on your summer window right? Whether or not you
+[1:13:33] [SPEAKER_00] want to do something different there, whether you want to do something in the striker position
+[1:13:38] [SPEAKER_00] depending on what happens with with Kai Havertz or with Victor Yocares or indeed both of them.
+[1:13:42] [SPEAKER_00] I don't know. I mean does it previously you know when we get to January it feels like
+[1:13:51] [SPEAKER_00] unless we do this then we cannot do that. And I'm not sure that's necessarily the case this season
+[1:14:00] [SPEAKER_00] at least in terms of the Premier League. Like I agree. I feel like this is a squad that can win
+[1:14:08] [SPEAKER_00] the Premier League with what we have which might not please people to hear but I think that's right.
+[1:14:19] [SPEAKER_00] We're capable of winning the Premier League with the squad we have. Are we capable of winning the
+[1:14:24] [SPEAKER_00] Champions League with the squad we have? No. We don't have the firepower. We don't have the
+[1:14:28] [SPEAKER_00] talent. We don't have the quality and the forward positions to do that. So then they just have to
+[1:14:34] [SPEAKER_00] make a decision as to whether they think like is 100 million noosa in January a deal that they would
+[1:14:43] [SPEAKER_00] also do in the summer? And if it is then does the timing really matter that much? Unless you want to
+[1:14:51] [SPEAKER_00] sort of go hell for leather for Champions League this season. Like if you're going to spend it on
+[1:14:55] [SPEAKER_00] him in the summer then maybe spend it on him now in January as well you know without it being too
+[1:15:01] [SPEAKER_00] much of an issue but I'm sort of at the point where I think in order to achieve what we want
+[1:15:06] [SPEAKER_00] to achieve domestically anyway we have what it takes despite some of the flaws that we've been
+[1:15:15] [SPEAKER_01] discussing. I agree. We have what it takes and I'm not sure anyone else has what it takes to be honest
+[1:15:23] [SPEAKER_01] looking around the league. You could never write City off but there might be you know big points
+[1:15:29] [SPEAKER_01] reduction headed their way which changes things. I think if Arsenal do something in January they
+[1:15:35] [SPEAKER_01] want it to be they don't want to do something for the sake of it. I think it'll be something that
+[1:15:40] [SPEAKER_01] they view as them moving it forward from the summer as you've suggested. So it'll be someone
+[1:15:44] [SPEAKER_01] who is a long-term target who fits the criteria. Noosa absolutely is on that list high on that
+[1:15:51] [SPEAKER_01] list but I mean Leipzig say they don't want to sell and we've been here before with Leipzig.
+[1:16:00] [SPEAKER_01] We know that they have their valuation and they have their plan and their timing and when they
+[1:16:06] [SPEAKER_01] want to let a player go and they can be fairly rigid about that and if they think they can
+[1:16:12] [SPEAKER_01] get more money for Noosa in the summer I think they'll absolutely do that. I think to get him
+[1:16:17] [SPEAKER_01] out in January we'll probably have to pay over the odds and you're talking huge huge money.
+[1:16:26] [SPEAKER_01] I agree with you that I think we'd have enough in the Premier League but
+[1:16:33] [SPEAKER_01] I think there is a fantastic opportunity in the Champions League. I really really do.
+[1:16:40] [SPEAKER_01] I know it might feel a bit silly saying it off the back of being
+[1:16:43] [SPEAKER_01] battered by Real Madrid and Killian Mbappe who've sort of shown us what the level is in terms of
+[1:16:49] [SPEAKER_01] that truly elite talent but you know I look at Bayern and the injuries they've had. I look at PSG
+[1:16:55] [SPEAKER_01] the injuries they've had and I just think we're the champions of England we might be in a position
+[1:17:01] [SPEAKER_01] where the league is if not sewn up at least comfortable come those latter months of the
+[1:17:06] [SPEAKER_01] season. We might be able to put a little more emphasis a little more energy into the Champions
+[1:17:12] [SPEAKER_01] League games who knows maybe even rotate a little bit here or there. I think we've got a brilliant
+[1:17:17] [SPEAKER_01] chance a really fantastic chance and I think our window of opportunity is quite small you know if we
+[1:17:22] [SPEAKER_01] want to win this Champions League with this team what are we talking about a three-year window
+[1:17:28] [SPEAKER_01] maybe a four-year window so hmm there's only six transfer windows in that you know and every
+[1:17:34] [SPEAKER_01] time you've got to do what you can to maximize your opportunity and I think we should go for it
+[1:17:41] [SPEAKER_01] I think we should go for something I think we should really go out on a limb and see what we can
+[1:17:46] [SPEAKER_01] bring in because we want to win big and I think we can do it this season if we get the right players.
+[1:17:53] [SPEAKER_00] Do you think then the lack of an attacker in the summer will be something maybe
+[1:18:04] [SPEAKER_00] I don't want to be too cynical about this but the manager might leverage for this window if
+[1:18:09] [SPEAKER_00] he feels like the team and I think everyone would agree that you know there is another level
+[1:18:16] [SPEAKER_00] that we can go to from an attacking perspective. He's already out there leveraging it in press
+[1:18:22] [SPEAKER_00] conferences Andrew don't you think yeah to an extent yeah I mean he but he says the same thing
+[1:18:28] [SPEAKER_00] you know which is like we got to make the most of every window where you know we want to be
+[1:18:33] [SPEAKER_00] active you know any opportunity we have to to improve the team we should be taking it those are
+[1:18:39] [SPEAKER_00] quite I guess sort of generic statements that he comes out with but at the same time I think there
+[1:18:47] [SPEAKER_00] have been a few comments of late which make me feel like he really would like something to happen
+[1:18:51] [SPEAKER_01] in January. Oh yeah I mean certainly that one about you know we sold our wingers and didn't sign it
+[1:18:57] [SPEAKER_01] didn't sign anyone yeah yeah yeah felt very pointed and obviously you know at the time overlooked
+[1:19:06] [SPEAKER_01] Christoph Solis who's come back pretty well since that it worked it worked he won't be forgetting
+[1:19:12] [SPEAKER_01] his name anytime soon that's for sure yeah but yeah I think Macau is not shy about
+[1:19:20] [SPEAKER_01] exerting that pressure I mean I think back to the January before was it when before last when
+[1:19:29] [SPEAKER_01] Arsenal tried Frolly Watkins and didn't get him and I think we're not we're made inquiries at Leipzig
+[1:19:36] [SPEAKER_01] at that time for Sesco as well and we ultimately didn't win the league despite Macau Marino's
+[1:19:44] [SPEAKER_01] heroics up front and I don't think Macau exactly hid his frustration or disappointment
+[1:19:54] [SPEAKER_01] about Arsenal's failure to get anyone in in that January and I think that played a direct part in
+[1:20:00] [SPEAKER_01] quite how ambitious Arsenal were in that summer market and how much money they spent I think
+[1:20:07] [SPEAKER_01] there was a feeling of well we let Macau down a little bit there and we can't do that again
+[1:20:15] [SPEAKER_01] so yeah I think I'm sure he will be leveraging the situation as far as he can to get
+[1:20:22] [SPEAKER_01] somebody in I think it's clear it's clear that Arsenal could do with an upgrade in that area
+[1:20:29] [SPEAKER_01] has been clear for some time I'm not saying it's easy to do don't get me wrong and I'm not saying
+[1:20:36] [SPEAKER_01] out saying you go out spend 100 million on just anybody but I absolutely think they should be
+[1:20:42] [SPEAKER_01] working around the clock to try and failing that there is my idea of just pay 250 million for
+[1:20:52] [SPEAKER_01] Harvey Barnes who I secretly believe to be the world's best footballer. 29 year old Harvey Barnes.
+[1:21:00] [SPEAKER_01] 29 year old injury ridden Harvey Barnes. I mean every time I watch Harvey Barnes I'm like if we
+[1:21:05] [SPEAKER_01] only had Harvey Barnes it would be fine. It's my crush at the moment. Listen I can see where
+[1:21:13] [SPEAKER_00] you're coming from from a stylistic point of view a direct runner can finish gets in the box
+[1:21:18] [SPEAKER_00] well I can see where you're coming from in terms of the style of the players fast fast what's that
+[1:21:25] [SPEAKER_01] what does that mean fast please I was watching United and thinking well I got some fast players
+[1:21:32] [SPEAKER_01] and Bermo he can travel Arsenal wanted him don't forget Michael really liked him
+[1:21:39] [SPEAKER_01] prior to Nonny I think he was under strong consideration so yeah a bit of speed I'd
+[1:21:46] [SPEAKER_00] love a bit of speed I really really would we let the Anthony Gordon ship sail unfortunately
+[1:21:52] [SPEAKER_01] we did you know we were sort of happy about it we were certainly all right with it when we thought
+[1:21:56] [SPEAKER_01] we were getting vinicious but yeah you know now you look at it and you go if Anthony Gordon could
+[1:22:04] [SPEAKER_01] have been done like I think I think we'd be better off I think we'd be better off than we are
+[1:22:09] [SPEAKER_00] currently anyway on that cheery note let's do a couple to finish us off Garza I just thought this
+[1:22:15] [SPEAKER_00] was funny are you guys up for making a recording of bottom at Christmas to the tune of walking in
+[1:22:21] [SPEAKER_00] Memphis for Gary Neville we should have we should have thought of that actually but hey that's true
+[1:22:27] [SPEAKER_00] actually we didn't that would have been a good one we didn't get around to it and final one
+[1:22:32] [SPEAKER_00] for today Joe who's at average Mo 420 dot B Sky dot social says I'm Australian is Jared Gillitt
+[1:22:40] [SPEAKER_00] doing damage to our reputation in the UK I think he is yeah I think he is he's he's it's not his
+[1:22:49] [SPEAKER_01] first controversial decision in an Arsenal game now I'll say although we must add he was let down by his
+[1:22:57] [SPEAKER_00] video colleagues as well were they Australian too we don't know does he have his own like Australian
+[1:23:05] [SPEAKER_00] entourage of assistant referees and var guys or does he have to work with the locals
+[1:23:11] [SPEAKER_01] I think he has to work with the locals right maybe that explains some of the problems I don't know
+[1:23:16] [SPEAKER_00] yeah a big thank you by the way to uh let me just see if I can get this up here cool Papa Bellerin
+[1:23:23] [SPEAKER_00] on our blog news in the our blog news comments who reminded me that I once said Jared Gillitt
+[1:23:29] [SPEAKER_00] is the worst Aussie export to the UK since Rupert Murdoch and I'll stand by that by the way go
+[1:23:36] [SPEAKER_01] Guru Blue Sky said please can you give a special shout out to Frankie Valley whose song Can't Take
+[1:23:43] [SPEAKER_01] My Eyes Off You was adapted so memorably for Arsenal fans in the 2001-02 double season for
+[1:23:50] [SPEAKER_00] Freddie and Freddie and Frank Valley he died today at the uh Rocky my son Rocky that's his
+[1:23:57] [SPEAKER_01] favorite song Can't Take My Eyes Off You Really yeah I don't know where he's picked it up but
+[1:24:03] [SPEAKER_01] he'll often be caught singing it around the house so we shall put it on tonight and have a little
+[1:24:10] [SPEAKER_00] sing along in honor of Frankie rest in peace Frankie Valley and not Freddie
+[1:24:14] [SPEAKER_00] Yumberg thankfully who's still going very strong anyway listen um this is wrong it was a who's who
+[1:24:21] [SPEAKER_01] by the way oh yeah you were saying players you were saying game yesterday in the press box
+[1:24:27] [SPEAKER_01] in the press box yeah some big names Thomas Ruzicki was over uh recuperating after uh
+[1:24:34] [SPEAKER_01] he recently resigned from his position at Sparta so enjoying some some time off to do some media
+[1:24:39] [SPEAKER_01] work yeah and uh the big man was in town big Nicholas Benner love it the greatest striker
+[1:24:47] [SPEAKER_00] that ever lived yeah he looks in good shape actually I still think better than when he was
+[1:24:54] [SPEAKER_00] maybe so maybe so actually there was a question on the discord from there's only one Andre Santos
+[1:25:01] [SPEAKER_00] well there's two of them now um although I think the united one has got a why
+[1:25:07] [SPEAKER_00] in his Andre but he said I'm always curious as to who instigates the club or the person when a
+[1:25:11] [SPEAKER_00] player or celebrity comes to a game Arsen coming home to live out the stopped by my biggest
+[1:25:17] [SPEAKER_00] haters funeral today meme is legendary uh does he log on to the ticket lottery himself or does
+[1:25:23] [SPEAKER_00] the club reach out and say hey this would be epic because he hasn't been back that that often
+[1:25:27] [SPEAKER_01] arson to be fair no I think officially it's only the third time um some people have suggested he
+[1:25:35] [SPEAKER_01] might have snuck in once or twice without people being aware but I think it's like a guest of the
+[1:25:41] [SPEAKER_00] club I think this is the third time how does arson venger get into an arsenal game and watch
+[1:25:47] [SPEAKER_00] it in any way without anybody going there's arson in fact does he is he a master of disguise
+[1:25:54] [SPEAKER_00] I think he he puts shoes on his knees that's the only explanation
+[1:25:59] [SPEAKER_01] and a big groucho marks mustache big groucho marks mustache yeah and the glasses
+[1:26:05] [SPEAKER_01] yeah I don't know I don't think he's doing it like in the clock end with the Ashburn army in
+[1:26:11] [SPEAKER_01] fairness if he is ever sneaking in I imagine it's you know through one of the posh entrances
+[1:26:17] [SPEAKER_01] wait that drumming sounds suspiciously like arson venger exactly um but yeah it was good to see arson
+[1:26:26] [SPEAKER_01] and I don't know you know maybe the I think he's very welcome at the club any time but he's a very
+[1:26:32] [SPEAKER_01] busy guy and a very international man isn't it? Beefo traveling um anyway I don't want to get into
+[1:26:39] [SPEAKER_00] bad FIFA shit now before the end no it was nice to see arson at Christmas yes um
+[1:26:46] [SPEAKER_00] right like I said there isn't going to be an arse cast later in the week because it's Christmas
+[1:26:51] [SPEAKER_00] Eve and I think everybody will understand uh you know it's a bit of a time off time of year
+[1:26:57] [SPEAKER_00] but we will obviously have an arse cast extra for you next week um after we play crystal palace so
+[1:27:04] [SPEAKER_00] I think it just remains for us to wish everybody a very happy Christmas a very happy festive season
+[1:27:10] [SPEAKER_00] um if you're celebrating have a wonderful time if you don't celebrate I still hope you have a
+[1:27:14] [SPEAKER_00] great time and not celebrating or doing whatever it is you fancy doing but hopefully you can spend
+[1:27:19] [SPEAKER_00] lots of time with your friends and family and people you love and thank you for being here
+[1:27:23] [SPEAKER_00] throughout this year and thank you for being here um always we really do appreciate it anything to
+[1:27:28] [SPEAKER_01] add other than not really mate Merry Christmas to you Andrew and and you James to all the
+[1:27:34] [SPEAKER_01] listeners at home thank you very much and yeah even if you're not into Christmas I hope you get
+[1:27:39] [SPEAKER_01] some time off and you know can chill out put your feet up look at that league that beautiful
+[1:27:44] [SPEAKER_00] league table oh I'm off to get it tattooed on my arm right now I'm gonna just sort of
+[1:27:50] [SPEAKER_00] live this for the rest of my days all right we will leave it there folks thank you so much as
+[1:27:54] [SPEAKER_00] always for being here have a great Christmas and we will catch you on the next one bye bye
