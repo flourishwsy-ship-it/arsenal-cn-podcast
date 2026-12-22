@@ -4,7 +4,8 @@
     "ef72b7cc-87ce-41d3-b13f-0ef89a4562ea",
     "6b23f5e3a014fb4650f1a1e1",
     "6b1fd96ad67fac720c600e45",
-    "6b29267b4475138c7977a856"
+    "6b29267b4475138c7977a856",
+    "6b2a54489c2c4283e7941fb6"
   ],
   "queue": [
     {
@@ -29,30 +30,25 @@
     }
   ],
   "last_published": {
-    "episode_id": "2da44c7af745",
+    "episode_id": "b16c86672533",
     "podcast": "Arsecast (Arseblog)",
-    "title": "Arsecast Extra Episode 726 - 21.12.2026",
-    "published_at": "2026-12-21 13:15 UTC",
+    "title": "Arsenal Women Arsecast Episode 187: Arsenal and MCR kick out the Jams at the Valley",
+    "published_at": "2026-12-22 10:43 UTC",
     "stats": {
-      "total_lines": 125,
+      "total_lines": 89,
       "speaker_counts": {
-        "C": 1,
-        "A": 64,
-        "D": 1,
-        "B": 59
+        "A": 50,
+        "B": 39
       },
       "speakers_used": [
         "A",
-        "B",
-        "C",
-        "D"
+        "B"
       ],
-      "chinese_chars": 23038,
-      "english_words": 15339,
-      "chunks": 10,
+      "chinese_chars": 18467,
+      "english_words": 11716,
+      "chunks": 8,
       "whisper_model": "small.en",
       "models_used": [
-        "gemini:gemini-3.5-flash-lite",
         "gemini:gemini-3.6-flash",
         "gemini:gemini-3.8-flash"
       ],
