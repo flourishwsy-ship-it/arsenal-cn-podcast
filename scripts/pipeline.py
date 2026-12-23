@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -171,17 +172,152 @@ def format_timestamp(seconds: float) -> str:
     return f"{minutes:02d}:{secs:02d}"
 
 
+# --- 防失真措施 1：Whisper 转写提示词（阵容名单） ---
+# small.en 曾把 Konsa 听成 cons、Tzolis 听成 solace。转写前喂一份球员名单
+# 作 initial_prompt，让模型先「认识」这些名字。Whisper 提示词上限约 224 token，
+# 故只放阿森纳一线队全名 + 英超各队前两名球员的姓氏，名单从词典第 5/6 节
+# 自动提取，词典更新后提示词自动跟随。可用 WHISPER_INITIAL_PROMPT 环境变量覆盖。
+
+def _parse_glossary_entries(glossary_text: str) -> list[tuple[int, str, str, str]]:
+    """Parse '- English -> 中文' lines; return (section_no, subsection, english, chinese)."""
+    entries: list[tuple[int, str, str, str]] = []
+    section = 0
+    subsection = ""
+    for line in glossary_text.splitlines():
+        m = re.match(r"^##\s+(\d+)", line)
+        if m:
+            section = int(m.group(1))
+            subsection = ""
+            continue
+        if line.startswith("### "):
+            subsection = line[4:].strip()
+            continue
+        m = re.match(r"^-\s+(.+?)\s*->\s*(.+)$", line.strip())
+        if m and section in (5, 6):
+            entries.append((section, subsection, m.group(1).strip(), m.group(2).strip()))
+    return entries
+
+
+def build_whisper_initial_prompt(glossary_text: str) -> str:
+    override = os.environ.get("WHISPER_INITIAL_PROMPT", "").strip()
+    if override:
+        return override
+    entries = _parse_glossary_entries(glossary_text)
+    arsenal_names = [en for sec, _sub, en, _cn in entries if sec == 5]
+    # 英超球星姓氏（播客最常提到的对手球员）；运行时与词典第 6 节核对，
+    # 词典里没有的自动剔除，词典更新后不会残留已离队球员。
+    star_surnames = [
+        "Haaland", "Foden", "Donnarumma", "Salah", "Wirtz", "Isak",
+        "Palmer", "Fernandes", "Mbeumo", "Cunha", "Son", "Kudus",
+        "Watkins", "Rogers", "Mitoma", "Bowen",
+        "Pickford", "Semenyo", "Mateta", "Muniz",
+        "Wood", "Gibbs-White", "Joao Pedro", "Delap",
+    ]
+    glossary_surnames = {en.split()[-1] for sec, _s, en, _c in entries if sec == 6}
+    pl_surnames: list[str] = []
+    for surname in star_surnames:
+        if surname.split()[-1] in glossary_surnames and surname not in pl_surnames:
+            pl_surnames.append(surname)
+    prompt = (
+        "Arsenal podcast with Andrew and James. "
+        "Arsenal players: " + ", ".join(arsenal_names) + ". "
+        "Other Premier League players: " + ", ".join(pl_surnames) + "."
+    )
+    # 粗估 token（英文约 1.3 token/词），超限从尾部截英超名单，保阿森纳全队
+    while len(prompt.split()) > 170 and ", " in prompt:
+        prompt = prompt.rsplit(", ", 1)[0] + "."
+    return prompt
+
+
+# --- 防失真措施 2：人名一致性校验 ---
+# 黑名单错译（出现即报警并触发该段重译）；可扩展。
+NAME_BLACKLIST: dict[str, str] = {
+    "索莱尔": "佐利斯",
+    "茨奥利斯": "佐利斯",
+    "刺奥利斯": "佐利斯",
+    "措利斯": "佐利斯",
+    "莫斯科拉": "莫斯克拉",
+}
+# 英文稿听岔变体 -> 应出现的中文译名。英文稿有变体而中文稿无对应译名，
+# 说明翻译把人猜错了（如 solace 被译成萨利巴）。
+ASR_VARIANT_TO_CN: dict[str, str] = {
+    "solace": "佐利斯",
+    "solis": "佐利斯",
+    "tzolis": "佐利斯",
+    "cons": "孔萨",
+    "consa": "孔萨",
+    "konsa": "孔萨",
+    "naza": "埃泽",
+    "madawake": "马杜埃凯",
+    "hincapie": "因卡皮耶",
+    "guimaraes": "吉马良斯",
+}
+# 常见英文词姓氏，英文稿出现不代表提到该球员，跳过词典一致性检查
+_COMMON_WORD_SURNAMES = {
+    "white", "rice", "lewis", "anderson", "brown", "green", "king",
+    "young", "ward", "wood", "hall", "hill", "long", "best", "ford",
+}
+
+
+def check_name_consistency(
+    chinese_text: str,
+    english_text: str,
+    glossary_text: str = "",
+    include_glossary_missing: bool = False,
+) -> list[str]:
+    """Return name-consistency warnings; empty list means clean.
+
+    三层检查：(a) 黑名单错译；(b) 英文听岔变体残留未还原 / 拉丁变体残留在中文稿；
+    (c) 可选：词典中英文稿提到姓氏而中文稿无对应译名（仅作整期警告，易误报，
+    不触发重译）。
+    """
+    warnings: list[str] = []
+    for wrong, correct in NAME_BLACKLIST.items():
+        if wrong in chinese_text:
+            warnings.append(f"黑名单错译「{wrong}」出现 {chinese_text.count(wrong)} 次，应为「{correct}」")
+    en_lower = english_text.lower()
+    zh_lower = chinese_text.lower()
+    for variant, cn_name in ASR_VARIANT_TO_CN.items():
+        if re.search(rf"\b{re.escape(variant)}\b", zh_lower):
+            warnings.append(f"听岔变体「{variant}」残留在中文稿未翻译，应还原为「{cn_name}」")
+        elif re.search(rf"\b{re.escape(variant)}\b", en_lower) and cn_name not in chinese_text:
+            warnings.append(
+                f"英文稿出现「{variant}」但中文稿无「{cn_name}」，疑似人名猜错"
+            )
+    if include_glossary_missing and glossary_text:
+        seen: set[str] = set()
+        for _sec, _sub, en, cn in _parse_glossary_entries(glossary_text):
+            surname = en.split()[-1]
+            # 中文主译名：去掉括号注释，取「·」后一段（姓氏译名）
+            cn_main = re.split(r"[（(]", cn)[0].strip().split("·")[-1].strip()
+            if (
+                len(surname) < 5
+                or surname.lower() in _COMMON_WORD_SURNAMES
+                or len(cn_main) < 2
+                or surname in seen
+            ):
+                continue
+            seen.add(surname)
+            if re.search(rf"\b{re.escape(surname)}\b", english_text, re.IGNORECASE) and cn_main not in chinese_text:
+                warnings.append(f"英文稿提到 {en}，中文稿未见词典译名「{cn_main}」")
+    return warnings
+
+
 def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[dict], int]:
     """Transcribe English podcast audio verbatim with timestamps using faster-whisper on CPU."""
     from faster_whisper import WhisperModel
 
     print(f"Loading faster-whisper model ({WHISPER_MODEL}, cpu/int8)...")
     model = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
+    glossary_text = GLOSSARY_PATH.read_text(encoding="utf-8") if GLOSSARY_PATH.exists() else ""
+    initial_prompt = build_whisper_initial_prompt(glossary_text)
+    print(f"Whisper initial_prompt ({len(initial_prompt.split())} words): {initial_prompt[:160]}...")
     segments, info = model.transcribe(
         str(audio_path),
         language="en",
         vad_filter=True,
         beam_size=1,
+        initial_prompt=initial_prompt or None,
     )
     print(f"Detected audio duration: {format_timestamp(getattr(info, 'duration', 0.0))}")
 
@@ -511,6 +647,40 @@ def translate_transcript(
                 if not chunk_res.ok:
                     raise RuntimeError(f"Chunk {idx} validation failed: {chunk_res.errors}")
 
+        # 人名一致性校验：黑名单错译/听岔变体未还原 -> 带纠正清单重译本段一次，
+        # 重译结果警告更少才采用；仍有问题保留较好版本，整期警告见 stats。
+        name_warnings = check_name_consistency(chunk_res.cleaned_text, chunk_text)
+        if name_warnings:
+            print(f"Chunk {idx}/{total_chunks} name warnings: {name_warnings}; retranslating once...")
+            fix_prompt = (
+                f"{chunk_prompt}\n\n"
+                "【人名纠正】：上一版译文出现人名错误："
+                + "；".join(name_warnings)
+                + "。请重新翻译本段，严格按词典译名，听岔变体（cons/solace 等）"
+                "必须还原为真人（孔萨/佐利斯），严禁译成同位置其他球员或不存在的人。"
+            )
+            try:
+                retry_raw, used_model = translate_chunk_text(
+                    fix_prompt, gemini_client, candidate_models, unavailable_models, deepseek_key
+                )
+                used_models.add(used_model)
+                retry_res = clean_and_validate(retry_raw.strip(), allow_empty=False)
+                if retry_res.ok:
+                    retry_warnings = check_name_consistency(retry_res.cleaned_text, chunk_text)
+                    if len(retry_warnings) < len(name_warnings):
+                        print(
+                            f"Chunk {idx}/{total_chunks} retranslation adopted "
+                            f"(warnings {len(name_warnings)} -> {len(retry_warnings)})"
+                        )
+                        chunk_res = retry_res
+                        name_warnings = retry_warnings
+                    else:
+                        print(f"Chunk {idx}/{total_chunks} retranslation not better; keeping original")
+            except Exception as exc:
+                print(f"Chunk {idx}/{total_chunks} name-fix retranslation failed ({exc}); keeping original")
+            if name_warnings:
+                print(f"Chunk {idx}/{total_chunks} name warnings remain: {name_warnings}")
+
         chunk_lines = chunk_res.cleaned_text.splitlines()
         all_lines.extend(chunk_lines)
         previous_tail = "\n".join(chunk_lines[-5:])
@@ -522,7 +692,20 @@ def translate_transcript(
     if not final_res.ok:
         raise RuntimeError(f"Final script validation failed: {final_res.errors}")
 
+    # 整期人名校验（含词典译名缺失检查）：只警告不丢弃，写入 stats/front matter
+    final_name_warnings = check_name_consistency(
+        final_res.cleaned_text,
+        "\n".join(transcript_lines),
+        glossary_text=glossary,
+        include_glossary_missing=True,
+    )
+    if final_name_warnings:
+        print(f"WARNING name consistency ({len(final_name_warnings)}): {final_name_warnings}")
+    else:
+        print("Name consistency check passed.")
+
     stats = {
+        "name_warnings": final_name_warnings,
         "total_lines": final_res.total_lines,
         "speaker_counts": final_res.speaker_counts,
         "speakers_used": sorted(final_res.speaker_counts.keys()),
@@ -553,6 +736,7 @@ def write_latest_markdown(
     safe_title = episode["title"].replace('"', "'")
     generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     models_str = ", ".join(stats.get("models_used", []))
+    name_warnings_str = "; ".join(stats.get("name_warnings", [])).replace('"', "'")
     speakers_str = ", ".join(stats.get("speakers_used", []))
     diarization_mode = "pyannote" if stats.get("diarized") else "none"
 
@@ -568,6 +752,7 @@ def write_latest_markdown(
         f'speakers_used: "{speakers_str}"\n'
         f'diarization: "{diarization_mode}"\n'
         f'model_used: "{models_str}"\n'
+        f'name_warnings: "{name_warnings_str}"\n'
         f'sha256: "{content_hash}"\n'
         "---\n\n"
         f"{script_text}\n"
