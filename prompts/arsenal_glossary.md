@@ -23,6 +23,11 @@
 - Eberechi Eze -> 埃泽
 - Gabriel Jesus -> 热苏斯
 - Cristhian Mosquera -> 莫斯克拉
+- Ezri Konsa -> 孔萨
+- Christos Tzolis -> 佐利斯（严禁译为索莱尔、茨奥利斯）
+- Piero Hincapie -> 因卡皮耶
+- Bruno Guimaraes -> 吉马良斯
+- Kepa Arrizabalaga -> 凯帕
 - Max Dowman -> 道曼
 - Arsene Wenger -> 温格
 
@@ -60,3 +65,17 @@
 - clinical -> 门前终结效率高 / 把握机会能力强
 - turnover -> 球权丢失 / 转换
 - high press / counter-press -> 高位逼抢 / 反抢
+
+## 4. 英文转写听岔变体（faster-whisper 小模型常见误听，见到先还原再翻译）
+> 英文逐字稿由小模型转写，球员名经常听岔。以下变体出现时，按右边的真人翻译，严禁按字面音译成不存在的人，也严禁替换成同位置的其他球员：
+- cons / consa / Konza -> Ezri Konsa 孔萨（严禁译为莫斯克拉）
+- solace / Solis / Christoph Solis -> Christos Tzolis 佐利斯（严禁译为索莱尔或萨利巴）
+- naza / eza / Ez -> Eberechi Eze 埃泽
+- in capier / Hincapi -> Piero Hincapie 因卡皮耶
+- Bruno Gimmerais / gimmerich -> Bruno Guimaraes 吉马良斯
+- madawake / marueke -> Noni Madueke 马杜埃凯
+- in bueno / Mbuemo -> Bryan Mbeumo 姆贝乌莫（曼联球员）
+- odigard / ode guard -> Martin Odegaard 厄德高
+- Trussard -> Leandro Trossard 特罗萨德（已离队，见 1.5）
+- Nevel -> Gary Neville 加里·内维尔
+- fernando（指曼联中场时）-> Bruno Fernandes 费尔南德斯
