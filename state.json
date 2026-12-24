@@ -6,7 +6,8 @@
     "6b1fd96ad67fac720c600e45",
     "6b29267b4475138c7977a856",
     "6b2a54489c2c4283e7941fb6",
-    "df150103-e601-4535-a6f7-92e1a1a86dc0"
+    "df150103-e601-4535-a6f7-92e1a1a86dc0",
+    "090e0c60-3ef1-4bc2-8622-4b04c0489911"
   ],
   "queue": [
     {
@@ -21,41 +22,32 @@
     }
   ],
   "last_published": {
-    "episode_id": "341adf32bd0c",
+    "episode_id": "2cdf989516a2",
     "podcast": "The Arsenal Vision Podcast",
-    "title": "Goals, Injustice and Frustration in Ugly Win Over United",
-    "published_at": "2026-12-21 17:19 UTC",
+    "title": "Santa Brings Vini Jr Rumors Back for Christmas",
+    "published_at": "2026-12-24 17:24 UTC",
     "stats": {
       "name_warnings": [
-        "英文稿提到 Promise David，中文稿未见词典译名「戴维」",
-        "英文稿提到 Braiden Graham，中文稿未见词典译名「格拉汉姆」",
-        "英文稿提到 Adam Smith，中文稿未见词典译名「亚当-史密斯」",
-        "英文稿提到 Alex Scott，中文稿未见词典译名「亚历克斯-斯科特」",
-        "英文稿提到 Nobel Mendy，中文稿未见词典译名「诺贝尔-门迪」"
+        "英文稿提到 Adam Smith，中文稿未见词典译名「亚当-史密斯」"
       ],
-      "total_lines": 686,
+      "total_lines": 970,
       "speaker_counts": {
-        "F": 1,
-        "A": 271,
-        "C": 150,
-        "B": 250,
-        "D": 9,
-        "E": 5
+        "D": 1,
+        "A": 376,
+        "B": 396,
+        "C": 197
       },
       "speakers_used": [
         "A",
         "B",
         "C",
-        "D",
-        "E",
-        "F"
+        "D"
       ],
-      "chinese_chars": 30940,
-      "english_words": 18518,
-      "chunks": 12,
+      "chinese_chars": 27006,
+      "english_words": 15127,
+      "chunks": 10,
       "whisper_model": "small.en",
       "models_used": [
-        "gemini:gemini-3.6-flash",
         "gemini:gemini-3.8-flash"
       ],
       "diarized": true
