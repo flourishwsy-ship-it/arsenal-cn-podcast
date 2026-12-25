@@ -7,7 +7,8 @@
     "6b29267b4475138c7977a856",
     "6b2a54489c2c4283e7941fb6",
     "df150103-e601-4535-a6f7-92e1a1a86dc0",
-    "090e0c60-3ef1-4bc2-8622-4b04c0489911"
+    "090e0c60-3ef1-4bc2-8622-4b04c0489911",
+    "2c674193-0b94-47fb-a15a-24fa04031f12"
   ],
   "queue": [
     {
@@ -22,30 +23,26 @@
     }
   ],
   "last_published": {
-    "episode_id": "2cdf989516a2",
+    "episode_id": "4e3546b786b2",
     "podcast": "The Arsenal Vision Podcast",
-    "title": "Santa Brings Vini Jr Rumors Back for Christmas",
-    "published_at": "2026-12-24 17:24 UTC",
+    "title": "Mikel Merino and Eberechi Eze Discuss the Importance of Giving Back",
+    "published_at": "2026-12-25 13:00 UTC",
     "stats": {
-      "name_warnings": [
-        "英文稿提到 Adam Smith，中文稿未见词典译名「亚当-史密斯」"
-      ],
-      "total_lines": 970,
+      "name_warnings": [],
+      "total_lines": 33,
       "speaker_counts": {
-        "D": 1,
-        "A": 376,
-        "B": 396,
-        "C": 197
+        "A": 18,
+        "B": 9,
+        "C": 6
       },
       "speakers_used": [
         "A",
         "B",
-        "C",
-        "D"
+        "C"
       ],
-      "chinese_chars": 27006,
-      "english_words": 15127,
-      "chunks": 10,
+      "chinese_chars": 4928,
+      "english_words": 3096,
+      "chunks": 3,
       "whisper_model": "small.en",
       "models_used": [
         "gemini:gemini-3.8-flash"
