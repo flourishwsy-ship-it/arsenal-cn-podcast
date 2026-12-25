@@ -68,10 +68,12 @@
 
 ## 4. 英文转写听岔变体（faster-whisper 小模型常见误听，见到先还原再翻译）
 > 英文逐字稿由小模型转写，球员名经常听岔。以下变体出现时，按右边的真人翻译，严禁按字面音译成不存在的人，也严禁替换成同位置的其他球员：
-- cons / consa / Konza -> Ezri Konsa 孔萨（严禁译为莫斯克拉）
-- solace / Solis / Christoph Solis -> Christos Tzolis 佐利斯（严禁译为索莱尔或萨利巴）
-- naza / eza / Ez -> Eberechi Eze 埃泽
-- in capier / Hincapi -> Piero Hincapie 因卡皮耶
+- cons / consa / Konza / Kansa -> Ezri Konsa 孔萨（严禁译为莫斯克拉）
+- solace / Solis / solely / Christoph Solis -> Christos Tzolis 佐利斯（严禁译为索莱尔或萨利巴；2026-12-24 一期 "Maguire pulled solely" 曾被误译为「马奎尔拉扯萨利巴」，solely 就是佐利斯）
+- naza / eza / Ez / Ezra / Ezzor -> Eberechi Eze 埃泽
+- in capier / in Cappie / Hincapi -> Piero Hincapie 因卡皮耶
+- California（指阿森纳左后卫时）-> Riccardo Calafiori 卡拉菲奥里
+- McGuire -> Harry Maguire 马奎尔（曼联中卫）
 - Bruno Gimmerais / gimmerich -> Bruno Guimaraes 吉马良斯
 - madawake / marueke -> Noni Madueke 马杜埃凯
 - in bueno / Mbuemo -> Bryan Mbeumo 姆贝乌莫（曼联球员）
