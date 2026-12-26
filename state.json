@@ -8,43 +8,40 @@
     "6b2a54489c2c4283e7941fb6",
     "df150103-e601-4535-a6f7-92e1a1a86dc0",
     "090e0c60-3ef1-4bc2-8622-4b04c0489911",
-    "2c674193-0b94-47fb-a15a-24fa04031f12"
+    "2c674193-0b94-47fb-a15a-24fa04031f12",
+    "6b293edc64b06c9db8eb522c"
   ],
-  "queue": [
-    {
-      "guid": "6b293edc64b06c9db8eb522c",
-      "feed_id": "handbrake_off",
-      "podcast_name": "Handbrake Off (The Athletic)",
-      "priority": 3,
-      "title": "How did Arsenal make beating rock bottom United look so hard?",
-      "published_at": "2026-12-21 14:59 UTC",
-      "published_ts": 1797865180.0,
-      "audio_url": "https://sphinx.acast.com/p/open/s/681887451d28d623139a0fc9/e/6b293edc64b06c9db8eb522c/media.mp3"
-    }
-  ],
+  "queue": [],
   "last_published": {
-    "episode_id": "4e3546b786b2",
-    "podcast": "The Arsenal Vision Podcast",
-    "title": "Mikel Merino and Eberechi Eze Discuss the Importance of Giving Back",
-    "published_at": "2026-12-25 13:00 UTC",
+    "episode_id": "92b5d80e5c0d",
+    "podcast": "Handbrake Off (The Athletic)",
+    "title": "How did Arsenal make beating rock bottom United look so hard?",
+    "published_at": "2026-12-21 14:59 UTC",
     "stats": {
-      "name_warnings": [],
-      "total_lines": 33,
+      "name_warnings": [
+        "英文稿提到 Promise David，中文稿未见词典译名「戴维」",
+        "英文稿提到 Bobby Thomas，中文稿未见词典译名「博比-托马斯」",
+        "英文稿提到 Jack Clarke，中文稿未见词典译名「杰克-克拉克」"
+      ],
+      "total_lines": 581,
       "speaker_counts": {
-        "A": 18,
-        "B": 9,
-        "C": 6
+        "C": 149,
+        "B": 193,
+        "A": 238,
+        "D": 1
       },
       "speakers_used": [
         "A",
         "B",
-        "C"
+        "C",
+        "D"
       ],
-      "chinese_chars": 4928,
-      "english_words": 3096,
-      "chunks": 3,
+      "chinese_chars": 13390,
+      "english_words": 7763,
+      "chunks": 6,
       "whisper_model": "small.en",
       "models_used": [
+        "gemini:gemini-3.6-flash",
         "gemini:gemini-3.8-flash"
       ],
       "diarized": true
