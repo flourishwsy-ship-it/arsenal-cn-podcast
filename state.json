@@ -10,7 +10,8 @@
     "090e0c60-3ef1-4bc2-8622-4b04c0489911",
     "2c674193-0b94-47fb-a15a-24fa04031f12",
     "6b293edc64b06c9db8eb522c",
-    "6b32509dc96cb92e48ec497a"
+    "6b32509dc96cb92e48ec497a",
+    "27bec6f4-58be-478a-ab97-5a520a0a8382"
   ],
   "queue": [
     {
@@ -35,33 +36,38 @@
     }
   ],
   "last_published": {
-    "episode_id": "cf6bc83f180b",
-    "podcast": "Arsecast (Arseblog)",
-    "title": "Arsecast Extra Episode 727 - 28.12.2026",
-    "published_at": "2026-12-28 12:05 UTC",
+    "episode_id": "6788e94db196",
+    "podcast": "The Arsenal Vision Podcast",
+    "title": "AVP Best of 2026",
+    "published_at": "2026-12-30 11:00 UTC",
     "stats": {
       "name_warnings": [
+        "英文稿提到 Adam Smith，中文稿未见词典译名「亚当-史密斯」",
+        "英文稿提到 António Silva，中文稿未见词典译名「安东尼奥-席尔瓦」",
+        "英文稿提到 Alex Scott，中文稿未见词典译名「亚历克斯-斯科特」",
         "英文稿提到 Bobby Thomas，中文稿未见词典译名「博比-托马斯」",
-        "英文稿提到 Chris Richards，中文稿未见词典译名「克里斯-理查兹」",
-        "英文稿提到 Jørgen Strand Larsen，中文稿未见词典译名「尤尔根-拉森」",
-        "英文稿提到 Nobel Mendy，中文稿未见词典译名「诺贝尔-门迪」",
-        "英文稿提到 John Victor，中文稿未见词典译名「约翰-维克托」",
         "英文稿提到 Igor Jesus，中文稿未见词典译名「伊戈尔-热苏斯」"
       ],
-      "total_lines": 733,
+      "total_lines": 657,
       "speaker_counts": {
-        "A": 361,
-        "B": 369,
-        "C": 3
+        "B": 191,
+        "A": 368,
+        "C": 89,
+        "E": 3,
+        "D": 5,
+        "F": 1
       },
       "speakers_used": [
         "A",
         "B",
-        "C"
+        "C",
+        "D",
+        "E",
+        "F"
       ],
-      "chinese_chars": 26022,
-      "english_words": 16159,
-      "chunks": 11,
+      "chinese_chars": 20054,
+      "english_words": 11199,
+      "chunks": 8,
       "whisper_model": "small.en",
       "models_used": [
         "gemini:gemini-3.6-flash",
