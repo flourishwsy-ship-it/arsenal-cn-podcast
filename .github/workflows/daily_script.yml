@@ -51,7 +51,7 @@ permissions:
 
 jobs:
   generate-script:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 150
     steps:
       - name: Checkout repository
@@ -73,7 +73,7 @@ jobs:
         run: |
           pip install --no-cache-dir torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           printf "torch==2.5.1\ntorchaudio==2.5.1\n" > /tmp/torch-constraints.txt
-          pip install --no-cache-dir -c /tmp/torch-constraints.txt -r requirements.txt
+          pip install --no-cache-dir -c /tmp/torch-constraints.txt -c constraints.lock.txt -r requirements.txt
 
       - name: Cache faster-whisper and pyannote models
         uses: actions/cache@v4
