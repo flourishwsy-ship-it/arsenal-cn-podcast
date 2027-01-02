@@ -12,7 +12,8 @@
     "6b293edc64b06c9db8eb522c",
     "6b32509dc96cb92e48ec497a",
     "27bec6f4-58be-478a-ab97-5a520a0a8382",
-    "fb2292e1-5ee2-4232-b536-8f5e0740963c"
+    "fb2292e1-5ee2-4232-b536-8f5e0740963c",
+    "6b37e1c84d9b885ae3c7d05a"
   ],
   "queue": [
     {
@@ -47,37 +48,30 @@
     }
   ],
   "last_published": {
-    "episode_id": "9190cf498236",
-    "podcast": "The Arsenal Vision Podcast",
-    "title": "Arsenal End 2026 at the Top of the Table",
-    "published_at": "2026-12-31 17:13 UTC",
+    "episode_id": "6412ae280253",
+    "podcast": "Arsecast (Arseblog)",
+    "title": "Premier League preview pod: Ipswich home",
+    "published_at": "2027-01-01 17:26 UTC",
     "stats": {
       "name_warnings": [
+        "英文稿提到 James Wright，中文稿未见词典译名「赖特」",
         "英文稿提到 Promise David，中文稿未见词典译名「戴维」",
-        "英文稿提到 Adam Smith，中文稿未见词典译名「亚当-史密斯」",
-        "英文稿提到 Shea Charles，中文稿未见词典译名「谢伊-查尔斯」",
-        "英文稿提到 John Victor，中文稿未见词典译名「约翰-维克托」",
-        "英文稿提到 Igor Jesus，中文稿未见词典译名「伊戈尔-热苏斯」"
+        "英文稿提到 Bobby Thomas，中文稿未见词典译名「博比-托马斯」"
       ],
-      "total_lines": 1300,
+      "total_lines": 66,
       "speaker_counts": {
-        "D": 186,
-        "A": 498,
-        "C": 220,
-        "B": 396
+        "A": 41,
+        "B": 25
       },
       "speakers_used": [
         "A",
-        "B",
-        "C",
-        "D"
+        "B"
       ],
-      "chinese_chars": 30633,
-      "english_words": 16633,
-      "chunks": 12,
+      "chinese_chars": 12099,
+      "english_words": 8120,
+      "chunks": 5,
       "whisper_model": "small.en",
       "models_used": [
-        "gemini:gemini-3.5-flash-lite",
         "gemini:gemini-3.6-flash",
         "gemini:gemini-3.8-flash"
       ],
