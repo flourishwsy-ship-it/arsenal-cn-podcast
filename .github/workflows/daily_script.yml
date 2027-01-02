@@ -52,7 +52,7 @@ permissions:
 jobs:
   generate-script:
     runs-on: ubuntu-26.04
-    timeout-minutes: 150
+    timeout-minutes: 185
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -105,7 +105,7 @@ jobs:
           if [ "${{ github.event.inputs.skip_diarization }}" = "true" ]; then
             ARGS="$ARGS --skip-diarization"
           fi
-          python scripts/pipeline.py $ARGS
+          python -u scripts/pipeline.py $ARGS
 
       - name: Commit updated state and latest.md
         run: |
