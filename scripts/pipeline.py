@@ -18,6 +18,7 @@ from pathlib import Path
 import feedparser
 import requests
 from google import genai
+from google.genai import types
 
 from validator import clean_and_validate
 
@@ -40,6 +41,8 @@ TRANSLATION_PROVIDER = os.environ.get("TRANSLATION_PROVIDER", "auto").strip().lo
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
 PYANNOTE_MODEL = os.environ.get("PYANNOTE_MODEL", "pyannote/speaker-diarization-3.1")
 MAX_DIARIZATION_SPEAKERS = int(os.environ.get("MAX_DIARIZATION_SPEAKERS", "6"))
+PYANNOTE_TIMEOUT_SEC = int(os.environ.get("PYANNOTE_TIMEOUT_SEC", "7200"))
+GEMINI_TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "180000"))
 CHUNK_TARGET_WORDS = int(os.environ.get("CHUNK_TARGET_WORDS", "1800"))
 CHUNK_SLEEP_SEC = float(os.environ.get("CHUNK_SLEEP_SEC", "6"))
 MAX_AUDIO_BYTES = 300 * 1024 * 1024
@@ -343,12 +346,47 @@ def transcribe_audio_with_whisper(audio_path: Path) -> tuple[list[dict], int]:
     return seg_items, total_words
 
 
-def diarize_audio_with_pyannote(audio_path: Path, hf_token: str) -> list[tuple[float, float, str]]:
-    """Run PyAnnote speaker diarization on CPU using a 16kHz mono WAV copy."""
+def _run_pyannote_in_process(wav_path: str, out_json: str) -> int:
+    """Worker entrypoint to run PyAnnote diarization in an isolated subprocess."""
     from pyannote.audio import Pipeline
 
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    if not hf_token:
+        raise RuntimeError("HF_TOKEN not set for internal diarization worker")
+
+    t0 = time.monotonic()
+    print(f"Loading PyAnnote pipeline ({PYANNOTE_MODEL})...")
+    os.environ["HF_TOKEN"] = hf_token
+    os.environ["HUGGING_FACE_HUB_TOKEN"] = hf_token
+    pipeline = Pipeline.from_pretrained(PYANNOTE_MODEL, use_auth_token=hf_token)
+    print(
+        f"PyAnnote pipeline loaded in {time.monotonic() - t0:.1f}s; "
+        f"running speaker diarization (1-{MAX_DIARIZATION_SPEAKERS} speakers)..."
+    )
+    t1 = time.monotonic()
+    diarization = pipeline(
+        wav_path,
+        min_speakers=1,
+        max_speakers=MAX_DIARIZATION_SPEAKERS,
+    )
+    turns: list[list] = []
+    for turn, _, speaker in diarization.itertracks(yield_label=True):
+        turns.append([float(turn.start), float(turn.end), str(speaker)])
+    turns.sort(key=lambda item: item[0])
+    Path(out_json).write_text(json.dumps(turns), encoding="utf-8")
+    unique_speakers = len({spk for _, _, spk in turns})
+    print(
+        f"Diarization complete in {time.monotonic() - t1:.1f}s: "
+        f"{len(turns)} turns, {unique_speakers} speakers detected"
+    )
+    return 0
+
+
+def diarize_audio_with_pyannote(audio_path: Path, hf_token: str) -> list[tuple[float, float, str]]:
+    """Run PyAnnote speaker diarization in an isolated subprocess with hard timeout."""
     with tempfile.TemporaryDirectory() as wav_tmp:
         wav_path = Path(wav_tmp) / "audio_16k.wav"
+        turns_json = Path(wav_tmp) / "turns.json"
         print("Converting audio to 16kHz mono WAV for PyAnnote...")
         subprocess.run(
             [
@@ -367,24 +405,27 @@ def diarize_audio_with_pyannote(audio_path: Path, hf_token: str) -> list[tuple[f
             stderr=subprocess.DEVNULL,
         )
 
-        print(f"Loading PyAnnote pipeline ({PYANNOTE_MODEL})...")
-        os.environ["HF_TOKEN"] = hf_token
-        os.environ["HUGGING_FACE_HUB_TOKEN"] = hf_token
-        pipeline = Pipeline.from_pretrained(PYANNOTE_MODEL, use_auth_token=hf_token)
-        print(f"Running speaker diarization (1-{MAX_DIARIZATION_SPEAKERS} speakers)...")
-        diarization = pipeline(
-            str(wav_path),
-            min_speakers=1,
-            max_speakers=MAX_DIARIZATION_SPEAKERS,
+        env = os.environ.copy()
+        env["HF_TOKEN"] = hf_token
+        env["HUGGING_FACE_HUB_TOKEN"] = hf_token
+        print(f"Launching PyAnnote worker subprocess (timeout={PYANNOTE_TIMEOUT_SEC}s)...")
+        subprocess.run(
+            [
+                sys.executable,
+                "-u",
+                str(Path(__file__).resolve()),
+                "--internal-diarize-wav",
+                str(wav_path),
+                "--internal-diarize-out",
+                str(turns_json),
+            ],
+            env=env,
+            timeout=PYANNOTE_TIMEOUT_SEC,
+            check=True,
         )
+        raw_turns = json.loads(turns_json.read_text(encoding="utf-8"))
 
-    turns: list[tuple[float, float, str]] = []
-    for turn, _, speaker in diarization.itertracks(yield_label=True):
-        turns.append((float(turn.start), float(turn.end), str(speaker)))
-    turns.sort(key=lambda item: item[0])
-    unique_speakers = len({spk for _, _, spk in turns})
-    print(f"Diarization complete: {len(turns)} turns, {unique_speakers} speakers detected")
-    return turns
+    return [(float(s), float(e), str(spk)) for s, e, spk in raw_turns]
 
 
 def align_segments_with_speakers(
@@ -577,7 +618,11 @@ def translate_transcript(
         f"target ~{CHUNK_TARGET_WORDS} words/chunk)..."
     )
 
-    gemini_client = genai.Client(api_key=api_key) if api_key else None
+    gemini_client = (
+        genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
+        if api_key
+        else None
+    )
     all_lines: list[str] = []
     previous_tail = ""
 
@@ -795,7 +840,12 @@ def main() -> int:
     parser.add_argument("--episode-guid", default="", help="Optional exact episode GUID to process")
     parser.add_argument("--output-stem", default="latest", help="Output markdown filename stem without .md")
     parser.add_argument("--skip-diarization", action="store_true", help="Skip PyAnnote CPU diarization for faster runs")
+    parser.add_argument("--internal-diarize-wav", default="", help=argparse.SUPPRESS)
+    parser.add_argument("--internal-diarize-out", default="", help=argparse.SUPPRESS)
     args = parser.parse_args()
+
+    if args.internal_diarize_wav and args.internal_diarize_out:
+        return _run_pyannote_in_process(args.internal_diarize_wav, args.internal_diarize_out)
 
     config = load_json(CONFIG_PATH, {})
     state = load_json(
@@ -831,25 +881,44 @@ def main() -> int:
     feed_subpath = os.environ.get("SECRET_FEED_PATH", "arsenal-cn-feed").strip("/") or "arsenal-cn-feed"
     feed_dir = ROOT_DIR / "docs" / feed_subpath
 
+    t_pipeline = time.monotonic()
     diarized = False
     hf_token = os.environ.get("HF_TOKEN", "").strip()
     with tempfile.TemporaryDirectory() as tmpdir:
         mp3_path = Path(tmpdir) / "episode.mp3"
+        t0 = time.monotonic()
         download_audio(target["audio_url"], mp3_path)
+        print(f"[timing] download={time.monotonic() - t0:.1f}s")
+
+        t0 = time.monotonic()
         seg_items, total_words = transcribe_audio_with_whisper(mp3_path)
+        print(f"[timing] whisper={time.monotonic() - t0:.1f}s")
+
         turns: list[tuple[float, float, str]] = []
         if args.skip_diarization:
             print("PyAnnote diarization skipped (--skip-diarization); using text-only speaker inference.")
         elif hf_token:
+            t0 = time.monotonic()
             try:
                 turns = diarize_audio_with_pyannote(mp3_path, hf_token)
+                print(f"[timing] pyannote={time.monotonic() - t0:.1f}s")
+            except subprocess.TimeoutExpired:
+                print(
+                    f"Warning: PyAnnote diarization timed out after {PYANNOTE_TIMEOUT_SEC}s "
+                    f"(elapsed={time.monotonic() - t0:.1f}s); falling back to text-only speakers."
+                )
             except Exception as exc:
-                print(f"Warning: PyAnnote diarization failed, falling back to text-only speakers: {exc}")
+                print(
+                    f"Warning: PyAnnote diarization failed after {time.monotonic() - t0:.1f}s, "
+                    f"falling back to text-only speakers: {exc}"
+                )
         else:
             print("HF_TOKEN not set; skipping PyAnnote diarization (using text-only speaker inference).")
         transcript_lines, diarized = align_segments_with_speakers(seg_items, turns)
 
+    t0 = time.monotonic()
     script_text, stats = translate_transcript(target, transcript_lines, total_words)
+    print(f"[timing] translate={time.monotonic() - t0:.1f}s | total={time.monotonic() - t_pipeline:.1f}s")
     stats["diarized"] = diarized
     episode_id = write_latest_markdown(
         target, script_text, transcript_lines, stats, feed_dir, output_stem=output_stem
